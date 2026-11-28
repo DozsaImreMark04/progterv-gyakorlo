@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programtervezési Ismeretek (GEMAK211-B) – I. ZH Interaktív Felkészítő (1000–1099)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --paper-bg: #fffdf7;
+      --paper-border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0284c7;
+      --primary-light: #e0f2fe;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --green: #16a34a;
+      --green-light: #dcfce7;
+      --red: #dc2626;
+      --red-light: #fee2e2;
+      --purple: #7e22ce;
+      --purple-light: #f3e8ff;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 64px;
+    }
+    header {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 22px 20px;
+      border-bottom: 4px solid var(--primary);
+    }
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    header h1 { margin: 0 0 4px 0; font-size: 1.48rem; color: #38bdf8; }
+    header p { margin: 0; color: #cbd5e1; font-size: 0.9rem; }
+    header a { color: #7dd3fc; }
+
+    .container { max-width: 1060px; margin: 0 auto; padding: 20px 16px; }
+
+    .control-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .search-group label { font-weight: 700; font-size: 0.93rem; }
+    input[type="number"], input[type="text"], select {
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.93rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(2,132,199,0.15); }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover { background: #0369a1; }
+    button.btn-outline { background: #fff; color: var(--text); border: 1.5px solid #94a3b8; }
+    button.btn-outline:hover { background: #f8fafc; border-color: var(--primary); }
+    button.btn-amber { background: var(--amber); }
+    button.btn-amber:hover { background: #b45309; }
+    button.btn-green { background: var(--green); }
+
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .mode-tab {
+      background: #f8fafc;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .mode-tab.active {
+      background: var(--primary-light);
+      color: #0369a1;
+      border-color: var(--primary);
+    }
+
+    .sheet-banner {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 16px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .sheet-code {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #38bdf8;
+      letter-spacing: 0.04em;
+    }
+    .score-pill {
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+
+    .task-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+      overflow: hidden;
+    }
+    .task-header {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .task-header h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .task-num {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+    .pts-badge {
+      background: var(--amber-light);
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .pts-badge.pts2 { background: var(--purple-light); color: var(--purple); }
+    .task-body { padding: 18px 20px; }
+
+    .prompt-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 14px;
+      font-size: 0.96rem;
+    }
+    .paper-box {
+      background: var(--paper-bg);
+      border: 2px dashed var(--paper-border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 12px;
+    }
+    .paper-label {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+    .hidden-sol .paper-content {
+      filter: blur(10px);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .check-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+    .fb { font-size: 0.88rem; font-weight: 600; padding: 5px 10px; border-radius: 6px; display: none; }
+    .fb.ok { display: inline-block; background: var(--green-light); color: #14532d; }
+    .fb.err { display: inline-block; background: var(--red-light); color: #7f1d1d; }
+
+    /* Bit strip for IEEE 754 and UTF-8 */
+    .bit-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      font-family: 'Consolas', monospace;
+      font-size: 0.88rem;
+      margin: 10px 0;
+    }
+    .bit-cell {
+      padding: 4px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .b-sign { background: #fee2e2; color: #991b1b; }
+    .b-exp  { background: #dbeafe; color: #1e40af; }
+    .b-sig  { background: #dcfce7; color: #166534; }
+    .b-hdr  { background: #e2e8f0; color: #475569; }
+    .b-pay  { background: #e0f2fe; color: #0369a1; }
+    .b-gap  { width: 8px; }
+
+    /* Byte pills for C / Pascal strings */
+    .byte-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; font-family: 'Consolas', monospace; }
+    .bp { padding: 4px 8px; border-radius: 5px; font-weight: 700; font-size: 0.88rem; border: 1px solid #cbd5e1; background: #fff; }
+    .bp-null { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .bp-len  { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+    .bp-sp   { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+
+    /* Truth table */
+    table.tt { border-collapse: collapse; margin: 10px 0; font-family: 'Consolas', monospace; font-size: 0.9rem; }
+    table.tt th, table.tt td { border: 1px solid #cbd5e1; padding: 5px 10px; text-align: center; }
+    table.tt th { background: #f1f5f9; font-weight: 700; }
+    table.tt tr.hl-dnf { background: #dcfce7; }
+    table.tt tr.hl-knf { background: #fee2e2; }
+
+    pre.pseudo-pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      margin: 8px 0;
+    }
+    .kw { color: #38bdf8; font-weight: 700; }
+    .cm { color: #94a3b8; font-style: italic; }
+
+    .svg-wrap, .mermaid-wrap {
+      overflow-x: auto;
+      padding: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .warn-box {
+      background: var(--amber-light);
+      border-left: 4px solid var(--amber);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      margin: 10px 0;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .step-list { margin: 6px 0; padding-left: 20px; }
+    .step-list li { margin-bottom: 5px; }
+    .ans-highlight {
+      background: #f0f9ff;
+      border: 1.5px solid #7dd3fc;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 8px 0;
+      overflow-x: auto;
+    }
+    .hidden { display: none !important; }
+    code { background: #e2e8f0; padding: 1px 5px; border-radius: 4px; font-family: 'Consolas', monospace; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>Programtervezési Ismeretek (GEMAK211-B) – I. ZH Felkészítő</h1>
+      <p>Dr. Piller Imre hivatalos jegyzete (1–6. fejezet) + mind a 100 mintadolgozat (<code>1000</code>–<code>1099</code>) teljes megoldása</p>
+    </div>
+    <div style="font-size:0.85rem;">
+      <a href="https://web.uni-miskolc.hu/~matip/progterv/" target="_blank">Hivatalos online jegyzet ↗</a>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="control-card">
+    <div class="control-row">
+      <div class="search-group">
+        <label for="zhInput">ZH azonosító (1000–1099):</label>
+        <input type="number" id="zhInput" min="1000" max="1099" value="1000" style="width:105px;" />
+        <button id="btnLoad">Betöltés</button>
+        <button id="btnRand" class="btn-outline">Véletlen ZH</button>
+        <button id="btnPrev" class="btn-outline" title="Előző">&larr;</button>
+        <button id="btnNext" class="btn-outline" title="Következő">&rarr;</button>
+      </div>
+      <div class="search-group">
+        <button id="btnPractice" class="btn-amber">Gyakorló mód: Megoldások elrejtése</button>
+      </div>
+    </div>
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-tab="sheet">📄 Teljes ZH-lap (1–8. feladat)</button>
+      <button class="mode-tab" data-tab="calc">🧮 Interaktív IEEE 754 &amp; UTF-8 Kalkulátor</button>
+      <button class="mode-tab" data-tab="cheat">📚 Témakörök &amp; Puskakártyák (1–8. feladat)</button>
+    </div>
+  </div>
+
+  <!-- TAB 1: FULL ZH SHEET -->
+  <div id="tab-sheet">
+    <div class="sheet-banner">
+      <div>
+        <div class="sheet-code" id="bannerTitle">I. ZH – 1000</div>
+        <div style="font-size:0.85rem;color:#cbd5e1;">1–4. feladat: 1–1 pont • 5–8. feladat: 2–2 pont • Összesen: 12 pont (6 ponttól elégséges)</div>
+      </div>
+      <div class="score-pill">Ponthatárok: 0–5 (1) | 6 (2) | 7–8 (3) | 9–10 (4) | 11–12 (5)</div>
+    </div>
+    <div id="sheetTasks"></div>
+  </div>
+
+  <!-- TAB 2: INTERACTIVE CALCULATORS -->
+  <div id="tab-calc" class="hidden">
+    <div class="grid-2">
+      <div class="task-card">
+        <div class="task-header"><h2><span class="task-num">5.</span> IEEE 754 Egyszeres Lebegőpontos Kalkulátor</h2></div>
+        <div class="task-body">
+          <div class="check-row">
+            <input type="text" id="calcF32In" value="46 03 E7 E0" placeholder="Hexa (pl. 46 03 E7 E0) vagy szám (pl. -4545.25)" style="flex:1;min-width:200px;" />
+            <button id="btnF32Hex">Hexa &rarr; Szám</button>
+            <button id="btnF32Dec" class="btn-green">Szám &rarr; Hexa</button>
+          </div>
+          <div id="calcF32Out"></div>
+        </div>
+      </div>
+      <div class="task-card">
+        <div class="task-header"><h2><span class="task-num">7.</span> UTF-8 Kódoló / Dekódoló Kalkulátor</h2></div>
+        <div class="task-body">
+          <div class="check-row">
+            <input type="text" id="calcUtfIn" value="U+0876" placeholder="Kódpont (pl. U+0876) vagy byte-ok (pl. F2 BB 81 AC)" style="flex:1;min-width:200px;" />
+            <button id="btnUtfEnc">Kódolás</button>
+            <button id="btnUtfDec" class="btn-green">Dekódolás</button>
+          </div>
+          <div id="calcUtfOut"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: CHEATSHEET / ALL TOPICS -->
+  <div id="tab-cheat" class="hidden">
+    <div class="control-card">
+      <div class="search-group">
+        <label for="cheatSelect">Válassz feladatsávot:</label>
+        <select id="cheatSelect">
+          <option value="1">1. feladat – Halmazok, Számrendszerek, Orosz-paraszt, Definíciók</option>
+          <option value="2">2. feladat – Egészek, Endianness, Bit/Byte igény, IEEE 754 elmélet</option>
+          <option value="3">3. feladat – Logika, Half Adder, Pierce/Sheffer, Azonosságok</option>
+          <option value="4">4. feladat – Bittömbös halmazműveletek &amp; Halmazazonosságok</option>
+          <option value="6">6. feladat – Összes 16 logikai függvény (DNF/KNF + Kapuáramkör)</option>
+          <option value="7">7. feladat – C / Pascal sztringek összes típusa</option>
+          <option value="8">8. feladat – Összes elemi algoritmus (Pszeudókód + Folyamatábra)</option>
+        </select>
+      </div>
+    </div>
+    <div id="cheatContent"></div>
+  </div>
+</div>
+
+<script>
+const DB = {"T1_BANK":{"CART_A8523_B4":{"prompt":"Számítsa ki az $A = \\{8, 5, 2, 3\\}$ és a $B = \\{4\\}$ halmazok Déscartes szorzatát!","answerTex":"A \\times B = \\{(8, 4),\\; (5, 4),\\; (2, 4),\\; (3, 4)\\}","steps":["A Déscartes-szorzat az összes olyan rendezett $(a, b)$ pár halmaza, ahol $a \\in A$ és $b \\in B$.","Elemszáma: $|A \\times B| = |A| \\cdot |B| = 4 \\cdot 1 = 4$.","Eredmény: $A \\times B = \\{(8, 4), (5, 4), (2, 4), (3, 4)\\}$."],"check":{"type":"text","placeholder":"Pl. {(8,4),(5,4),(2,4),(3,4)}","norm":["{(8,4),(5,4),(2,4),(3,4)}"]}},"CART_A178_B23":{"prompt":"Számítsa ki az $A = \\{1, 7, 8\\}$ és a $B = \\{2, 3\\}$ halmazok Déscartes szorzatát!","answerTex":"A \\times B = \\{(1, 2), (1, 3), (7, 2), (7, 3), (8, 2), (8, 3)\\}","steps":["Elemszám: $|A \\times B| = 3 \\cdot 2 = 6$.","Minden $a \\in \\{1, 7, 8\\}$ elemhez párosítjuk a $2$ és $3$ elemeket."]},"CART_Axy_B12":{"prompt":"Számítsa ki az $A = \\{x, y\\}$ és a $B = \\{1, 2\\}$ halmazok Déscartes szorzatát!","answerTex":"A \\times B = \\{(x, 1), (x, 2), (y, 1), (y, 2)\\}","steps":["Elemszám: $|A \\times B| = 2 \\cdot 2 = 4$.","Eredmény: $\\{(x, 1), (x, 2), (y, 1), (y, 2)\\}$."]},"Q3_29":{"prompt":"Legyen adott egy $Q = \\{2, 9\\}$ halmaz! Írja fel a $Q^3$ elemeit!","answerTex":"Q^3 = \\{(2,2,2), (2,2,9), (2,9,2), (2,9,9), (9,2,2), (9,2,9), (9,9,2), (9,9,9)\\}","steps":["A halmaz hatványa: $Q^3 = Q \\times Q \\times Q$, rendezett számhármasok halmaza.","Elemszáma: $|Q^3| = |Q|^3 = 2^3 = 8$."]},"SET_2D_X_2F":{"prompt":"Ismerjük a $D = \\{6, 5, 3, 1\\}$ és az $F = \\{7, 5, 1\\}$ halmazokat. Írja fel a $\\{2^{|D|}\\} \\times \\{2^{|F|}\\}$ halmaz elemeit!","answerTex":"\\{2^{|D|}\\} \\times \\{2^{|F|}\\} = \\{16\\} \\times \\{8\\} = \\{(16, 8)\\}","steps":["CSAPDA: a kitevőben számosság van! $|D| = 4 \\Rightarrow 2^{|D|} = 2^4 = 16$, illetve $|F| = 3 \\Rightarrow 2^{|F|} = 2^3 = 8$.","Így két egyelemű halmaz Déscartes-szorzatát kell venni: $\\{16\\} \\times \\{8\\} = \\{(16, 8)\\}$."],"check":{"type":"text","placeholder":"Pl. {(16,8)}","norm":["{(16,8)}"]}},"SET_2D_CAP_2F":{"prompt":"Ismerjük a $D = \\{5, 3, 1\\}$ és az $F = \\{7, 5, 1\\}$ halmazokat. Írja fel a $\\{2^{|D|}\\} \\cap \\{2^{|F|}\\}$ halmaz elemeit!","answerTex":"\\{2^3\\} \\cap \\{2^3\\} = \\{8\\} \\cap \\{8\\} = \\{8\\}","steps":["$|D| = 3 \\Rightarrow 2^{|D|} = 8$, $|F| = 3 \\Rightarrow 2^{|F|} = 8$.","A két egyelemű halmaz metszete: $\\{8\\} \\cap \\{8\\} = \\{8\\}$."],"check":{"type":"text","placeholder":"Pl. {8}","norm":["{8}","8"]}},"SET_2D_CUP_2F":{"prompt":"Ismerjük a $D = \\{5, 3, 1\\}$ és az $F = \\{7, 5, 1\\}$ halmazokat. Írja fel a $\\{2^{|D|}\\} \\cup \\{2^{|F|}\\}$ halmaz elemeit!","answerTex":"\\{2^3\\} \\cup \\{2^3\\} = \\{8\\} \\cup \\{8\\} = \\{8\\}","steps":["$|D| = 3 \\Rightarrow 2^{|D|} = 8$, $|F| = 3 \\Rightarrow 2^{|F|} = 8$.","Egy halmazban minden elem csak egyszer szerepelhet: $\\{8\\} \\cup \\{8\\} = \\{8\\}$."],"check":{"type":"text","placeholder":"Pl. {8}","norm":["{8}","8"]}},"POW_PQ_CARD":{"prompt":"Ismerjük a $P = \\{4, 6, 8\\}$ és a $Q = \\{2, 3, 7, 11\\}$ halmazokat. Mik lesznek a $2^{\\{|P|, |Q|\\}}$ halmaz elemei?","answerTex":"2^{\\{3, 4\\}} = \\{\\emptyset,\\; \\{3\\},\\; \\{4\\},\\; \\{3, 4\\}\\}","steps":["$|P| = 3$, $|Q| = 4$, tehát a kitevőben lévő halmaz $\\{3, 4\\}$.","Ennek hatványhalmaza az összes részhalmaza ($2^2 = 4$ elem): $\\{\\emptyset, \\{3\\}, \\{4\\}, \\{3, 4\\}\\}$."]},"POW_D_DIFF_F":{"prompt":"Ismerjük a $D = \\{5, 3, 1\\}$ és az $F = \\{7, 5, 1\\}$ halmazokat. Írja fel a $2^{(D \\setminus F)} \\cup 2^{(F \\setminus D)}$ halmaz elemeit!","answerTex":"2^{\\{3\\}} \\cup 2^{\\{7\\}} = \\{\\emptyset, \\{3\\}\\} \\cup \\{\\emptyset, \\{7\\}\\} = \\{\\emptyset, \\{3\\}, \\{7\\}\\}","steps":["$D \\setminus F = \\{3\\} \\Rightarrow 2^{(D \\setminus F)} = \\{\\emptyset, \\{3\\}\\}$.","$F \\setminus D = \\{7\\} \\Rightarrow 2^{(F \\setminus D)} = \\{\\emptyset, \\{7\\}\\}$.","Uniójuk: $\\{\\emptyset, \\{3\\}, \\{7\\}\\}$ (az üres halmaz csak egyszer szerepel!)."]},"POW_D_CAP_F_EL":{"prompt":"Ismerjük a $D = \\{5, 3, 1\\}$ és az $F = \\{7, 5, 1\\}$ halmazokat. Írja fel a $2^{(D \\cap F)}$ halmaz elemeit!","answerTex":"2^{\\{1, 5\\}} = \\{\\emptyset,\\; \\{1\\},\\; \\{5\\},\\; \\{1, 5\\}\\}","steps":["$D \\cap F = \\{1, 5\\}$ (2 elemű halmaz).","Hatványhalmaza $2^2 = 4$ elemből áll: $\\{\\emptyset, \\{1\\}, \\{5\\}, \\{1, 5\\}\\}$."]},"CARD_2_DCAPF":{"prompt":"Ismerjük a $D = \\{5, 3, 1\\}$ és az $F = \\{7, 5, 1\\}$ halmazokat. Mennyi lesz a $|2^{(D \\cap F)}|$ értéke?","answerTex":"|2^{(D \\cap F)}| = 2^{|D \\cap F|} = 2^2 = 4","steps":["$D \\cap F = \\{1, 5\\}$, tehát $|D \\cap F| = 2$.","Hatványhalmaz számossága: $2^2 = 4$."],"check":{"type":"num","expected":4}},"CARD_DCUPF_POW_DCAPF":{"prompt":"Ismerjük a $D = \\{5, 3, 1\\}$ és az $F = \\{7, 5, 1\\}$ halmazokat. Számítsa ki a $|D \\cup F|^{|D \\cap F|}$ értéket!","answerTex":"|D \\cup F|^{|D \\cap F|} = 4^2 = 16","steps":["$D \\cup F = \\{1, 3, 5, 7\\} \\Rightarrow |D \\cup F| = 4$.","$D \\cap F = \\{1, 5\\} \\Rightarrow |D \\cap F| = 2$.","$4^2 = 16$."],"check":{"type":"num","expected":16}},"CARD_2_DCUPF":{"prompt":"Ismerjük a $D = \\{5, 3, 1\\}$ és az $F = \\{7, 5, 1\\}$ halmazokat. Mennyi lesz a $|2^{(D \\cup F)}|$ értéke?","answerTex":"|2^{(D \\cup F)}| = 2^{|D \\cup F|} = 2^4 = 16","steps":["$D \\cup F = \\{1, 3, 5, 7\\}$, számossága 4.","Hatványhalmaz számossága: $2^4 = 16$."],"check":{"type":"num","expected":16}},"CARD_2_FDIFF_D_5":{"prompt":"Ismerjük a $D = \\{5, 3, 1\\}$ és az $F = \\{7, 5, 1\\}$ halmazokat. Mennyi lesz a $|2^{F \\setminus D}|^5$ értéke?","answerTex":"|2^{F \\setminus D}|^5 = (2^1)^5 = 2^5 = 32","steps":["$F \\setminus D = \\{7\\} \\Rightarrow |F \\setminus D| = 1$.","$|2^{F \\setminus D}| = 2^1 = 2$, így $2^5 = 32$."],"check":{"type":"num","expected":32}},"CARD_D2_X_F_2":{"prompt":"Ismerjük a $D = \\{5, 3, 1\\}$ és az $F = \\{7, 5, 1\\}$ halmazokat. Mennyi lesz a $|(D^2 \\times F)^2|$ értéke?","answerTex":"|(D^2 \\times F)^2| = (3^2 \\cdot 3)^2 = 27^2 = 729","steps":["$|D| = 3, |F| = 3$.","$|D^2 \\times F| = 3^2 \\cdot 3 = 27$.","$27^2 = 729$."],"check":{"type":"num","expected":729}},"CARD_2_PCUPQ":{"prompt":"Ismerjük a $P = \\{4, 6, 8\\}$ és a $Q = \\{2, 3, 7, 11\\}$ halmazokat. Mennyi lesz a $|2^{P \\cup Q}|$ értéke?","answerTex":"|2^{P \\cup Q}| = 2^{3+4} = 2^7 = 128","steps":["$P$ és $Q$ diszjunkt, $|P \\cup Q| = 3 + 4 = 7$.","$|2^{P \\cup Q}| = 2^7 = 128$."],"check":{"type":"num","expected":128}},"CARD_2Q_CAP_2P":{"prompt":"Ismerjük a $P = \\{4, 6, 8\\}$ és a $Q = \\{2, 3, 7, 11\\}$ halmazokat. Mennyi lesz a $|2^Q \\cap 2^P|$ értéke?","answerTex":"|2^Q \\cap 2^P| = |\\{\\emptyset\\}| = 1","steps":["CSAPDA! Bár $P \\cap Q = \\emptyset$, a két hatványhalmaz NEM diszjunkt!","Az üres halmaz ($\\emptyset$) mind $P$-nek, mind $Q$-nak részhalmaza, így $2^Q \\cap 2^P = \\{\\emptyset\\}$.","Elemszáma tehát $1$ (nem $0$!)."],"check":{"type":"num","expected":1}},"CARD_2Q_CUP_2P":{"prompt":"Ismerjük a $P = \\{4, 6, 8\\}$ és a $Q = \\{2, 3, 7, 11\\}$ halmazokat. Mennyi lesz a $|2^Q \\cup 2^P|$ értéke?","answerTex":"|2^Q \\cup 2^P| = |2^Q| + |2^P| - |2^Q \\cap 2^P| = 16 + 8 - 1 = 23","steps":["$|2^Q| = 2^4 = 16$, $|2^P| = 2^3 = 8$.","CSAPDA: $2^Q \\cap 2^P = \\{\\emptyset\\}$, így $|2^Q \\cap 2^P| = 1$.","Szita-formula: $16 + 8 - 1 = 23$."],"check":{"type":"num","expected":23}},"CARD_2Q_X_P":{"prompt":"Ismerjük a $P = \\{4, 6, 8\\}$ és a $Q = \\{2, 3, 7, 11\\}$ halmazokat. Mennyi lesz a $|2^Q \\times P|$ értéke?","answerTex":"|2^Q \\times P| = 2^4 \\cdot 3 = 16 \\cdot 3 = 48","steps":["$|2^Q| = 2^4 = 16$, $|P| = 3$.","Déscartes-szorzat elemszáma: $16 \\cdot 3 = 48$."],"check":{"type":"num","expected":48}},"CARD_P3_X_Q2":{"prompt":"Ismerjük a $P = \\{4, 6, 8\\}$ és a $Q = \\{2, 3, 7, 11\\}$ halmazokat. Mennyi lesz a $|P^3 \\times Q^2|$ értéke?","answerTex":"|P^3 \\times Q^2| = 3^3 \\cdot 4^2 = 27 \\cdot 16 = 432","steps":["$|P|=3, |Q|=4$.","$3^3 \\cdot 4^2 = 27 \\cdot 16 = 432$."],"check":{"type":"num","expected":432}},"CARD_PQ_X_Q":{"prompt":"Ismerjük a $P = \\{4, 6, 8\\}$ és a $Q = \\{2, 3, 7, 11\\}$ halmazokat. Mennyi lesz a $|(P^{|Q|} \\times Q)|$ értéke?","answerTex":"|(P^{|Q|} \\times Q)| = 3^4 \\cdot 4 = 81 \\cdot 4 = 324","steps":["$|P|=3, |Q|=4$.","$|P^{|Q|}| = 3^4 = 81$, szorozva $|Q|=4$: $81 \\cdot 4 = 324$."],"check":{"type":"num","expected":324}},"CARD_P2_X_Q_2":{"prompt":"Ismerjük a $P = \\{4, 6, 8\\}$ és a $Q = \\{2, 3, 7, 11\\}$ halmazokat. Mennyi lesz a $|(P^2 \\times Q)^2|$ értéke?","answerTex":"|(P^2 \\times Q)^2| = (3^2 \\cdot 4)^2 = 36^2 = 1296","steps":["$|P^2 \\times Q| = 9 \\cdot 4 = 36$.","$36^2 = 1296$."],"check":{"type":"num","expected":1296}},"CARD_2_PXQ":{"prompt":"Ismerjük a $P = \\{4, 6, 8\\}$ és a $Q = \\{2, 3, 7, 11\\}$ halmazokat. Mennyi lesz a $|2^{P \\times Q}|$ értéke?","answerTex":"|2^{P \\times Q}| = 2^{3 \\cdot 4} = 2^{12} = 4096","steps":["$|P \\times Q| = 3 \\cdot 4 = 12$.","Hatványhalmaz számossága: $2^{12} = 4096$."],"check":{"type":"num","expected":4096}},"CARD_PXQ_3":{"prompt":"Ismerjük a $P = \\{4, 6, 8\\}$ és a $Q = \\{2, 3, 7, 11\\}$ halmazokat. Mennyi lesz a $|(P \\times Q)^3|$ értéke?","answerTex":"|(P \\times Q)^3| = (3 \\cdot 4)^3 = 12^3 = 1728","steps":["$|P \\times Q| = 12$.","$12^3 = 1728$."],"check":{"type":"num","expected":1728}},"UNIT_3GB_KB":{"prompt":"3 gigabyte (3 GB) mennyi kilobyte?","answerTex":"3\\text{ GB} = 3 \\cdot 2^{20}\\text{ KB} = 3\\,145\\,728\\text{ KB}","steps":["A tárgyban bináris prefixumokat használunk: $1\\text{ GB} = 1024\\text{ MB} = 1024^2\\text{ KB} = 2^{20}\\text{ KB}$.","$3 \\cdot 1\\,048\\,576 = 3\\,145\\,728\\text{ KB}$."],"check":{"type":"num","expected":3145728}},"UNIT_5MB_B":{"prompt":"5 megabyte (röviden 5 MB) mennyi byte-ból áll?","answerTex":"5\\text{ MB} = 5 \\cdot 2^{20}\\text{ B} = 5\\,242\\,880\\text{ B}","steps":["$1\\text{ MB} = 1024^2\\text{ B} = 1\\,048\\,576\\text{ B}$.","$5 \\cdot 1\\,048\\,576 = 5\\,242\\,880\\text{ byte}$."],"check":{"type":"num","expected":5242880}},"UNIT_10MB_BIT":{"prompt":"10 megabyte (10 MB) mennyi bitből áll?","answerTex":"10\\text{ MB} = 10 \\cdot 2^{20} \\cdot 8\\text{ bit} = 83\\,886\\,080\\text{ bit}","steps":["$10\\text{ MB} = 10 \\cdot 1\\,048\\,576 = 10\\,485\\,760\\text{ byte}$.","Mivel $1\\text{ byte} = 8\\text{ bit}$: $10\\,485\\,760 \\cdot 8 = 83\\,886\\,080\\text{ bit}$."],"check":{"type":"num","expected":83886080}},"UNIT_5MB_KB":{"prompt":"5 megabyte (röviden 5 MB) mennyi kilobyte-ból áll?","answerTex":"5\\text{ MB} = 5 \\cdot 1024\\text{ KB} = 5120\\text{ KB}","steps":["$1\\text{ MB} = 2^{10}\\text{ KB} = 1024\\text{ KB}$.","$5 \\cdot 1024 = 5120\\text{ KB}$."],"check":{"type":"num","expected":5120}},"UNIT_1KB_BIT":{"prompt":"Egy kilobyte mennyi bit információt jelent?","answerTex":"1\\text{ KB} = 1024 \\cdot 8\\text{ bit} = 8192\\text{ bit}","steps":["$1\\text{ KB} = 2^{10}\\text{ B} = 1024\\text{ byte}$.","$1024 \\cdot 8 = 8192\\text{ bit}$ ($= 2^{13}\\text{ bit}$)."],"check":{"type":"num","expected":8192}},"DIG_19_55_B17":{"prompt":"Mennyi számjegyből áll a $19^{55}$ érték 17-es számrendszerben?","answerTex":"\\lfloor \\log_{17}(19^{55}) \\rfloor + 1 = \\lfloor 55 \\cdot \\frac{\\ln 19}{\\ln 17} \\rfloor + 1 = \\lfloor 57{,}157 \\rfloor + 1 = 58","steps":["Képlet: $\\lfloor \\log_b x \\rfloor + 1$.","$55 \\cdot \\frac{\\ln 19}{\\ln 17} \\approx 55 \\cdot 1{,}03923 = 57{,}157$.","$\\lfloor 57{,}157 \\rfloor + 1 = 58$ számjegy."],"check":{"type":"num","expected":58}},"DIG_13_17_B9":{"prompt":"Mennyi számjegyből áll a $13^{17}$ érték 9-es számrendszerben?","answerTex":"\\lfloor 17 \\cdot \\log_9 13 \\rfloor + 1 = \\lfloor 19{,}844 \\rfloor + 1 = 20","steps":["$17 \\cdot \\frac{\\ln 13}{\\ln 9} \\approx 17 \\cdot 1{,}1673 = 19{,}844$.","$\\lfloor 19{,}844 \\rfloor + 1 = 20$ számjegy."],"check":{"type":"num","expected":20}},"DIG_10_23_B16":{"prompt":"Mennyi számjegyből áll a $10^{23}$ érték 16-os számrendszerben?","answerTex":"\\lfloor 23 \\cdot \\log_{16} 10 \\rfloor + 1 = \\lfloor 19{,}101 \\rfloor + 1 = 20","steps":["$23 \\cdot \\frac{\\ln 10}{\\ln 16} \\approx 23 \\cdot 0{,}83048 = 19{,}101$.","$\\lfloor 19{,}101 \\rfloor + 1 = 20$ számjegy."],"check":{"type":"num","expected":20}},"DIG_35_29_B14":{"prompt":"Mennyi számjegyből áll a $35^{29}$ érték 14-es számrendszerben?","answerTex":"\\lfloor 29 \\cdot \\log_{14} 35 \\rfloor + 1 = \\lfloor 39{,}069 \\rfloor + 1 = 40","steps":["$29 \\cdot \\frac{\\ln 35}{\\ln 14} \\approx 29 \\cdot 1{,}3472 = 39{,}069$.","$\\lfloor 39{,}069 \\rfloor + 1 = 40$ számjegy."],"check":{"type":"num","expected":40}},"DIG_14_41_B11":{"prompt":"Mennyi számjegyből áll a $14^{41}$ érték 11-es számrendszerben?","answerTex":"\\lfloor 41 \\cdot \\log_{11} 14 \\rfloor + 1 = \\lfloor 45{,}125 \\rfloor + 1 = 46","steps":["$41 \\cdot \\frac{\\ln 14}{\\ln 11} \\approx 41 \\cdot 1{,}1006 = 45{,}125$.","$\\lfloor 45{,}125 \\rfloor + 1 = 46$ számjegy."],"check":{"type":"num","expected":46}},"BASE_33347_14":{"prompt":"Írja fel 14-es számrendszerben a $33347$ értéket!","answerTex":"33347_{(10)} = \\text{C21D}_{(14)}","steps":["$33347 \\div 14 = 2381$, maradék $13 = \\text{D}$","$2381 \\div 14 = 170$, maradék $1$","$170 \\div 14 = 12$, maradék $2$","$12 \\div 14 = 0$, maradék $12 = \\text{C}$","Alulról felfelé olvasva: $\\text{C21D}_{(14)}$. (Ellenőrzés: $12\\cdot 14^3 + 2\\cdot 14^2 + 1\\cdot 14 + 13 = 32928 + 392 + 14 + 13 = 33347$.)"],"check":{"type":"text","placeholder":"Pl. C21D","norm":["C21D"]}},"BASE_8564_7":{"prompt":"Írja fel 7-es számrendszerben a $8564$ értéket!","answerTex":"8564_{(10)} = 33653_{(7)}","steps":["$8564 \\div 7 = 1223$, maradék $3$","$1223 \\div 7 = 174$, maradék $5$","$174 \\div 7 = 24$, maradék $6$","$24 \\div 7 = 3$, maradék $3$","$3 \\div 7 = 0$, maradék $3$","Alulról felfelé: $33653_{(7)}$."],"check":{"type":"text","placeholder":"Pl. 33653","norm":["33653"]}},"BASE_519375_9":{"prompt":"Írja fel 9-es számrendszerben a $519375$ értéket!","answerTex":"519375_{(10)} = 871403_{(9)}","steps":["$519375 \\div 9 = 57708$, maradék $3$","$57708 \\div 9 = 6412$, maradék $0$","$6412 \\div 9 = 712$, maradék $4$","$712 \\div 9 = 79$, maradék $1$","$79 \\div 9 = 8$, maradék $7$","$8 \\div 9 = 0$, maradék $8$","Alulról felfelé: $871403_{(9)}$."],"check":{"type":"text","placeholder":"Pl. 871403","norm":["871403"]}},"FRAC_01001_4":{"prompt":"Milyen értéket ábrázol a $0,1001_{(4)}$ (4-es számrendszerbeli) érték 10-es számrendszerben?","answerTex":"0,1001_{(4)} = \\frac{1}{4} + \\frac{1}{4^4} = \\frac{1}{4} + \\frac{1}{256} = \\frac{65}{256} = 0{,}25390625","steps":["Helyiértékek: $1 \\cdot 4^{-1} + 0 \\cdot 4^{-2} + 0 \\cdot 4^{-3} + 1 \\cdot 4^{-4}$.","$0{,}25 + 0{,}00390625 = 0{,}25390625$."],"check":{"type":"num","expected":0.25390625}},"FRAC_01313_4":{"prompt":"Milyen értéket ábrázol a $0,1313_{(4)}$ (4-es számrendszerbeli) érték 10-es számrendszerben?","answerTex":"0,1313_{(4)} = \\frac{1}{4} + \\frac{3}{16} + \\frac{1}{64} + \\frac{3}{256} = \\frac{119}{256} = 0{,}46484375","steps":["Közös nevező (256): $\\frac{64 + 48 + 4 + 3}{256} = \\frac{119}{256}$.","Tizedes tört alakban: $0{,}46484375$."],"check":{"type":"num","expected":0.46484375}},"FRAC_077_8":{"prompt":"Milyen értéket ábrázol a $0,77_{(8)}$ (8-as számrendszerbeli) érték 10-es számrendszerben?","answerTex":"0,77_{(8)} = \\frac{7}{8} + \\frac{7}{64} = \\frac{63}{64} = 0{,}984375","steps":["$\\frac{56 + 7}{64} = \\frac{63}{64} = 0{,}984375$."],"check":{"type":"num","expected":0.984375}},"RUS_39_15":{"prompt":"Szorozza össze a $39$ és $15$ értékeket Orosz paraszt módszerrel!","answerTex":"39 \\cdot 15 = 585","steps":["Táblázat (szorzandó $\\times 2$ | szorzó $\\text{div } 2$ | páratlan? | szorzat):","1) $39 \\mid 15$ (igen) $\\Rightarrow 0 + 39 = 39$","2) $78 \\mid 7$ (igen) $\\Rightarrow 39 + 78 = 117$","3) $156 \\mid 3$ (igen) $\\Rightarrow 117 + 156 = 273$","4) $312 \\mid 1$ (igen) $\\Rightarrow 273 + 312 = 585$","5) $624 \\mid 0$ $\\Rightarrow$ vége, eredmény: **585**."],"check":{"type":"num","expected":585}},"RUS_34_17":{"prompt":"Szorozza össze a $34$ és $17$ értékeket Orosz paraszt módszerrel!","answerTex":"34 \\cdot 17 = 578","steps":["1) $34 \\mid 17$ (igen) $\\Rightarrow 34$","2) $68 \\mid 8$ (nem) $\\Rightarrow 34$","3) $136 \\mid 4$ (nem) $\\Rightarrow 34$","4) $272 \\mid 2$ (nem) $\\Rightarrow 34$","5) $544 \\mid 1$ (igen) $\\Rightarrow 34 + 544 = 578$."],"check":{"type":"num","expected":578}},"RUS_30_63":{"prompt":"Szorozza össze a $30$ és $63$ értékeket Orosz paraszt módszerrel!","answerTex":"30 \\cdot 63 = 1890","steps":["1) $30 \\mid 63$ (igen) $\\Rightarrow 30$","2) $60 \\mid 31$ (igen) $\\Rightarrow 90$","3) $120 \\mid 15$ (igen) $\\Rightarrow 210$","4) $240 \\mid 7$ (igen) $\\Rightarrow 450$","5) $480 \\mid 3$ (igen) $\\Rightarrow 930$","6) $960 \\mid 1$ (igen) $\\Rightarrow 930 + 960 = 1890$."],"check":{"type":"num","expected":1890}},"MOD_99547012_1351":{"prompt":"Számítsa ki a $99547012 \\bmod 1351$ értékét!","answerTex":"99547012 \\bmod 1351 = 1279","steps":["$\\lfloor 99547012 / 1351 \\rfloor = 73683$.","$73683 \\cdot 1351 = 99545733$.","$99547012 - 99545733 = 1279$."],"check":{"type":"num","expected":1279}},"MOD_811210_251":{"prompt":"Számítsa ki a $811210 \\bmod 251$ értékét!","answerTex":"811210 \\bmod 251 = 229","steps":["$\\lfloor 811210 / 251 \\rfloor = 3231$.","$3231 \\cdot 251 = 810981$.","$811210 - 810981 = 229$."],"check":{"type":"num","expected":229}},"DEF_REAL_ADT":{"prompt":"Írja fel a valós szám absztrakt adattípust a 4 alapművelettel!","answerTex":"T = (\\mathbb{R},\\; \\{+,\\; -,\\; \\cdot,\\; /\\})","steps":["Az absztrakt adattípus $T = (A, M)$ pár, ahol $A = \\mathbb{R}$ és $M = \\{+, -, \\cdot, /\\}$."]},"DEF_ADT":{"prompt":"Mit nevezünk absztrakt adattípusnak?","answerTex":"T = (A, M)","steps":["Az absztrakt adattípus adatok és a rajtuk végezhető műveletek halmazát írja le: $T = (A, M)$, ahol $A$ az adatok halmaza, $M$ a műveletek halmaza.","Nem foglalkozunk a gépi megvalósítással (implementációval), és a halmazok akár végtelen elemszámúak is lehetnek."]},"DEF_DIV":{"prompt":"Definiálja az egész hányados képzés műveletét!","answerTex":"a \\text{ div } b = \\left\\lfloor \\frac{a}{b} \\right\\rfloor \\quad (a, b \\in \\mathbb{Z},\\; b \\neq 0)","steps":["Legyenek $a, b \\in \\mathbb{Z}$ egészek, $b \\neq 0$. Egész hányados alatt az $a/b$ hányados alsóegész részét értjük."]},"DEF_MOD":{"prompt":"Definiálja az egész maradék képzés műveletét!","answerTex":"a \\text{ mod } b = \\begin{cases} a - \\lfloor a/b \\rfloor \\cdot b, & \\text{ha } b \\neq 0, \\\\ a, & \\text{ha } b = 0. \\end{cases} \\quad (a, b \\in \\mathbb{Z})","steps":["A $b = 0$ esetet is érdemes megadni a jegyzet szerint!"]},"DEF_N_OP":{"prompt":"Definiálja az $n$-változós művelet fogalmát!","answerTex":"f: A^n \\rightarrow A","steps":["$n$-változós ($n$-áris) műveletnek nevezzük az $A$ halmazon az $f: A^n \\to A$ leképzést (függvényt)."]},"DEF_DIGITS_THM":{"prompt":"Írja fel a számjegyek számáról szóló tételt!","answerTex":"n + 1 = \\lfloor \\log_b x \\rfloor + 1","steps":["Jelöljön $x$ egy pozitív (nemnegatív) egész számot, melynek számjegyei $b$ ($b \\ge 2$) alapú számrendszerben $c_n, c_{n-1}, \\dots, c_1, c_0$.","Ekkor az $x$ szám számjegyeinek száma $b$ alapú számrendszerben: $n + 1 = \\lfloor \\log_b x \\rfloor + 1$."]},"DEF_FLOOR":{"prompt":"Definiálja az alsó egészrész függvényt!","answerTex":"\\lfloor x \\rfloor = \\max_{k \\le x} k, \\quad x \\in \\mathbb{R},\\; k \\in \\mathbb{Z}","steps":["Minden valós számhoz a nála nem nagyobb egészek közül a legnagyobb egészet rendeli ($k \\le x < k+1$)."]},"DEF_CEIL":{"prompt":"Definiálja a felső egészrész függvényt!","answerTex":"\\lceil x \\rceil = \\min_{k \\ge x} k, \\quad x \\in \\mathbb{R},\\; k \\in \\mathbb{Z}","steps":["Minden valós számhoz a nála nem kisebb egészek közül a legkisebb egészet rendeli ($k-1 < x \\le k$)."]},"DEF_CART":{"prompt":"Definiálja a Déscartes szorzatot!","answerTex":"A \\times B = \\{(a, b) \\mid a \\in A,\\; b \\in B\\}","steps":["Két halmaz Déscartes-szorzatán olyan rendezett elempárokból álló halmazt értünk, amely párok első eleme az első halmazból, második eleme a második halmazból származik."]}},"T2_BANK":{"F32_NORM_CNT":{"prompt":"Egyszeres lebegőpontos számábrázolás esetén mennyi normalizált formában ábrázolható szám van?","answerTex":"2 \\cdot 254 \\cdot 2^{23} = 254 \\cdot 2^{24} = 4\\,261\\,412\\,864","steps":["Előjel: 2 lehetőség ($0$ vagy $1$).","Eltolt kitevő: $256 - 2 = 254$ lehetőség (a `00000000` és `11111111` kivételével).","Szignifikáns: $2^{23}$ lehetőség.","Összesen: $2 \\cdot 254 \\cdot 2^{23} = 4\\,261\\,412\\,864$."],"check":{"type":"num","expected":4261412864}},"F32_BIASED_EXP":{"prompt":"Egyszeres lebegőpontos számábrázolás esetén, normalizált számoknál milyen intervallumon változhat az eltolt kitevő?","answerTex":"[1,\\; 254]","steps":["8 biten $0 \\dots 255$ lehetséges, ebből a $0$ (nulla/denormalizált) és $255$ ($\\pm\\infty$/NaN) speciális, így az eltolt kitevő $[1, 254]$."],"check":{"type":"text","placeholder":"Pl. [1, 254]","norm":["[1,254]","1-254","1..254"]}},"F32_EXP":{"prompt":"Egyszeres lebegőpontos számábrázolás esetén, normalizált számoknál milyen intervallumon változhat a kitevő?","answerTex":"[-126,\\; 127]","steps":["Az eltolt kitevő $[1, 254]$, ebből levonva a $127$-es eltolást: $[1-127,\\; 254-127] = [-126, 127]$."],"check":{"type":"text","placeholder":"Pl. [-126, 127]","norm":["[-126,127]","-126-127","-126..127"]}},"F32_NAN_CNT":{"prompt":"Egyszeres lebegőpontos számábrázolás esetén mennyi nem szám (NaN) szimbólum van?","answerTex":"2 \\cdot (2^{23} - 1) = 2^{24} - 2 = 16\\,777\\,214","steps":["NaN esetén az eltolt kitevő `11111111` (1 lehetőség), az előjel `0` vagy `1` (2 lehetőség), a szignifikáns tetszőleges **nem 0** ($2^{23} - 1$ lehetőség).","Összesen: $2 \\cdot (2^{23} - 1) = 16\\,777\\,214$."],"check":{"type":"num","expected":16777214}},"F32_PINF":{"prompt":"Egyszeres lebegőpontos számábrázolás esetén hogyan néz ki a $+\\infty$ érték hexadecimális alakban?","answerTex":"\\texttt{7F 80 00 00}","steps":["Előjel = `0`, eltolt kitevő = `11111111`, szignifikáns = 23 db `0`.","Bitminta: `0111 1111  1000 0000  0000 0000  0000 0000` $\\Rightarrow$ `7F 80 00 00`."],"check":{"type":"text","placeholder":"Pl. 7F 80 00 00","norm":["7F800000"]}},"F32_NINF":{"prompt":"Egyszeres lebegőpontos számábrázolás esetén hogyan néz ki a $-\\infty$ érték hexadecimális alakban?","answerTex":"\\texttt{FF 80 00 00}","steps":["Előjel = `1`, eltolt kitevő = `11111111`, szignifikáns = 23 db `0`.","Bitminta: `1111 1111  1000 0000  0000 0000  0000 0000` $\\Rightarrow$ `FF 80 00 00`."],"check":{"type":"text","placeholder":"Pl. FF 80 00 00","norm":["FF800000"]}},"F32_NEG_C6":{"prompt":"Egyszeres lebegőpontos számábrázolással `C6 65 40 81` alakban ábrázolunk egy értéket. Hogyan néz ki ennek a negáltja (hexadecimális alakban)?","answerTex":"\\texttt{46 65 40 81}","steps":["Negáláshoz csak a legelső bitet (előjelbit) kell invertálni!","`C` $= 1100_{(2)} \\xrightarrow{\\text{MSB invert}} 0100_{(2)} =$ `4`. A többi byte változatlan: `46 65 40 81`."],"check":{"type":"text","placeholder":"Pl. 46 65 40 81","norm":["46654081"]}},"F32_NEG_42":{"prompt":"Egyszeres lebegőpontos számábrázolással `42 EF 60 00` alakban ábrázolunk egy értéket. Hogyan néz ki ennek a negáltja (hexadecimális alakban)?","answerTex":"\\texttt{C2 EF 60 00}","steps":["Az első bit (előjelbit) invertálása: `4` $= 0100_{(2)} \\to 1100_{(2)} =$ `C`.","Eredmény: `C2 EF 60 00`."],"check":{"type":"text","placeholder":"Pl. C2 EF 60 00","norm":["C2EF6000"]}},"S_RANGE_13":{"prompt":"13 biten szeretnénk előjeles egész értékeket ábrázolni. Mekkora az ábrázolási tartomány?","answerTex":"[-2^{12},\\; 2^{12}-1] = [-4096,\\; 4095]","steps":["$k$ biten előjeles egész tartomány: $[-2^{k-1},\\; 2^{k-1}-1]$.","$k=13 \\Rightarrow [-4096,\\; 4095]$."],"check":{"type":"text","placeholder":"Pl. [-4096, 4095]","norm":["[-4096,4095]"]}},"S_RANGE_14":{"prompt":"14 biten szeretnénk előjeles egész értékeket ábrázolni. Mekkora az ábrázolási tartomány?","answerTex":"[-2^{13},\\; 2^{13}-1] = [-8192,\\; 8191]","steps":["$k=14 \\Rightarrow [-2^{13},\\; 2^{13}-1] = [-8192,\\; 8191]$."],"check":{"type":"text","placeholder":"Pl. [-8192, 8191]","norm":["[-8192,8191]"]}},"S_RANGE_17":{"prompt":"17 biten szeretnénk előjeles egész értékeket ábrázolni. Mekkora az ábrázolási tartomány?","answerTex":"[-2^{16},\\; 2^{16}-1] = [-65536,\\; 65535]","steps":["$k=17 \\Rightarrow [-2^{16},\\; 2^{16}-1] = [-65536,\\; 65535]$."],"check":{"type":"text","placeholder":"Pl. [-65536, 65535]","norm":["[-65536,65535]"]}},"U2B_MINMAX":{"prompt":"2 byte-os előjel nélküli egészek esetében hogy néz ki hexadecimális alakban a legkisebb és a legnagyobb ábrázolható érték?","answerTex":"\\text{Legkisebb: } \\texttt{00 00}\\;(0), \\quad \\text{Legnagyobb: } \\texttt{FF FF}\\;(65535)","steps":["2 byte = 16 bit. Minden bit 0 $\\Rightarrow$ `00 00`; minden bit 1 $\\Rightarrow$ `FF FF`."]},"S3B_MINMAX":{"prompt":"3 byte-os előjeles egészek esetében hogy néz ki hexadecimális alakban a legkisebb és a legnagyobb ábrázolható érték?","answerTex":"\\text{Legkisebb: } \\texttt{80 00 00}\\;(-2^{23}), \\quad \\text{Legnagyobb: } \\texttt{7F FF FF}\\;(2^{23}-1)","steps":["Kettes komplemensben a legkisebb érték az MSB=1, többi 0: `1000 0000 0000 0000 0000 0000` $=$ `80 00 00` ($-8\\,388\\,608$).","A legnagyobb érték az MSB=0, többi 1: `0111 1111 1111 1111 1111 1111` $=$ `7F FF FF` ($8\\,388\\,607$)."]},"BYTES_22_30":{"prompt":"Legalább hány byte szükséges a $22^{30}$ érték előjel nélküli egészként való ábrázolásához?","answerTex":"\\lceil (\\lfloor 30 \\log_2 22 \\rfloor + 1) / 8 \\rceil = \\lceil 134 / 8 \\rceil = 17\\text{ byte}","steps":["Bitek száma: $\\lfloor 30 \\cdot \\log_2 22 \\rfloor + 1 = \\lfloor 133{,}78 \\rfloor + 1 = 134\\text{ bit}$.","Byte-ok száma: $\\lceil 134 / 8 \\rceil = 17\\text{ byte}$."],"check":{"type":"num","expected":17}},"BITS_31_44":{"prompt":"Legalább hány bit szükséges a $31^{44}$ érték előjel nélküli egészként való ábrázolásához?","answerTex":"\\lfloor 44 \\cdot \\log_2 31 \\rfloor + 1 = \\lfloor 217{,}98 \\rfloor + 1 = 218\\text{ bit}","steps":["$44 \\cdot \\frac{\\ln 31}{\\ln 2} \\approx 44 \\cdot 4{,}9542 = 217{,}985$.","$\\lfloor 217{,}985 \\rfloor + 1 = 218\\text{ bit}$."],"check":{"type":"num","expected":218}},"BITS_10_14":{"prompt":"Egy egész értékről tudjuk, hogy $[0, 10^{14}]$ intervallumon változhat. Legalább mennyi bit szükséges az ábrázolásához?","answerTex":"\\lfloor 14 \\cdot \\log_2 10 \\rfloor + 1 = \\lfloor 46{,}507 \\rfloor + 1 = 47\\text{ bit}","steps":["$14 \\cdot 3{,}32193 \\approx 46{,}507 \\Rightarrow 47\\text{ bit}$."],"check":{"type":"num","expected":47}},"BITS_10_20":{"prompt":"Egy egész értékről tudjuk, hogy $[0, 10^{20}]$ intervallumon változhat. Legalább mennyi bit szükséges az ábrázolásához?","answerTex":"\\lfloor 20 \\cdot \\log_2 10 \\rfloor + 1 = \\lfloor 66{,}438 \\rfloor + 1 = 67\\text{ bit}","steps":["$20 \\cdot 3{,}32193 \\approx 66{,}438 \\Rightarrow 67\\text{ bit}$."],"check":{"type":"num","expected":67}},"BYTES_15_70":{"prompt":"Legalább hány byte szükséges a $15^{70}$ érték előjel nélküli egészként való ábrázolásához?","answerTex":"\\lceil (\\lfloor 70 \\log_2 15 \\rfloor + 1) / 8 \\rceil = \\lceil 274 / 8 \\rceil = 35\\text{ byte}","steps":["Bitek: $\\lfloor 70 \\cdot 3{,}90689 \\rfloor + 1 = 274\\text{ bit}$.","Byte-ok: $\\lceil 274 / 8 \\rceil = 35\\text{ byte}$."],"check":{"type":"num","expected":35}},"BITS_111011011":{"prompt":"Legalább hány bit szükséges az $111011011$ érték előjel nélküli egészként való ábrázolásához?","answerTex":"\\lfloor \\log_2(111\\,011\\,011) \\rfloor + 1 = 27\\text{ bit}","steps":["CSAPDA! Nincs $(2)$ alsó index, tehát ez **tízes számrendszerbeli** szám ($111\\,011\\,011$)!","$2^{26} = 67\\,108\\,864 < 111\\,011\\,011 < 134\\,217\\,728 = 2^{27} \\Rightarrow 27\\text{ bit}$."],"check":{"type":"num","expected":27}},"BITS_1001101":{"prompt":"Legalább hány bit szükséges az $1001101$ érték előjel nélküli egészként való ábrázolásához?","answerTex":"\\lfloor \\log_2(1\\,001\\,101) \\rfloor + 1 = 20\\text{ bit}","steps":["CSAPDA! Nincs $(2)$ alsó index, tehát ez **tízes számrendszerbeli** ($1\\,001\\,101$)!","$2^{19} = 524\\,288 < 1\\,001\\,101 < 1\\,048\\,576 = 2^{20} \\Rightarrow 20\\text{ bit}$."],"check":{"type":"num","expected":20}},"BYTES_77744433":{"prompt":"Legalább hány byte szükséges a $77744433$ érték előjel nélküli egészként való ábrázolásához?","answerTex":"\\lceil 27 / 8 \\rceil = 4\\text{ byte}","steps":["Bitek: $\\lfloor \\log_2(77\\,744\\,433) \\rfloor + 1 = 27\\text{ bit}$.","Byte-ok: $\\lceil 27/8 \\rceil = 4\\text{ byte}$ (3 byte-on max $2^{24}-1 = 16\\,777\\,215$ fér el)."],"check":{"type":"num","expected":4}},"BYTES_87023121":{"prompt":"Legalább hány byte szükséges a $87023121$ érték előjel nélküli egészként való ábrázolásához?","answerTex":"\\lceil 27 / 8 \\rceil = 4\\text{ byte}","steps":["Bitek: $\\lfloor \\log_2(87\\,023\\,121) \\rfloor + 1 = 27\\text{ bit}$.","Byte-ok: $\\lceil 27/8 \\rceil = 4\\text{ byte}$."],"check":{"type":"num","expected":4}},"HEX_0A0B0C_S":{"prompt":"Milyen értéket ábrázolnak a `0A 0B 0C` előjeles egészként (hexadecimális alakban) megadott byte-ok?","answerTex":"\\texttt{0A0B0C}_{(16)} = 658\\,188","steps":["MSB ellenőrzés: az első számjegy `0` ($0000_{(2)}$), tehát az MSB = 0 $\\Rightarrow$ **pozitív**!","$10\\cdot 16^4 + 11\\cdot 16^2 + 12 = 655\\,360 + 2\\,816 + 12 = 658\\,188$."],"check":{"type":"num","expected":658188}},"HEX_0A0B0C_U":{"prompt":"Milyen értéket ábrázolnak a `0A 0B 0C` előjel nélküli egészként (hexadecimális alakban) megadott byte-ok?","answerTex":"\\texttt{0A0B0C}_{(16)} = 658\\,188","steps":["$10\\cdot 16^4 + 11\\cdot 16^2 + 12 = 655\\,360 + 2\\,816 + 12 = 658\\,188$."],"check":{"type":"num","expected":658188}},"HEX_CD7070_U":{"prompt":"Milyen értéket ábrázolnak az `CD 70 70` előjel nélküli egészként (hexadecimális alakban) megadott byte-ok?","answerTex":"\\texttt{CD7070}_{(16)} = 13\\,463\\,664","steps":["$12\\cdot 16^5 + 13\\cdot 16^4 + 7\\cdot 16^3 + 7\\cdot 16 = 12\\,582\\,912 + 851\\,968 + 28\\,672 + 112 = 13\\,463\\,664$."],"check":{"type":"num","expected":13463664}},"HEX_A0B0C0_U":{"prompt":"Milyen értéket ábrázolnak a `A0 B0 C0` előjel nélküli egészként (hexadecimális alakban) megadott byte-ok?","answerTex":"\\texttt{A0B0C0}_{(16)} = 10\\,531\\,008","steps":["$10\\cdot 16^5 + 11\\cdot 16^3 + 12\\cdot 16 = 10\\,485\\,760 + 45\\,056 + 192 = 10\\,531\\,008$."],"check":{"type":"num","expected":10531008}},"HEX_101011_U":{"prompt":"Milyen értéket ábrázolnak az `10 10 11` előjel nélküli egészként (hexadecimális alakban) megadott byte-ok?","answerTex":"\\texttt{101011}_{(16)} = 1\\,052\\,689","steps":["$1\\cdot 16^5 + 1\\cdot 16^3 + 1\\cdot 16 + 1 = 1\\,048\\,576 + 4\\,096 + 16 + 1 = 1\\,052\\,689$."],"check":{"type":"num","expected":1052689}},"HEX_AF81C8_S":{"prompt":"Milyen értéket ábrázolnak az `AF 81 C8` előjeles egészként (hexadecimális alakban) megadott byte-ok?","answerTex":"-\\texttt{507E38}_{(16)} = -5\\,275\\,192","steps":["MSB ellenőrzés: `A` $= 1010_{(2)}$, tehát az MSB = 1 $\\Rightarrow$ **negatív** (kettes komplemens)!","Kettes komplemens képzése: `FFFFFF` $-$ `AF81C8` $+ 1 =$ `507E37` $+ 1 =$ `507E38`.","$5\\cdot 16^5 + 7\\cdot 16^3 + 14\\cdot 16^2 + 3\\cdot 16 + 8 = 5\\,242\\,880 + 28\\,672 + 3\\,584 + 48 + 8 = 5\\,275\\,192$.","Előjellel együtt: $-5\\,275\\,192$."],"check":{"type":"num","expected":-5275192}},"DEF_ENDIAN":{"prompt":"Mit jelent a Big Endian és Little Endian ábrázolási mód?","answerTex":"\\text{Big Endian: MSB elöl} \\quad|\\quad \\text{Little Endian: LSB elöl}","steps":["Több byte-on tárolt adatok byte-sorrendjét (bájtsorrendjét) határozzák meg a memóriában:","**Big Endian:** a legnagyobb helyiértékű byte (MSB) kerül az alacsonyabb memóriacímre (első helyre).","**Little Endian:** a legkisebb helyiértékű byte (LSB) kerül az alacsonyabb memóriacímre (első helyre)."]}},"T3_BANK":{"HA_CIRCUIT":{"prompt":"Rajzolja fel a félösszeadó (*Half Adder*) logikai kapuáramkörét!","answerTex":"c = x \\wedge y, \\quad s = x \\oplus y","svgType":"half_adder","steps":["Két bemenet ($x, y$), két kimenet: $c$ (átvitel / carry) és $s$ (összeg / sum).","Két téglalap kapu: egy $\\wedge$ kapu adja $c$-t, egy $\\oplus$ kapu adja $s$-t."]},"HA_TABLE":{"prompt":"Írja fel a félösszeadó (*Half Adder*) művelettábláját!","answerTex":"\\begin{array}{cc|cc} x & y & c & s \\\\ \\hline 0 & 0 & 0 & 0 \\\\ 0 & 1 & 0 & 1 \\\\ 1 & 0 & 0 & 1 \\\\ 1 & 1 & 1 & 0 \\end{array}","steps":["$c = x \\wedge y$ (átviteli bit), $s = x \\oplus y$ (összeg bit)."]},"DEF_KNF":{"prompt":"Definiálja a konjunktív normál forma fogalmát!","answerTex":"\\text{KNF: Elemi diszjunkciók konjunkciója.}","steps":["Elemi diszjunkció: változók vagy negáltjaiknak a diszjunkciója, melyben a változók legfeljebb egyszer fordulhatnak elő.","Konjunktív normál forma (KNF): elemi diszjunkciók konjunkciója."]},"DEF_DNF":{"prompt":"Definiálja a diszjunktív normál forma fogalmát!","answerTex":"\\text{DNF: Elemi konjunkciók diszjunkciója.}","steps":["Elemi konjunkció: változók vagy negáltjaiknak a konjunkciója, melyben a változók legfeljebb egyszer fordulhatnak elő.","Diszjunktív normál forma (DNF): elemi konjunkciók diszjunkciója."]},"DEF_EL_DISJ":{"prompt":"Definiálja az elemi diszjunkció fogalmát!","answerTex":"\\text{Változók vagy negáltjaik diszjunkciója (egy változó max. 1x).}","steps":["Változók vagy negáltjaiknak a diszjunkciója, melyben a változók legfeljebb egyszer fordulhatnak elő."]},"DEF_EL_CONJ":{"prompt":"Definiálja az elemi konjunkció fogalmát!","answerTex":"\\text{Változók vagy negáltjaik konjunkciója (egy változó max. 1x).}","steps":["Változók vagy negáltjaiknak a konjunkciója, melyben a változók legfeljebb egyszer fordulhatnak elő."]},"LOG_N_OPS":{"prompt":"Mennyi a lehetséges, $n$-változós műveletek száma a logikai halmazon?","answerTex":"2^{2^n}","steps":["$n$ logikai változóra $2^n$ bemeneti sor létezik az igazságtáblában, minden sorhoz $2$ kimeneti érték ($0$ vagy $1$) rendelhető, így $2^{2^n}$."]},"LOG_3_OPS":{"prompt":"Mennyi lehetséges 3 változós logikai művelet van?","answerTex":"2^{2^3} = 2^8 = 256","steps":["$n=3$ esetén $2^{2^3} = 2^8 = 256$."],"check":{"type":"num","expected":256}},"LOG_4_OPS":{"prompt":"Mennyi lehetséges 4 változós logikai művelet van?","answerTex":"2^{2^4} = 2^{16} = 65\\,536","steps":["$n=4$ esetén $2^{2^4} = 2^{16} = 65\\,536$."],"check":{"type":"num","expected":65536}},"LOG_NON_COMM":{"prompt":"Adjon példát olyan bináris, logikai műveletre, amelyik nem kommutatív! (Írja fel az operátor nevét és jelölését is!)","answerTex":"\\text{Implikáció: } x \\rightarrow y","steps":["Ellenpélda: $0 \\to 1 = 1$, de $1 \\to 0 = 0$, tehát az implikáció ($\\to$) nem kommutatív."]},"LOG_4_COMM":{"prompt":"Adjon meg legalább 4 bináris logikai műveletet, amely kommutatív! (Írja fel az operátor nevét és jelölését is!)","answerTex":"\\text{Konjunkció } (\\wedge),\\; \\text{Diszjunkció } (\\vee),\\; \\text{Antivalencia } (\\oplus),\\; \\text{Ekvivalencia } (\\leftrightarrow)","steps":["További jó válaszok: Pierce-nyíl ($\\downarrow$), Sheffer-vonás ($\\mid$)."]},"EXPR_PIERCE":{"prompt":"Írja fel az $\\wedge, \\vee, \\neg$ műveleteket a Pierce nyíl ($\\downarrow$) segítségével!","answerTex":"\\overline{x} = x \\downarrow x, \\quad x \\vee y = (x \\downarrow y) \\downarrow (x \\downarrow y), \\quad x \\wedge y = (x \\downarrow x) \\downarrow (y \\downarrow y)","steps":["A Pierce-nyíl (NOR) jelentése: $x \\downarrow y = \\overline{x \\vee y} = \\overline{x} \\wedge \\overline{y}$.","Negáció: $x \\downarrow x = \\overline{x \\vee x} = \\overline{x}$.","Diszjunkció: $(x \\downarrow y) \\downarrow (x \\downarrow y) = \\overline{\\overline{x \\vee y}} = x \\vee y$.","Konjunkció: $(x \\downarrow x) \\downarrow (y \\downarrow y) = \\overline{x} \\downarrow \\overline{y} = \\overline{\\overline{x}} \\wedge \\overline{\\overline{y}} = x \\wedge y$."]},"EXPR_SHEFFER":{"prompt":"Írja fel az $\\wedge, \\vee, \\neg$ műveleteket a Scheffer vonás ($\\mid$) segítségével!","answerTex":"\\overline{x} = x \\mid x, \\quad x \\wedge y = (x \\mid y) \\mid (x \\mid y), \\quad x \\vee y = (x \\mid x) \\mid (y \\mid y)","steps":["A Sheffer-vonás (NAND) jelentése: $x \\mid y = \\overline{x \\wedge y} = \\overline{x} \\vee \\overline{y}$.","Negáció: $x \\mid x = \\overline{x \\wedge x} = \\overline{x}$.","Konjunkció: $(x \\mid y) \\mid (x \\mid y) = \\overline{\\overline{x \\wedge y}} = x \\wedge y$.","Diszjunkció: $(x \\mid x) \\mid (y \\mid y) = \\overline{x} \\mid \\overline{y} = \\overline{\\overline{x}} \\vee \\overline{\\overline{y}} = x \\vee y$."]},"EXPR_EQV":{"prompt":"Írja fel az ekvivalencia műveletet $\\wedge, \\vee, \\neg$ műveletek segítségével!","answerTex":"x \\leftrightarrow y = (x \\wedge y) \\vee (\\overline{x} \\wedge \\overline{y}) = (\\overline{x} \\vee y) \\wedge (x \\vee \\overline{y})","steps":["Bármelyik (DNF vagy KNF) alak elfogadható."]},"EXPR_XOR":{"prompt":"Írja fel az antivalencia műveletet $\\wedge, \\vee, \\neg$ műveletek segítségével!","answerTex":"x \\oplus y = (\\overline{x} \\wedge y) \\vee (x \\wedge \\overline{y}) = (x \\vee y) \\wedge (\\overline{x} \\vee \\overline{y})","steps":["Bármelyik (DNF vagy KNF) alak elfogadható."]},"ID_IMP_NON_ASSOC":{"prompt":"Lássa be, hogy az implikáció művelete nem asszociatív!","answerTex":"(0 \\to 0) \\to 0 = 1 \\to 0 = 0 \\;\\neq\\; 1 = 0 \\to 1 = 0 \\to (0 \\to 0)","steps":["Az asszociativitás azt jelentené, hogy minden $a,b,c$-re $(a \\to b) \\to c = a \\to (b \\to c)$.","Ellenpélda: $a = 0, b = 0, c = 0$ esetén a bal oldal $0$, a jobb oldal $1$, így nem asszociatív."]},"ID_L1":{"prompt":"Lássa be a következő azonosságot! $\\overline{a} \\vee b \\vee c = a \\to ((\\overline{c} \\to b) \\wedge (a \\vee \\overline{b}))$","answerTex":"a \\to ((c \\vee b) \\wedge (a \\vee \\overline{b})) = \\overline{a} \\vee ((b \\vee c) \\wedge (a \\vee \\overline{b})) = \\overline{a} \\vee b \\vee c","steps":["Jobb oldal átalakítása: $\\overline{c} \\to b = c \\vee b$, és $x \\to y = \\overline{x} \\vee y$.","$\\overline{a} \\vee ((b \\vee c) \\wedge (a \\vee \\overline{b})) = (\\overline{a} \\vee b \\vee c) \\wedge (\\overline{a} \\vee a \\vee \\overline{b})$ (disztributivitás).","Mivel $\\overline{a} \\vee a = 1$, a második zárójel $1 \\vee \\overline{b} = 1$, így marad $\\overline{a} \\vee b \\vee c$."]},"ID_L2":{"prompt":"Lássa be a következő azonosságot! $(\\overline{a} \\wedge b \\wedge \\overline{c}) \\vee (a \\wedge c) \\vee (\\overline{b} \\wedge c) = \\overline{c} \\leftrightarrow (\\overline{a} \\wedge b)$","answerTex":"\\overline{c} \\leftrightarrow (\\overline{a} \\wedge b) = (\\overline{c} \\wedge \\overline{a} \\wedge b) \\vee (c \\wedge \\overline{\\overline{a} \\wedge b}) = (\\overline{a} \\wedge b \\wedge \\overline{c}) \\vee (a \\wedge c) \\vee (\\overline{b} \\wedge c)","steps":["Jobb oldal: $x \\leftrightarrow y = (x \\wedge y) \\vee (\\overline{x} \\wedge \\overline{y})$.","De Morgan: $\\overline{\\overline{a} \\wedge b} = a \\vee \\overline{b}$.","Disztributivitás: $c \\wedge (a \\vee \\overline{b}) = (a \\wedge c) \\vee (\\overline{b} \\wedge c)$, amivel megkaptuk a bal oldalt."]},"ID_L3":{"prompt":"Lássa be a következő azonosságot! $(\\overline{a} \\vee c) \\wedge (b \\vee \\overline{c}) = (c \\to b) \\leftrightarrow (a \\to c)$","answerTex":"(\\overline{c} \\vee b) \\leftrightarrow (\\overline{a} \\vee c) = (\\overline{a} \\vee c) \\wedge (b \\vee \\overline{c})","steps":["Jobb oldal: $c \\to b = \\overline{c} \\vee b$, $a \\to c = \\overline{a} \\vee c$.","Ekvivalencia: $((\\overline{c}\\vee b) \\wedge (\\overline{a}\\vee c)) \\vee (\\overline{\\overline{c}\\vee b} \\wedge \\overline{\\overline{a}\\vee c})$.","A második tag: $(c \\wedge \\overline{b}) \\wedge (a \\wedge \\overline{c}) = (c \\wedge \\overline{c}) \\wedge a \\wedge \\overline{b} = 0$!","Így csak az első tag marad: $(\\overline{a} \\vee c) \\wedge (b \\vee \\overline{c})$."]},"ID_L4":{"prompt":"Lássa be a következő azonosságot! $(p \\vee r) \\wedge (\\overline{q} \\vee r) = \\overline{(p \\to q) \\wedge \\overline{r}}$","answerTex":"\\overline{(\\overline{p} \\vee q) \\wedge \\overline{r}} = \\overline{\\overline{p} \\vee q} \\vee r = (p \\wedge \\overline{q}) \\vee r = (p \\vee r) \\wedge (\\overline{q} \\vee r)","steps":["Jobb oldal: $p \\to q = \\overline{p} \\vee q$.","De Morgan: $\\overline{(\\overline{p} \\vee q) \\wedge \\overline{r}} = (p \\wedge \\overline{q}) \\vee r$.","Disztributivitás: $(p \\vee r) \\wedge (\\overline{q} \\vee r)$."]},"ID_L5":{"prompt":"Lássa be a következő azonosságot! $\\overline{a} \\wedge (\\overline{b} \\vee \\overline{c}) \\wedge (b \\vee c) = a \\downarrow (c \\leftrightarrow b)$","answerTex":"a \\downarrow (c \\leftrightarrow b) = \\overline{a} \\wedge \\overline{c \\leftrightarrow b} = \\overline{a} \\wedge (c \\oplus b) = \\overline{a} \\wedge (\\overline{b} \\vee \\overline{c}) \\wedge (b \\vee c)","steps":["Pierce-nyíl: $a \\downarrow X = \\overline{a} \\wedge \\overline{X}$.","Az ekvivalencia negáltja az antivalencia: $\\overline{c \\leftrightarrow b} = b \\oplus c = (b \\vee c) \\wedge (\\overline{b} \\vee \\overline{c})$."]},"ID_L6":{"prompt":"Lássa be a következő azonosságot! $1 = ((x \\mid \\overline{y}) \\downarrow x) \\mid \\overline{z}$","answerTex":"((x \\mid \\overline{y}) \\downarrow x) = \\overline{\\overline{x \\wedge \\overline{y}}} \\wedge \\overline{x} = (x \\wedge \\overline{y}) \\wedge \\overline{x} = 0 \\;\\Rightarrow\\; 0 \\mid \\overline{z} = \\overline{0 \\wedge \\overline{z}} = 1","steps":["$x \\mid \\overline{y} = \\overline{x \\wedge \\overline{y}}$.","Pierce-nyíl: $A \\downarrow x = \\overline{A} \\wedge \\overline{x} = (x \\wedge \\overline{y}) \\wedge \\overline{x} = (x \\wedge \\overline{x}) \\wedge \\overline{y} = 0$.","Sheffer-vonás $0$-val: $0 \\mid \\overline{z} = \\overline{0 \\wedge \\overline{z}} = \\overline{0} = 1$."]},"ID_L7":{"prompt":"Lássa be a következő azonosságot! $\\overline{a} \\wedge \\overline{b} \\wedge \\overline{c} = a \\downarrow (\\overline{c} \\to b)$","answerTex":"a \\downarrow (\\overline{c} \\to b) = \\overline{a} \\wedge \\overline{c \\vee b} = \\overline{a} \\wedge \\overline{b} \\wedge \\overline{c}","steps":["$\\overline{c} \\to b = c \\vee b$.","Pierce-nyíl + De Morgan: $\\overline{a} \\wedge \\overline{c \\vee b} = \\overline{a} \\wedge \\overline{b} \\wedge \\overline{c}$."]},"ID_L8":{"prompt":"Lássa be a következő azonosságot! $(a \\vee c) \\wedge (a \\vee \\overline{b} \\vee c) = ((a \\to b) \\wedge \\overline{c}) \\to a$","answerTex":"\\overline{(\\overline{a} \\vee b) \\wedge \\overline{c}} \\vee a = (a \\wedge \\overline{b}) \\vee c \\vee a = a \\vee c = (a \\vee c) \\wedge (a \\vee \\overline{b} \\vee c)","steps":["Jobb oldal: $\\overline{(\\overline{a}\\vee b)\\wedge \\overline{c}} \\vee a = (a \\wedge \\overline{b}) \\vee c \\vee a = a \\vee c$ (elnyelés: $(a\\wedge\\overline{b}) \\vee a = a$).","Bal oldal: $(a \\vee c) \\wedge ((a \\vee c) \\vee \\overline{b}) = a \\vee c$ (elnyelés). Mindkét oldal $a \\vee c$!"]}},"T4_BANK":{"BIT_C_XOR_BUA":{"prompt":"Bittömbök: $A = [0,1,1,0,1,1,1],\\; B = [1,1,0,0,1,0,1],\\; C = [0,0,1,0,1,1,0]$. Írja fel a $C \\triangle (B \\cup A)$ halmazt!","answerTex":"[1, 1, 0, 0, 0, 0, 1]","steps":["$B \\cup A = [1,1,1,0,1,1,1]$.","$C \\triangle (B \\cup A) = [0,0,1,0,1,1,0] \\oplus [1,1,1,0,1,1,1] = [1,1,0,0,0,0,1]$."],"check":{"type":"text","placeholder":"Pl. [1,1,0,0,0,0,1]","norm":["[1,1,0,0,0,0,1]","1100001"]}},"BIT_C_DIFF_BXORA":{"prompt":"Bittömbök: $A = [0,1,1,0,1,1,1],\\; B = [1,1,0,0,1,0,1],\\; C = [0,0,1,0,1,1,0]$. Írja fel a $C \\setminus (B \\triangle A)$ halmazt!","answerTex":"[0, 0, 0, 0, 1, 0, 0]","steps":["$B \\triangle A = [1,0,1,0,0,1,0]$.","$C \\setminus (B \\triangle A) = [0,0,1,0,1,1,0] \\setminus [1,0,1,0,0,1,0] = [0,0,0,0,1,0,0]$."],"check":{"type":"text","placeholder":"Pl. [0,0,0,0,1,0,0]","norm":["[0,0,0,0,1,0,0]","0000100"]}},"BIT_C_DIFF_BU_NA":{"prompt":"Bittömbök: $A = [0,1,1,0,1,1,1],\\; B = [1,1,0,0,1,0,1],\\; C = [0,0,1,0,1,1,0]$. Írja fel a $C \\setminus (B \\cup \\overline{A})$ halmazt!","answerTex":"[0, 0, 1, 0, 0, 1, 0]","steps":["$\\overline{A} = [1,0,0,1,0,0,0]$.","$B \\cup \\overline{A} = [1,1,0,1,1,0,1]$.","$C \\setminus (B \\cup \\overline{A}) = [0,0,1,0,1,1,0] \\setminus [1,1,0,1,1,0,1] = [0,0,1,0,0,1,0]$."],"check":{"type":"text","placeholder":"Pl. [0,0,1,0,0,1,0]","norm":["[0,0,1,0,0,1,0]","0010010"]}},"BIT_C_DIFF_NB_XORA":{"prompt":"Bittömbök: $A = [0,1,1,0,1,1,1],\\; B = [1,1,0,0,1,0,1],\\; C = [0,0,1,0,1,1,0]$. Írja fel a $C \\setminus (\\overline{B} \\triangle A)$ halmazt!","answerTex":"[0, 0, 1, 0, 0, 1, 0]","steps":["$\\overline{B} = [0,0,1,1,0,1,0]$.","$\\overline{B} \\triangle A = [0,1,0,1,1,0,1]$.","$C \\setminus (\\overline{B} \\triangle A) = [0,0,1,0,1,1,0] \\setminus [0,1,0,1,1,0,1] = [0,0,1,0,0,1,0]$."],"check":{"type":"text","placeholder":"Pl. [0,0,1,0,0,1,0]","norm":["[0,0,1,0,0,1,0]","0010010"]}},"BIT_C_DIFF_NBUA":{"prompt":"Bittömbök: $A = [0,1,1,0,1,1,1],\\; B = [1,1,0,0,1,0,1],\\; C = [0,0,1,0,1,1,0]$. Írja fel a $C \\setminus (\\overline{B} \\cup A)$ halmazt!","answerTex":"[0, 0, 0, 0, 0, 0, 0]","steps":["$\\overline{B} = [0,0,1,1,0,1,0]$, $\\overline{B} \\cup A = [0,1,1,1,1,1,1]$.","$C \\setminus (\\overline{B} \\cup A) = [0,0,0,0,0,0,0]$."],"check":{"type":"text","placeholder":"Pl. [0,0,0,0,0,0,0]","norm":["[0,0,0,0,0,0,0]","0000000"]}},"BIT_C_DIFF_BUA":{"prompt":"Bittömbök: $A = [0,1,1,0,1,1,1],\\; B = [1,1,0,0,1,0,1],\\; C = [0,0,1,0,1,1,0]$. Írja fel a $C \\setminus (B \\cup A)$ halmazt!","answerTex":"[0, 0, 0, 0, 0, 0, 0]","steps":["$B \\cup A = [1,1,1,0,1,1,1]$.","Mivel $C$ minden 1-es pozícióján $B \\cup A$ is 1, ezért $C \\setminus (B \\cup A) = [0,0,0,0,0,0,0]$."],"check":{"type":"text","placeholder":"Pl. [0,0,0,0,0,0,0]","norm":["[0,0,0,0,0,0,0]","0000000"]}},"BIT_NC_DIFF_BUA":{"prompt":"Bittömbök: $A = [0,1,1,0,1,1,1],\\; B = [1,1,0,0,1,0,1],\\; C = [0,0,1,0,1,1,0]$. Írja fel a $\\overline{C} \\setminus (B \\cup A)$ halmazt!","answerTex":"[0, 0, 0, 1, 0, 0, 0]","steps":["$\\overline{C} = [1,1,0,1,0,0,1]$, $B \\cup A = [1,1,1,0,1,1,1]$.","$\\overline{C} \\setminus (B \\cup A) = [0,0,0,1,0,0,0]$."],"check":{"type":"text","placeholder":"Pl. [0,0,0,1,0,0,0]","norm":["[0,0,0,1,0,0,0]","0001000"]}},"BIT_C_XOR_BCAPA":{"prompt":"Bittömbök: $A = [0,1,1,0,1,1,1],\\; B = [1,1,0,0,1,0,1],\\; C = [0,0,1,0,1,1,0]$. Írja fel a $C \\triangle (B \\cap A)$ halmazt!","answerTex":"[0, 1, 1, 0, 0, 1, 1]","steps":["$B \\cap A = [0,1,0,0,1,0,1]$.","$C \\triangle (B \\cap A) = [0,0,1,0,1,1,0] \\oplus [0,1,0,0,1,0,1] = [0,1,1,0,0,1,1]$."],"check":{"type":"text","placeholder":"Pl. [0,1,1,0,0,1,1]","norm":["[0,1,1,0,0,1,1]","0110011"]}},"BIT1_AUB_AXORB":{"prompt":"Bittömbök: $A = [0,1,1,0,1,1,1],\\; B = [1,1,0,0,1,0,1]$. Írja fel az $A \\cup B$ és $A \\triangle B$ halmazokat!","answerTex":"A \\cup B = [1,1,1,0,1,1,1], \\quad A \\triangle B = [1,0,1,0,0,1,0]","steps":["$A \\cup B$ (OR): $[1,1,1,0,1,1,1]$.","$A \\triangle B$ (XOR): $[1,0,1,0,0,1,0]$."]},"BIT1_BDA_NAUNB":{"prompt":"Bittömbök: $A = [0,1,1,0,1,1,1],\\; B = [1,1,0,0,1,0,1]$. Írja fel a $B \\setminus A$ és $\\overline{A} \\cup \\overline{B}$ halmazokat!","answerTex":"B \\setminus A = [1,0,0,0,0,0,0], \\quad \\overline{A} \\cup \\overline{B} = [1,0,1,1,0,1,0]","steps":["$B \\setminus A$: $[1,0,0,0,0,0,0]$.","$\\overline{A}=[1,0,0,1,0,0,0],\\; \\overline{B}=[0,0,1,1,0,1,0] \\Rightarrow \\overline{A} \\cup \\overline{B} = [1,0,1,1,0,1,0]$."]},"BIT2_ACAPB_ADB":{"prompt":"Bittömbök: $A = [1,0,1,0,1,0,1],\\; B = [1,1,1,0,0,0,0]$. Írja fel az $A \\cap B$ és $A \\setminus B$ halmazokat!","answerTex":"A \\cap B = [1,0,1,0,0,0,0], \\quad A \\setminus B = [0,0,0,0,1,0,1]","steps":["$A \\cap B$ (AND): $[1,0,1,0,0,0,0]$.","$A \\setminus B$: $[0,0,0,0,1,0,1]$."]},"BIT2_AUB_AXORB":{"prompt":"Bittömbök: $A = [1,0,1,0,1,0,1],\\; B = [1,1,1,0,0,0,0]$. Írja fel az $A \\cup B$ és $A \\triangle B$ halmazokat!","answerTex":"A \\cup B = [1,1,1,0,1,0,1], \\quad A \\triangle B = [0,1,0,0,1,0,1]","steps":["$A \\cup B$ (OR): $[1,1,1,0,1,0,1]$.","$A \\triangle B$ (XOR): $[0,1,0,0,1,0,1]$."]},"BIT2_NACAPB_AUNB":{"prompt":"Bittömbök: $A = [1,0,1,0,1,0,1],\\; B = [1,1,1,0,0,0,0]$. Írja fel az $\\overline{A} \\cap B$ és $A \\cup \\overline{B}$ halmazokat!","answerTex":"\\overline{A} \\cap B = [0,1,0,0,0,0,0], \\quad A \\cup \\overline{B} = [1,0,1,1,1,1,1]","steps":["$\\overline{A}=[0,1,0,1,0,1,0] \\Rightarrow \\overline{A}\\cap B = [0,1,0,0,0,0,0]$.","$\\overline{B}=[0,0,0,1,1,1,1] \\Rightarrow A\\cup\\overline{B} = [1,0,1,1,1,1,1]$."]},"SET_DIFF_NON_COMM":{"prompt":"Lássa be (az ismert azonosságok felhasználásával), hogy a halmazkülönbség művelete nem kommutatív!","answerTex":"A \\setminus B = A \\cap \\overline{B} \\;\\neq\\; B \\cap \\overline{A} = B \\setminus A","steps":["Legyen $A = H$ (alaphalmaz) és $B = \\emptyset$.","Ekkor $A \\setminus B = H \\cap \\overline{\\emptyset} = H \\cap H = H$, míg $B \\setminus A = \\emptyset \\cap \\overline{H} = \\emptyset$. Mivel $H \\neq \\emptyset$, a művelet nem kommutatív."]},"SET_DIFF_NON_ASSOC":{"prompt":"Lássa be (az ismert azonosságok felhasználásával), hogy a halmazkülönbség művelete nem asszociatív!","answerTex":"(A \\setminus B) \\setminus C = A \\cap \\overline{B} \\cap \\overline{C} \\;\\neq\\; (A \\cap \\overline{B}) \\cup (A \\cap C) = A \\setminus (B \\setminus C)","steps":["Bal oldal: $(A \\setminus B) \\setminus C = (A \\cap \\overline{B}) \\cap \\overline{C} = A \\cap \\overline{B} \\cap \\overline{C}$.","Jobb oldal: $A \\setminus (B \\setminus C) = A \\cap \\overline{B \\cap \\overline{C}} = A \\cap (\\overline{B} \\cup C) = (A \\cap \\overline{B}) \\cup (A \\cap C)$.","Ellenpélda: $A = C = H, B = \\emptyset \\Rightarrow$ bal oldal $\\emptyset$, jobb oldal $H$."]},"SET_3_COMM":{"prompt":"Adjon meg 3 kétváltozós halmazműveletet, amely kommutatív (névvel és jelöléssel)!","answerTex":"\\text{Metszet } (\\cap),\\quad \\text{Unió } (\\cup),\\quad \\text{Szimmetrikus differencia } (\\triangle)","steps":["Mindhárom kétváltozós halmazműveletnél $A \\circ B = B \\circ A$."]},"SET_ID_1":{"prompt":"Lássa be a következő azonosságot! $(F \\cap \\overline{G}) \\triangle \\overline{H} = (F \\cap \\overline{G} \\cap H) \\cup (\\overline{F} \\cap \\overline{H}) \\cup (G \\cap \\overline{H})$","answerTex":"((F \\cap \\overline{G}) \\cap H) \\cup (\\overline{F \\cap \\overline{G}} \\cap \\overline{H}) = (F \\cap \\overline{G} \\cap H) \\cup (\\overline{F} \\cap \\overline{H}) \\cup (G \\cap \\overline{H})","steps":["Szimmetrikus differencia definíciója: $X \\triangle \\overline{H} = (X \\cap H) \\cup (\\overline{X} \\cap \\overline{H})$.","$\\overline{F \\cap \\overline{G}} = \\overline{F} \\cup G$ (De Morgan).","Disztributivitás $\\overline{H}$-val: $(\\overline{F} \\cap \\overline{H}) \\cup (G \\cap \\overline{H})$."]},"SET_ID_2":{"prompt":"Lássa be a következő azonosságot! $\\overline{(A \\cup \\overline{B}) \\setminus \\overline{C}} = (\\overline{A} \\cup \\overline{C}) \\cap (B \\cup \\overline{C})$","answerTex":"\\overline{(A \\cup \\overline{B}) \\cap C} = \\overline{A \\cup \\overline{B}} \\cup \\overline{C} = (\\overline{A} \\cap B) \\cup \\overline{C} = (\\overline{A} \\cup \\overline{C}) \\cap (B \\cup \\overline{C})","steps":["$X \\setminus \\overline{C} = X \\cap C$.","De Morgan 2x, majd disztributivitás $\\overline{C}$-vel."]},"SET_ID_3":{"prompt":"Lássa be a következő azonosságot! $(A \\cap B) \\cup (B \\cap \\overline{C}) = B \\setminus (C \\cap \\overline{A})$","answerTex":"B \\setminus (C \\cap \\overline{A}) = B \\cap \\overline{C \\cap \\overline{A}} = B \\cap (\\overline{C} \\cup A) = (A \\cap B) \\cup (B \\cap \\overline{C})","steps":["Jobb oldalon $X \\setminus Y = X \\cap \\overline{Y}$, majd De Morgan és disztributivitás."]},"SET_ID_4":{"prompt":"Lássa be a következő azonosságot! $(P \\cap Q \\cap R) \\cup (P \\cap \\overline{Q} \\cap \\overline{R}) = P \\cap (Q \\triangle \\overline{R})$","answerTex":"P \\cap ((Q \\cap R) \\cup (\\overline{Q} \\cap \\overline{R})) = (P \\cap Q \\cap R) \\cup (P \\cap \\overline{Q} \\cap \\overline{R})","steps":["Jobb oldalon $Q \\triangle \\overline{R} = (Q \\cap \\overline{\\overline{R}}) \\cup (\\overline{Q} \\cap \\overline{R}) = (Q \\cap R) \\cup (\\overline{Q} \\cap \\overline{R})$.","Disztributivitás $P$-vel kiadja a bal oldalt."]},"SET_ID_5":{"prompt":"Lássa be a következő azonosságot! $\\overline{A \\cap B} \\cap (\\overline{A} \\cup C) = \\overline{A \\cap (B \\cup \\overline{C})}$","answerTex":"(\\overline{A} \\cup \\overline{B}) \\cap (\\overline{A} \\cup C) = \\overline{A} \\cup (\\overline{B} \\cap C) = \\overline{A \\cap (B \\cup \\overline{C})}","steps":["Bal oldalon De Morgan, majd disztributivitás fordítva ($overline{A}$ kiemelése), végül De Morgan visszafelé."]},"SET_ID_6":{"prompt":"Lássa be a következő azonosságot! $Q \\triangle \\overline{P \\cup R} = (P \\cap Q) \\cup (R \\cap Q) \\cup (\\overline{P} \\cap \\overline{Q} \\cap \\overline{R})$","answerTex":"(Q \\cap (P \\cup R)) \\cup (\\overline{Q} \\cap \\overline{P \\cup R}) = (P \\cap Q) \\cup (R \\cap Q) \\cup (\\overline{P} \\cap \\overline{Q} \\cap \\overline{R})","steps":["$Q \\triangle \\overline{X} = (Q \\cap X) \\cup (\\overline{Q} \\cap \\overline{X})$, majd disztributivitás és De Morgan."]},"SET_ID_7":{"prompt":"Lássa be a következő azonosságot! $P \\triangle (\\overline{R} \\setminus Q) = (P \\cap Q) \\cup (P \\cap R) \\cup (\\overline{P} \\cap \\overline{Q} \\cap \\overline{R})$","answerTex":"(P \\cap \\overline{\\overline{R} \\cap \\overline{Q}}) \\cup (\\overline{P} \\cap \\overline{R} \\cap \\overline{Q}) = (P \\cap (R \\cup Q)) \\cup (\\overline{P} \\cap \\overline{Q} \\cap \\overline{R})","steps":["$\\overline{R} \\setminus Q = \\overline{R} \\cap \\overline{Q}$, ennek komplementere $R \\cup Q$. Szimmetrikus differencia + disztributivitás."]},"SET_ID_8":{"prompt":"Lássa be a következő azonosságot! $(X \\cap \\overline{Y}) \\cup (X \\cap Z) = (X \\setminus (Y \\cap \\overline{Z})) \\cap \\overline{Y \\setminus X}$","answerTex":"(X \\cap (\\overline{Y} \\cup Z)) \\cap (\\overline{Y} \\cup X) = X \\cap (\\overline{Y} \\cup Z) = (X \\cap \\overline{Y}) \\cup (X \\cap Z)","steps":["Jobb oldalon $\\overline{Y \\setminus X} = \\overline{Y} \\cup X$.","Mivel $X \\cap (\\overline{Y} \\cup X) = X$ (elnyelés), marad $X \\cap (\\overline{Y} \\cup Z) = (X \\cap \\overline{Y}) \\cup (X \\cap Z)$."]},"SET_ID_9":{"prompt":"Lássa be a következő azonosságot! $\\overline{X} \\setminus (Y \\cap \\overline{Z}) = \\overline{X \\cup Y} \\cup (\\overline{X} \\cap Z)$","answerTex":"\\overline{X} \\cap (\\overline{Y} \\cup Z) = (\\overline{X} \\cap \\overline{Y}) \\cup (\\overline{X} \\cap Z) = \\overline{X \\cup Y} \\cup (\\overline{X} \\cap Z)","steps":["$A \\setminus B = A \\cap \\overline{B}$, De Morgan, disztributivitás, majd De Morgan visszafelé."]}},"T6_FUNCS":{"F01":{"vars":["a","b","c"],"exprTex":"\\overline{a} \\leftrightarrow (b \\wedge c)","js":"(1-a) === (b & c) ? 1 : 0","astOrig":{"op":"↔","l":{"op":"¬","c":{"v":"a"}},"r":{"op":"∧","l":{"v":"b"},"r":{"v":"c"}}}},"F02":{"vars":["a","b","c"],"exprTex":"(c \\rightarrow a) \\wedge (\\overline{c} \\rightarrow b)","js":"((!c||a) && (c||b)) ? 1 : 0","astOrig":{"op":"∧","l":{"op":"→","l":{"v":"c"},"r":{"v":"a"}},"r":{"op":"→","l":{"op":"¬","c":{"v":"c"}},"r":{"v":"b"}}}},"F03":{"vars":["a","b","c"],"exprTex":"b \\rightarrow (a \\downarrow (b \\wedge c))","js":"(!b || !(a || (b & c))) ? 1 : 0","astOrig":{"op":"→","l":{"v":"b"},"r":{"op":"↓","l":{"v":"a"},"r":{"op":"∧","l":{"v":"b"},"r":{"v":"c"}}}}},"F04":{"vars":["p","q","r"],"exprTex":"p \\vee (q \\downarrow \\overline{r})","js":"(p || !(q || !r)) ? 1 : 0","astOrig":{"op":"∨","l":{"v":"p"},"r":{"op":"↓","l":{"v":"q"},"r":{"op":"¬","c":{"v":"r"}}}}},"F05":{"vars":["x","y","z"],"exprTex":"(x \\oplus \\overline{z}) \\mid (z \\wedge y)","js":"!(((x ^ (1-z))) && (z & y)) ? 1 : 0","astOrig":{"op":"|","l":{"op":"⊕","l":{"v":"x"},"r":{"op":"¬","c":{"v":"z"}}},"r":{"op":"∧","l":{"v":"z"},"r":{"v":"y"}}}},"F06":{"vars":["a","b","c"],"exprTex":"(a \\vee b \\vee c) \\oplus (a \\wedge b \\wedge c)","js":"((!!(a||b||c)) !== (!!(a&b&c))) ? 1 : 0","astOrig":{"op":"⊕","l":{"op":"∨","l":{"op":"∨","l":{"v":"a"},"r":{"v":"b"}},"r":{"v":"c"}},"r":{"op":"∧","l":{"op":"∧","l":{"v":"a"},"r":{"v":"b"}},"r":{"v":"c"}}}},"F07":{"vars":["a","b","c"],"exprTex":"\\overline{a} \\downarrow (c \\rightarrow b)","js":"!((1-a) || (!c || b)) ? 1 : 0","astOrig":{"op":"↓","l":{"op":"¬","c":{"v":"a"}},"r":{"op":"→","l":{"v":"c"},"r":{"v":"b"}}}},"F08":{"vars":["x","y","z"],"exprTex":"(z \\downarrow x) \\mid (y \\oplus z)","js":"!((!(z || x)) && (y ^ z)) ? 1 : 0","astOrig":{"op":"|","l":{"op":"↓","l":{"v":"z"},"r":{"v":"x"}},"r":{"op":"⊕","l":{"v":"y"},"r":{"v":"z"}}}},"F09":{"vars":["p","q","r"],"exprTex":"r \\rightarrow \\overline{q \\rightarrow p}","js":"(!r || !(!q || p)) ? 1 : 0","astOrig":{"op":"→","l":{"v":"r"},"r":{"op":"¬","c":{"op":"→","l":{"v":"q"},"r":{"v":"p"}}}}},"F10":{"vars":["a","b","c"],"exprTex":"\\overline{c} \\oplus (a \\mid b)","js":"((1-c) ^ (!(a & b) ? 1 : 0))","astOrig":{"op":"⊕","l":{"op":"¬","c":{"v":"c"}},"r":{"op":"|","l":{"v":"a"},"r":{"v":"b"}}}},"F11":{"vars":["p","q","r"],"exprTex":"(p \\leftrightarrow \\overline{r}) \\oplus q","js":"(((p === (1-r)) ? 1 : 0) ^ q)","astOrig":{"op":"⊕","l":{"op":"↔","l":{"v":"p"},"r":{"op":"¬","c":{"v":"r"}}},"r":{"v":"q"}}},"F12":{"vars":["a","b","c"],"exprTex":"(c \\wedge \\overline{b}) \\leftrightarrow (a \\vee b)","js":"((c & (1-b)) === ((a||b)?1:0)) ? 1 : 0","astOrig":{"op":"↔","l":{"op":"∧","l":{"v":"c"},"r":{"op":"¬","c":{"v":"b"}}},"r":{"op":"∨","l":{"v":"a"},"r":{"v":"b"}}}},"F13":{"vars":["a","b","c"],"exprTex":"c \\wedge (\\overline{b} \\oplus a)","js":"(c & ((1-b) ^ a))","astOrig":{"op":"∧","l":{"v":"c"},"r":{"op":"⊕","l":{"op":"¬","c":{"v":"b"}},"r":{"v":"a"}}}},"F14":{"vars":["x","y","z"],"exprTex":"x \\vee (y \\leftrightarrow \\overline{z})","js":"(x || (y === (1-z))) ? 1 : 0","astOrig":{"op":"∨","l":{"v":"x"},"r":{"op":"↔","l":{"v":"y"},"r":{"op":"¬","c":{"v":"z"}}}}},"F15":{"vars":["a","b","c"],"exprTex":"(b \\rightarrow c) \\mid (a \\rightarrow b)","js":"!((!b||c) && (!a||b)) ? 1 : 0","astOrig":{"op":"|","l":{"op":"→","l":{"v":"b"},"r":{"v":"c"}},"r":{"op":"→","l":{"v":"a"},"r":{"v":"b"}}}},"F16":{"vars":["a","b","c"],"exprTex":"(\\overline{b} \\wedge c) \\oplus (a \\vee b)","js":"(((1-b)&c) ^ ((a||b)?1:0))","astOrig":{"op":"⊕","l":{"op":"∧","l":{"op":"¬","c":{"v":"b"}},"r":{"v":"c"}},"r":{"op":"∨","l":{"v":"a"},"r":{"v":"b"}}}}},"T7_STR":{"C1":{"title":"C konvenció → +2 szóköz elöl (Pascal) → konkatenálás (C)","inputHex":"AA 57 8C 00 B3 64 C2 00 AB 11 00 00","prompt":"Szövegeket egymás után, C konvenció szerint a `AA 57 8C 00 B3 64 C2 00 AB 11 00 00` byte-okon tárolunk. (1) Minden szöveg elejére fűzzön hozzá két szóközt (`20`), és adja meg Pascal konvenció szerint! (2) Az így kapott szövegeket konkatenálja össze, és írja fel C konvenció szerint!","strings":[["AA","57","8C"],["B3","64","C2"],["AB","11"],[]],"part1":"05 20 20 AA 57 8C  05 20 20 B3 64 C2  04 20 20 AB 11  02 20 20","part2":"20 20 AA 57 8C 20 20 B3 64 C2 20 20 AB 11 20 20 00","note":"CSAPDA! A végén két darab `00` áll (`... 11 00 00`), ami azt jelenti, hogy a 4. szöveg egy **üres sztring** (`\"\"`). Két szóköz hozzáfűzése után ebből `02 20 20` lesz!"},"C2":{"title":"C konvenció → +2 szóköz hátul (Pascal) → konkatenálás (C)","inputHex":"AA 57 8C 00 00 64 C2 00 AB 11 00 00","prompt":"Szövegeket egymás után, C konvenció szerint a `AA 57 8C 00 00 64 C2 00 AB 11 00 00` byte-okon tárolunk. (1) Minden szöveg végéhez fűzzön hozzá két szóközt (`20`), és adja meg Pascal konvenció szerint! (2) Az így kapott szövegeket konkatenálja össze, és írja fel C konvenció szerint!","strings":[["AA","57","8C"],[],["64","C2"],["AB","11"],[]],"part1":"05 AA 57 8C 20 20  02 20 20  04 64 C2 20 20  04 AB 11 20 20  02 20 20","part2":"AA 57 8C 20 20 20 20 64 C2 20 20 AB 11 20 20 20 20 00","note":"CSAPDA! Két darab üres sztring is van benne (a 2. és az 5. helyen), mindkettő `02 20 20` lesz!"},"C3":{"title":"C konvenció → átlaghossz → üresek kihagyása (Pascal)","inputHex":"00 AA 57 8C 00 B3 C2 00 AB 11 00 00","prompt":"Szövegeket egymás után, C konvenció szerint a `00 AA 57 8C 00 B3 C2 00 AB 11 00 00` byte-okon tárolunk. (1) Mennyi a szövegek hosszának átlaga? (2) Hagyja ki az üres szövegeket, és írja fel az eredményt Pascal konvencióval!","strings":[[],["AA","57","8C"],["B3","C2"],["AB","11"],[]],"part1":"Átlaghossz = (0 + 3 + 2 + 2 + 0) / 5 = 7 / 5 = 1,4","part2":"03 AA 57 8C  02 B3 C2  02 AB 11","note":"CSAPDA! Az elején lévő `00` ÉS a végén lévő második `00` is üres sztring! Összesen 5 szöveg van."},"P1":{"title":"Pascal → első kettő konkatenálása (C) → 07 elöl-hátul (Pascal)","inputHex":"02 A3 63 04 AA 34 20 45 03 BB 01 02","prompt":"Szövegeket Pascal konvenció szerint a `02 A3 63 04 AA 34 20 45 03 BB 01 02` byte-okon tárolunk. (1) Konkatenálja az első két sztringet, és írja fel az ez után kapott szövegeket C konvenció szerint! (2) Ez után minden szöveg elejéhez és végéhez fűzzön hozzá egy `07` byte-ot, majd írja fel Pascal konvenció szerint!","strings":[["A3","63"],["AA","34","20","45"],["BB","01","02"]],"part1":"A3 63 AA 34 20 45 00  BB 01 02 00","part2":"08 07 A3 63 AA 34 20 45 07  05 07 BB 01 02 07","note":"A 3 eredeti sztring hossza 2, 4, 3. Az első kettő összefűzve 6 hosszú, +2 db `07` byte = `08` hosszú!"},"P2":{"title":"Pascal → utolsó byte törlése (C) → konkatenálás (Pascal)","inputHex":"02 A3 63 04 AA 34 20 45 03 BB 01 02","prompt":"Szövegeket Pascal konvenció szerint a `02 A3 63 04 AA 34 20 45 03 BB 01 02` byte-okon tárolunk. (1) Törölje minden szövegből az utolsó byte-ot, és adja meg ezeket C konvenció szerint! (2) Az így kapott szövegeket konkatenálja össze, és adja meg Pascal konvenció szerint!","strings":[["A3","63"],["AA","34","20","45"],["BB","01","02"]],"part1":"A3 00  AA 34 20 00  BB 01 00","part2":"06 A3 AA 34 20 BB 01","note":"Utolsó byte-ok törlése után a hosszak: 1, 3, 2; összefűzve 6 (`06`)."},"P3":{"title":"Pascal → hosszak összege → konkatenálás (C)","inputHex":"02 A3 63 04 AA 34 20 45 03 BB 01 02","prompt":"Szövegeket Pascal konvenció szerint a `02 A3 63 04 AA 34 20 45 03 BB 01 02` byte-okon tárolunk. (1) Mennyi az így tárolt szövegek hosszának az összege? (2) Konkatenálja a szövegeket, majd adja meg a C konvenció szerinti felírását!","strings":[["A3","63"],["AA","34","20","45"],["BB","01","02"]],"part1":"Hosszak összege = 2 + 4 + 3 = 9","part2":"A3 63 AA 34 20 45 BB 01 02 00","note":"A hosszbyte-okat (`02`, `04`, `03`) nem szabad beleszámítani a karakterek közé!"},"P4":{"title":"Pascal → hossz szerinti rendezés (C) → konkatenálás (Pascal)","inputHex":"02 A3 63 04 AA 34 20 45 03 BB 01 02","prompt":"Szövegeket Pascal konvenció szerint a `02 A3 63 04 AA 34 20 45 03 BB 01 02` byte-okon tárolunk. (1) Rakja (növekvő) sorba a szövegeket a hosszuk szerint, és írja fel C konvenció szerint! (2) A rendezett változatot konkatenálja össze, majd írja fel Pascal konvenció szerint!","strings":[["A3","63"],["AA","34","20","45"],["BB","01","02"]],"part1":"A3 63 00  BB 01 02 00  AA 34 20 45 00","part2":"09 A3 63 BB 01 02 AA 34 20 45","note":"Hosszak növekvő sorrendben: 2 (`A3 63`), 3 (`BB 01 02`), 4 (`AA 34 20 45`)."},"P5":{"title":"Pascal → szó végi szóközök törlése (Pascal) → konkatenálás (C)","inputHex":"02 A3 20 04 AA 34 20 45 03 BB 01 20","prompt":"Szövegeket Pascal konvenció szerint a `02 A3 20 04 AA 34 20 45 03 BB 01 20` byte-okon tárolunk. (1) Vegye ki a szövegekből a szó végi szóközöket (`20`), és írja fel Pascal konvenció szerint! (2) Konkatenálja a szövegeket, majd adja meg a C konvenció szerinti felírását!","strings":[["A3","20"],["AA","34","20","45"],["BB","01","20"]],"part1":"01 A3  04 AA 34 20 45  02 BB 01","part2":"A3 AA 34 20 45 BB 01 00","note":"FIGYELEM! A 2. szövegben a `20` a szó **közepén** van (`AA 34 20 45`), azt NEM szabad kivenni, csak a szó végi szóközöket!"}},"T8_BANK":{"MIN_GT150_VAL":{"algo":"Feltételes minimumkiválasztás (érték)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik kiszámítja, hogy a bemenetként kapott valós számsorozatban mi a 150-nél nagyobb értékek minimuma! (Feltételezzük, hogy mindig van benne ilyen.) Rajzolja fel a procedúra folyamatábráját is!","pseudo":"MIN_GT150(@X, @min)\n// Input: X valós sorozat\n// Output: min ∈ ℝ\ni ← 1\nWHILE x_i ≤ 150 DO\n    INC(i)\nmin ← x_i\nFOR j ← i + 1 TO Hossz[X] DO\n    IF x_j > 150 AND x_j < min\n        THEN min ← x_j\nRETURN(min)","mermaid":"flowchart TD\n  S([\"MIN_GT150(@X, @min)\"]) --> A[\"i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"x_i ≤ 150\"}\n  D1 -- i --> B[\"INC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"min ← x_i, j ← i + 1\"]\n  C --> G2((\" \"))\n  G2 --> D2{\"j ≤ Hossz[X]\"}\n  D2 -- i --> D3{\"x_j > 150 AND x_j < min\"}\n  D3 -- i --> F[\"min ← x_j\"]\n  D3 -- h --> G3((\" \"))\n  F --> G3\n  G3 --> H[\"INC(j)\"]\n  H --> G2\n  D2 -- h --> E([\"RETURN(min)\"])"},"MAX_LT1000_VAL":{"algo":"Feltételes maximumkiválasztás (érték)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik kiszámítja, hogy a bemenetként kapott valós számsorozatban mi az 1000-nél kisebb értékek maximuma! (Feltételezzük, hogy mindig van benne ilyen.) Rajzolja fel a procedúra folyamatábráját is!","pseudo":"MAX_LT1000(@X, @max)\n// Input: X valós sorozat\n// Output: max ∈ ℝ\ni ← 1\nWHILE x_i ≥ 1000 DO\n    INC(i)\nmax ← x_i\nFOR j ← i + 1 TO Hossz[X] DO\n    IF x_j < 1000 AND x_j > max\n        THEN max ← x_j\nRETURN(max)","mermaid":"flowchart TD\n  S([\"MAX_LT1000(@X, @max)\"]) --> A[\"i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"x_i ≥ 1000\"}\n  D1 -- i --> B[\"INC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"max ← x_i, j ← i + 1\"]\n  C --> G2((\" \"))\n  G2 --> D2{\"j ≤ Hossz[X]\"}\n  D2 -- i --> D3{\"x_j < 1000 AND x_j > max\"}\n  D3 -- i --> F[\"max ← x_j\"]\n  D3 -- h --> G3((\" \"))\n  F --> G3\n  G3 --> H[\"INC(j)\"]\n  H --> G2\n  D2 -- h --> E([\"RETURN(max)\"])"},"MIN_LT1000_IDX":{"algo":"Feltételes minimumkiválasztás (index)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik kiszámítja, hogy a bemenetként kapott valós számsorozatban mi az 1000-nél kisebb értékek minimumának indexe! (Feltételezzük, hogy mindig van benne ilyen.) Rajzolja fel a procedúra folyamatábráját is!","pseudo":"MIN_LT1000_IDX(@X, @idx)\n// Input: X valós sorozat\n// Output: idx ∈ ℕ\ni ← 1\nWHILE x_i ≥ 1000 DO\n    INC(i)\nidx ← i\nFOR j ← i + 1 TO Hossz[X] DO\n    IF x_j < 1000 AND x_j < x_idx\n        THEN idx ← j\nRETURN(idx)","mermaid":"flowchart TD\n  S([\"MIN_LT1000_IDX(@X, @idx)\"]) --> A[\"i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"x_i ≥ 1000\"}\n  D1 -- i --> B[\"INC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"idx ← i, j ← i + 1\"]\n  C --> G2((\" \"))\n  G2 --> D2{\"j ≤ Hossz[X]\"}\n  D2 -- i --> D3{\"x_j < 1000 AND x_j < x_idx\"}\n  D3 -- i --> F[\"idx ← j\"]\n  D3 -- h --> G3((\" \"))\n  F --> G3\n  G3 --> H[\"INC(j)\"]\n  H --> G2\n  D2 -- h --> E([\"RETURN(idx)\"])"},"MIN_LT50_IDX":{"algo":"Feltételes minimumkiválasztás (index)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik kiszámítja, hogy a bemenetként kapott valós számsorozatban mi az 50-nél kisebb értékek minimumának indexe! (Feltételezzük, hogy mindig van benne ilyen.) Rajzolja fel a procedúra folyamatábráját is!","pseudo":"MIN_LT50_IDX(@X, @idx)\n// Input: X valós sorozat\n// Output: idx ∈ ℕ\ni ← 1\nWHILE x_i ≥ 50 DO\n    INC(i)\nidx ← i\nFOR j ← i + 1 TO Hossz[X] DO\n    IF x_j < 50 AND x_j < x_idx\n        THEN idx ← j\nRETURN(idx)","mermaid":"flowchart TD\n  S([\"MIN_LT50_IDX(@X, @idx)\"]) --> A[\"i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"x_i ≥ 50\"}\n  D1 -- i --> B[\"INC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"idx ← i, j ← i + 1\"]\n  C --> G2((\" \"))\n  G2 --> D2{\"j ≤ Hossz[X]\"}\n  D2 -- i --> D3{\"x_j < 50 AND x_j < x_idx\"}\n  D3 -- i --> F[\"idx ← j\"]\n  D3 -- h --> G3((\" \"))\n  F --> G3\n  G3 --> H[\"INC(j)\"]\n  H --> G2\n  D2 -- h --> E([\"RETURN(idx)\"])"},"MAX_MOD800_IDX":{"algo":"Maximumkiválasztás (index, maradék alapján)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megvizsgálja, hogy a bemenetként kapott egész számok sorozatában mi annak az elemnek az indexe, amelyik 800-al vett maradéka maximális! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"MAX_MOD800_IDX(@X, @idx)\n// Input: X egész sorozat (Hossz[X] ≥ 1)\n// Output: idx ∈ ℕ\nidx ← 1\nFOR i ← 2 TO Hossz[X] DO\n    IF (x_i mod 800) > (x_idx mod 800)\n        THEN idx ← i\nRETURN(idx)","mermaid":"flowchart TD\n  S([\"MAX_MOD800_IDX(@X, @idx)\"]) --> A[\"idx ← 1, i ← 2\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X]\"}\n  D1 -- i --> D2{\"(x_i mod 800) > (x_idx mod 800)\"}\n  D2 -- i --> B[\"idx ← i\"]\n  D2 -- h --> G2((\" \"))\n  B --> G2\n  G2 --> C[\"INC(i)\"]\n  C --> G1\n  D1 -- h --> E([\"RETURN(idx)\"])"},"MIN_MOD600_IDX":{"algo":"Minimumkiválasztás (index, maradék alapján)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megvizsgálja, hogy a bemenetként kapott egész számok sorozatában mi annak az elemnek az indexe, amelyik 600-al vett maradéka minimális! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"MIN_MOD600_IDX(@X, @idx)\n// Input: X egész sorozat (Hossz[X] ≥ 1)\n// Output: idx ∈ ℕ\nidx ← 1\nFOR i ← 2 TO Hossz[X] DO\n    IF (x_i mod 600) < (x_idx mod 600)\n        THEN idx ← i\nRETURN(idx)","mermaid":"flowchart TD\n  S([\"MIN_MOD600_IDX(@X, @idx)\"]) --> A[\"idx ← 1, i ← 2\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X]\"}\n  D1 -- i --> D2{\"(x_i mod 600) < (x_idx mod 600)\"}\n  D2 -- i --> B[\"idx ← i\"]\n  D2 -- h --> G2((\" \"))\n  B --> G2\n  G2 --> C[\"INC(i)\"]\n  C --> G1\n  D1 -- h --> E([\"RETURN(idx)\"])"},"MAX_MOD750_VAL":{"algo":"Maximumkiválasztás (maradékok maximuma)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik kiszámítja, hogy a bemenetként kapott egész számok sorozatában mennyi a 750-el vett maradékok maximuma! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"MAX_MOD750(@X, @max)\n// Input: X egész sorozat (Hossz[X] ≥ 1)\n// Output: max ∈ ℤ\nmax ← x_1 mod 750\nFOR i ← 2 TO Hossz[X] DO\n    IF (x_i mod 750) > max\n        THEN max ← x_i mod 750\nRETURN(max)","mermaid":"flowchart TD\n  S([\"MAX_MOD750(@X, @max)\"]) --> A[\"max ← x_1 mod 750, i ← 2\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X]\"}\n  D1 -- i --> D2{\"(x_i mod 750) > max\"}\n  D2 -- i --> B[\"max ← x_i mod 750\"]\n  D2 -- h --> G2((\" \"))\n  B --> G2\n  G2 --> C[\"INC(i)\"]\n  C --> G1\n  D1 -- h --> E([\"RETURN(max)\"])"},"CNT_FRAC_01_05":{"algo":"Megszámlálás (COUNT)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megszámolja, hogy egy valós számsorozatban mennyi olyan érték van, amelyik törtrésze a [0,1; 0,5) intervallumba esik! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"COUNT_FRAC(@X, @db)\n// Input: X sorozat\n// Output: db ∈ ℤ\ndb ← 0\nFOR i ← 1 TO Hossz[X] DO\n    IF {x_i} ≥ 0,1 AND {x_i} < 0,5\n        THEN INC(db)\nRETURN(db)","mermaid":"flowchart TD\n  S([\"COUNT_FRAC(@X, @db)\"]) --> A[\"db ← 0, i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X]\"}\n  D1 -- i --> D2{\"{x_i} ≥ 0,1 AND {x_i} < 0,5\"}\n  D2 -- i --> B[\"INC(db)\"]\n  D2 -- h --> G2((\" \"))\n  B --> G2\n  G2 --> C[\"INC(i)\"]\n  C --> G1\n  D1 -- h --> E([\"RETURN(db)\"])"},"CNT_ROUND_NEG":{"algo":"Megszámlálás (COUNT)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megszámolja, hogy egy valós számsorozatban mennyi olyan érték van, amelyik kerekítve negatív lesz! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"COUNT_ROUND_NEG(@X, @db)\n// Input: X sorozat\n// Output: db ∈ ℤ\ndb ← 0\nFOR i ← 1 TO Hossz[X] DO\n    IF Round(x_i) < 0\n        THEN INC(db)\nRETURN(db)","mermaid":"flowchart TD\n  S([\"COUNT_ROUND_NEG(@X, @db)\"]) --> A[\"db ← 0, i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X]\"}\n  D1 -- i --> D2{\"Round(x_i) < 0\"}\n  D2 -- i --> B[\"INC(db)\"]\n  D2 -- h --> G2((\" \"))\n  B --> G2\n  G2 --> C[\"INC(i)\"]\n  C --> G1\n  D1 -- h --> E([\"RETURN(db)\"])"},"CNT_BIN10":{"algo":"Megszámlálás (COUNT)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megszámolja, hogy egy egész értékeket tartalmazó sorozatban mennyi olyan érték van, amelyik kettes számrendszerben pontosan 10 számjeggyel írható fel! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"COUNT_BIN10(@X, @db)\n// Input: X sorozat\n// Output: db ∈ ℤ\ndb ← 0\nFOR i ← 1 TO Hossz[X] DO\n    IF x_i ≥ 512 AND x_i ≤ 1023\n        THEN INC(db)\nRETURN(db)","mermaid":"flowchart TD\n  S([\"COUNT_BIN10(@X, @db)\"]) --> A[\"db ← 0, i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X]\"}\n  D1 -- i --> D2{\"512 ≤ x_i ≤ 1023\"}\n  D2 -- i --> B[\"INC(db)\"]\n  D2 -- h --> G2((\" \"))\n  B --> G2\n  G2 --> C[\"INC(i)\"]\n  C --> G1\n  D1 -- h --> E([\"RETURN(db)\"])"},"CNT_DEC2":{"algo":"Megszámlálás (COUNT)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megszámolja, hogy egy egész értékeket tartalmazó sorozatban mennyi olyan érték van, amelyik 10-es számrendszerben pontosan kettő számjeggyel írható fel! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"COUNT_DEC2(@X, @db)\n// Input: X sorozat\n// Output: db ∈ ℤ\ndb ← 0\nFOR i ← 1 TO Hossz[X] DO\n    IF x_i ≥ 10 AND x_i ≤ 99\n        THEN INC(db)\nRETURN(db)","mermaid":"flowchart TD\n  S([\"COUNT_DEC2(@X, @db)\"]) --> A[\"db ← 0, i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X]\"}\n  D1 -- i --> D2{\"10 ≤ x_i ≤ 99\"}\n  D2 -- i --> B[\"INC(db)\"]\n  D2 -- h --> G2((\" \"))\n  B --> G2\n  G2 --> C[\"INC(i)\"]\n  C --> G1\n  D1 -- h --> E([\"RETURN(db)\"])"},"CNT_ROUND_DOWN":{"algo":"Megszámlálás (COUNT)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megszámolja, hogy egy valós számsorozatban mennyi olyan érték van, amelyiket lefelé kellene kerekíteni, hogy egész értéket kapjunk! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"COUNT_ROUND_DOWN(@X, @db)\n// Input: X sorozat\n// Output: db ∈ ℤ\ndb ← 0\nFOR i ← 1 TO Hossz[X] DO\n    IF {x_i} > 0 AND {x_i} < 0,5\n        THEN INC(db)\nRETURN(db)","mermaid":"flowchart TD\n  S([\"COUNT_ROUND_DOWN(@X, @db)\"]) --> A[\"db ← 0, i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X]\"}\n  D1 -- i --> D2{\"0 < {x_i} < 0,5\"}\n  D2 -- i --> B[\"INC(db)\"]\n  D2 -- h --> G2((\" \"))\n  B --> G2\n  G2 --> C[\"INC(i)\"]\n  C --> G1\n  D1 -- h --> E([\"RETURN(db)\"])"},"CNT_FRAC_GT02":{"algo":"Megszámlálás (COUNT)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megszámolja, hogy egy valós számsorozatban mennyi olyan érték van, amelyik törtrésze nagyobb, mint 0,2! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"COUNT_FRAC_GT02(@X, @db)\n// Input: X sorozat\n// Output: db ∈ ℤ\ndb ← 0\nFOR i ← 1 TO Hossz[X] DO\n    IF {x_i} > 0,2\n        THEN INC(db)\nRETURN(db)","mermaid":"flowchart TD\n  S([\"COUNT_FRAC_GT02(@X, @db)\"]) --> A[\"db ← 0, i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X]\"}\n  D1 -- i --> D2{\"{x_i} > 0,2\"}\n  D2 -- i --> B[\"INC(db)\"]\n  D2 -- h --> G2((\" \"))\n  B --> G2\n  G2 --> C[\"INC(i)\"]\n  C --> G1\n  D1 -- h --> E([\"RETURN(db)\"])"},"CNT_NOT_U16":{"algo":"Megszámlálás (COUNT)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megszámolja, hogy egy egész értékeket tartalmazó sorozatban mennyi olyan érték van, amelyik két byte-os előjel nélküli egészként nem ábrázolható! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"COUNT_NOT_U16(@X, @db)\n// Input: X sorozat\n// Output: db ∈ ℤ\ndb ← 0\nFOR i ← 1 TO Hossz[X] DO\n    IF x_i < 0 OR x_i > 65535\n        THEN INC(db)\nRETURN(db)","mermaid":"flowchart TD\n  S([\"COUNT_NOT_U16(@X, @db)\"]) --> A[\"db ← 0, i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X]\"}\n  D1 -- i --> D2{\"x_i < 0 OR x_i > 65535\"}\n  D2 -- i --> B[\"INC(db)\"]\n  D2 -- h --> G2((\" \"))\n  B --> G2\n  G2 --> C[\"INC(i)\"]\n  C --> G1\n  D1 -- h --> E([\"RETURN(db)\"])"},"CNT_U8":{"algo":"Megszámlálás (COUNT)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megszámolja, hogy egy egész értékeket tartalmazó sorozatban mennyi olyan érték van, amelyik egy byte-os előjel nélküli egészként ábrázolható! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"COUNT_U8(@X, @db)\n// Input: X sorozat\n// Output: db ∈ ℤ\ndb ← 0\nFOR i ← 1 TO Hossz[X] DO\n    IF x_i ≥ 0 AND x_i ≤ 255\n        THEN INC(db)\nRETURN(db)","mermaid":"flowchart TD\n  S([\"COUNT_U8(@X, @db)\"]) --> A[\"db ← 0, i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X]\"}\n  D1 -- i --> D2{\"0 ≤ x_i ≤ 255\"}\n  D2 -- i --> B[\"INC(db)\"]\n  D2 -- h --> G2((\" \"))\n  B --> G2\n  G2 --> C[\"INC(i)\"]\n  C --> G1\n  D1 -- h --> E([\"RETURN(db)\"])"},"EX_SQRT_GT50":{"algo":"Eldöntés – Létezik (EXISTS)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megvizsgálja, hogy a bemenetként kapott, nemnegatív valós értékeket tartalmazó sorozatban van-e olyan elem, amelyiknek a gyöke nagyobb 50-nél! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"EXISTS_SQRT50(@X, @van)\n// Input: X sorozat\n// Output: van ∈ {igaz, hamis}\ni ← 1\nWHILE i ≤ Hossz[X] AND √(x_i) ≤ 50 DO\n    INC(i)\nvan ← (i ≤ Hossz[X])\nRETURN(van)","mermaid":"flowchart TD\n  S([\"EXISTS_SQRT50(@X, @van)\"]) --> A[\"i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X] AND √(x_i) ≤ 50\"}\n  D1 -- i --> B[\"INC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"van ← (i ≤ Hossz[X])\"]\n  C --> E([\"RETURN(van)\"])"},"EX_ROUND_123":{"algo":"Eldöntés – Létezik (EXISTS)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megvizsgálja, hogy a bemenetként kapott, nemnegatív valós értékeket tartalmazó sorozatban van-e olyan elem, amelyik kerekítve pontosan 123-al egyenlő! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"EXISTS_ROUND123(@X, @van)\n// Input: X sorozat\n// Output: van ∈ {igaz, hamis}\ni ← 1\nWHILE i ≤ Hossz[X] AND Round(x_i) ≠ 123 DO\n    INC(i)\nvan ← (i ≤ Hossz[X])\nRETURN(van)","mermaid":"flowchart TD\n  S([\"EXISTS_ROUND123(@X, @van)\"]) --> A[\"i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X] AND Round(x_i) ≠ 123\"}\n  D1 -- i --> B[\"INC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"van ← (i ≤ Hossz[X])\"]\n  C --> E([\"RETURN(van)\"])"},"EX_EQ_IDX":{"algo":"Eldöntés – Létezik (EXISTS)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megvizsgálja, hogy a bemenetként kapott, nemnegatív egész értékeket tartalmazó sorozatban van-e olyan elem, amelyik az elem indexével egyenlő! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"EXISTS_EQ_IDX(@X, @van)\n// Input: X sorozat\n// Output: van ∈ {igaz, hamis}\ni ← 1\nWHILE i ≤ Hossz[X] AND x_i ≠ i DO\n    INC(i)\nvan ← (i ≤ Hossz[X])\nRETURN(van)","mermaid":"flowchart TD\n  S([\"EXISTS_EQ_IDX(@X, @van)\"]) --> A[\"i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X] AND x_i ≠ i\"}\n  D1 -- i --> B[\"INC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"van ← (i ≤ Hossz[X])\"]\n  C --> E([\"RETURN(van)\"])"},"EX_SQRT_R71":{"algo":"Eldöntés – Létezik (EXISTS)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megvizsgálja, hogy a bemenetként kapott, nemnegatív valós értékeket tartalmazó sorozatban van-e olyan elem, amelyiknek a gyöke kerekítve pontosan 71 értékű! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"EXISTS_SQRT_R71(@X, @van)\n// Input: X sorozat\n// Output: van ∈ {igaz, hamis}\ni ← 1\nWHILE i ≤ Hossz[X] AND Round(√(x_i)) ≠ 71 DO\n    INC(i)\nvan ← (i ≤ Hossz[X])\nRETURN(van)","mermaid":"flowchart TD\n  S([\"EXISTS_SQRT_R71(@X, @van)\"]) --> A[\"i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X] AND Round(√(x_i)) ≠ 71\"}\n  D1 -- i --> B[\"INC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"van ← (i ≤ Hossz[X])\"]\n  C --> E([\"RETURN(van)\"])"},"EX_FRAC_0123":{"algo":"Eldöntés – Létezik (EXISTS)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megvizsgálja, hogy a bemenetként kapott, nemnegatív valós értékeket tartalmazó sorozatban van-e olyan elem, amelyiknek a törtrésze pontosan 0,123-al egyenlő! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"EXISTS_FRAC0123(@X, @van)\n// Input: X sorozat\n// Output: van ∈ {igaz, hamis}\ni ← 1\nWHILE i ≤ Hossz[X] AND {x_i} ≠ 0,123 DO\n    INC(i)\nvan ← (i ≤ Hossz[X])\nRETURN(van)","mermaid":"flowchart TD\n  S([\"EXISTS_FRAC0123(@X, @van)\"]) --> A[\"i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X] AND {x_i} ≠ 0,123\"}\n  D1 -- i --> B[\"INC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"van ← (i ≤ Hossz[X])\"]\n  C --> E([\"RETURN(van)\"])"},"EX_FLOOR_123":{"algo":"Eldöntés – Létezik (EXISTS)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megvizsgálja, hogy a bemenetként kapott, nemnegatív valós értékeket tartalmazó sorozatban van-e olyan elem, amelyiknek az alsóegész része pontosan 123-al egyenlő! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"EXISTS_FLOOR123(@X, @van)\n// Input: X sorozat\n// Output: van ∈ {igaz, hamis}\ni ← 1\nWHILE i ≤ Hossz[X] AND ⌊x_i⌋ ≠ 123 DO\n    INC(i)\nvan ← (i ≤ Hossz[X])\nRETURN(van)","mermaid":"flowchart TD\n  S([\"EXISTS_FLOOR123(@X, @van)\"]) --> A[\"i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X] AND ⌊x_i⌋ ≠ 123\"}\n  D1 -- i --> B[\"INC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"van ← (i ≤ Hossz[X])\"]\n  C --> E([\"RETURN(van)\"])"},"ALL_MOD100_LT_M":{"algo":"Eldöntés – Minden elem (ALL)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megvizsgálja, hogy a bemenetként kapott egész értékeket tartalmazó számsorozatban mindegyik elem 100-al vett maradéka a szintén bemenetként kapott m érték alatt van-e! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"ALL_MOD100(@X, m, @mind)\n// Input: X sorozat, m küszöbérték\n// Output: mind ∈ {igaz, hamis}\ni ← 1\nWHILE i ≤ Hossz[X] AND (x_i mod 100) < m DO\n    INC(i)\nmind ← (i > Hossz[X])\nRETURN(mind)","mermaid":"flowchart TD\n  S([\"ALL_MOD100(@X, m, @mind)\"]) --> A[\"i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X] AND (x_i mod 100) < m\"}\n  D1 -- i --> B[\"INC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"mind ← (i > Hossz[X])\"]\n  C --> E([\"RETURN(mind)\"])"},"ALL_SQ_LT_EPS":{"algo":"Eldöntés – Minden elem (ALL)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megvizsgálja, hogy a bemenetként kapott valós számsorozatban mindegyik elem négyzete kisebb, mint a szintén bemenetként kapott ε érték! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"ALL_SQ_LT(@X, ε, @mind)\n// Input: X sorozat, ε küszöbérték\n// Output: mind ∈ {igaz, hamis}\ni ← 1\nWHILE i ≤ Hossz[X] AND x_i² < ε DO\n    INC(i)\nmind ← (i > Hossz[X])\nRETURN(mind)","mermaid":"flowchart TD\n  S([\"ALL_SQ_LT(@X, ε, @mind)\"]) --> A[\"i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X] AND x_i² < ε\"}\n  D1 -- i --> B[\"INC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"mind ← (i > Hossz[X])\"]\n  C --> E([\"RETURN(mind)\"])"},"ALL_SQ_LT_R":{"algo":"Eldöntés – Minden elem (ALL)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megvizsgálja, hogy a bemenetként kapott valós számsorozatban mindegyik elem négyzete kisebb-e, mint a szintén bemenetként kapott r érték! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"ALL_SQ_LT_R(@X, r, @mind)\n// Input: X sorozat, r küszöbérték\n// Output: mind ∈ {igaz, hamis}\ni ← 1\nWHILE i ≤ Hossz[X] AND x_i² < r DO\n    INC(i)\nmind ← (i > Hossz[X])\nRETURN(mind)","mermaid":"flowchart TD\n  S([\"ALL_SQ_LT_R(@X, r, @mind)\"]) --> A[\"i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X] AND x_i² < r\"}\n  D1 -- i --> B[\"INC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"mind ← (i > Hossz[X])\"]\n  C --> E([\"RETURN(mind)\"])"},"ALL_CUBE_GT_R":{"algo":"Eldöntés – Minden elem (ALL)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megvizsgálja, hogy a bemenetként kapott valós számsorozatban mindegyik elem köbe nagyobb-e, mint a szintén bemenetként kapott r érték! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"ALL_CUBE_GT(@X, r, @mind)\n// Input: X sorozat, r küszöbérték\n// Output: mind ∈ {igaz, hamis}\ni ← 1\nWHILE i ≤ Hossz[X] AND x_i³ > r DO\n    INC(i)\nmind ← (i > Hossz[X])\nRETURN(mind)","mermaid":"flowchart TD\n  S([\"ALL_CUBE_GT(@X, r, @mind)\"]) --> A[\"i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X] AND x_i³ > r\"}\n  D1 -- i --> B[\"INC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"mind ← (i > Hossz[X])\"]\n  C --> E([\"RETURN(mind)\"])"},"ALL_LT_M":{"algo":"Eldöntés – Minden elem (ALL)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megvizsgálja, hogy a bemenetként kapott valós számsorozatban mindegyik elem a bemenetként kapott m érték alatt van-e! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"ALL_LT_M(@X, m, @mind)\n// Input: X sorozat, m küszöbérték\n// Output: mind ∈ {igaz, hamis}\ni ← 1\nWHILE i ≤ Hossz[X] AND x_i < m DO\n    INC(i)\nmind ← (i > Hossz[X])\nRETURN(mind)","mermaid":"flowchart TD\n  S([\"ALL_LT_M(@X, m, @mind)\"]) --> A[\"i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X] AND x_i < m\"}\n  D1 -- i --> B[\"INC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"mind ← (i > Hossz[X])\"]\n  C --> E([\"RETURN(mind)\"])"},"ALL_ABS_LT_EPS":{"algo":"Eldöntés – Minden elem (ALL)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik megvizsgálja, hogy a bemenetként kapott valós számsorozatban mindegyik elem abszolút értéke kisebb, mint a szintén bemenetként kapott ε érték! Rajzolja fel a procedúra folyamatábráját is!","pseudo":"ALL_ABS_LT(@X, ε, @mind)\n// Input: X sorozat, ε küszöbérték\n// Output: mind ∈ {igaz, hamis}\ni ← 1\nWHILE i ≤ Hossz[X] AND |x_i| < ε DO\n    INC(i)\nmind ← (i > Hossz[X])\nRETURN(mind)","mermaid":"flowchart TD\n  S([\"ALL_ABS_LT(@X, ε, @mind)\"]) --> A[\"i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≤ Hossz[X] AND |x_i| < ε\"}\n  D1 -- i --> B[\"INC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"mind ← (i > Hossz[X])\"]\n  C --> E([\"RETURN(mind)\"])"},"LAST_FRAC_GT03":{"algo":"Kiválasztás hátulról (érték)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik visszaadja a bemenetként kapott valós számsorozatban az utolsó olyan elemnek az értékét, melynek törtrésze nagyobb, mint 0,3! (Feltételezzük, hogy van benne ilyen érték.) Rajzolja fel a procedúra folyamatábráját is!","pseudo":"LAST_FRAC03(@X, @ertek)\n// Input: X valós sorozat\n// Output: ertek ∈ ℝ\ni ← Hossz[X]\nWHILE {x_i} ≤ 0,3 DO\n    DEC(i)\nertek ← x_i\nRETURN(ertek)","mermaid":"flowchart TD\n  S([\"LAST_FRAC03(@X, @ertek)\"]) --> A[\"i ← Hossz[X]\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"{x_i} ≤ 0,3\"}\n  D1 -- i --> B[\"DEC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"ertek ← x_i\"]\n  C --> E([\"RETURN(ertek)\"])"},"LAST_FRAC_075":{"algo":"Kiválasztás hátulról (érték)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik visszaadja a bemenetként kapott valós számsorozatban az utolsó olyan elemnek az értékét, melynek törtrésze 0,75! (Feltételezzük, hogy van benne ilyen érték.) Rajzolja fel a procedúra folyamatábráját is!","pseudo":"LAST_FRAC075(@X, @ertek)\n// Input: X valós sorozat\n// Output: ertek ∈ ℝ\ni ← Hossz[X]\nWHILE {x_i} ≠ 0,75 DO\n    DEC(i)\nertek ← x_i\nRETURN(ertek)","mermaid":"flowchart TD\n  S([\"LAST_FRAC075(@X, @ertek)\"]) --> A[\"i ← Hossz[X]\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"{x_i} ≠ 0,75\"}\n  D1 -- i --> B[\"DEC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"ertek ← x_i\"]\n  C --> E([\"RETURN(ertek)\"])"},"LAST_FLOOR_10":{"algo":"Kiválasztás hátulról (érték)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik visszaadja a bemenetként kapott valós számsorozatban az utolsó olyan elemnek az értékét, amelyik alsóegész része 10 lesz! (Feltételezzük, hogy van benne ilyen érték.) Rajzolja fel a procedúra folyamatábráját is!","pseudo":"LAST_FLOOR10(@X, @ertek)\n// Input: X valós sorozat\n// Output: ertek ∈ ℝ\ni ← Hossz[X]\nWHILE ⌊x_i⌋ ≠ 10 DO\n    DEC(i)\nertek ← x_i\nRETURN(ertek)","mermaid":"flowchart TD\n  S([\"LAST_FLOOR10(@X, @ertek)\"]) --> A[\"i ← Hossz[X]\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"⌊x_i⌋ ≠ 10\"}\n  D1 -- i --> B[\"DEC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"ertek ← x_i\"]\n  C --> E([\"RETURN(ertek)\"])"},"FIRST_ROUND_10":{"algo":"Kiválasztás elölről (érték)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik visszaadja a bemenetként kapott valós számsorozatban az első olyan elemnek az értékét, amelyik kerekítve 10 lesz! (Feltételezzük, hogy van benne ilyen érték.) Rajzolja fel a procedúra folyamatábráját is!","pseudo":"FIRST_ROUND10(@X, @ertek)\n// Input: X valós sorozat\n// Output: ertek ∈ ℝ\ni ← 1\nWHILE Round(x_i) ≠ 10 DO\n    INC(i)\nertek ← x_i\nRETURN(ertek)","mermaid":"flowchart TD\n  S([\"FIRST_ROUND10(@X, @ertek)\"]) --> A[\"i ← 1\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"Round(x_i) ≠ 10\"}\n  D1 -- i --> B[\"INC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"ertek ← x_i\"]\n  C --> E([\"RETURN(ertek)\"])"},"LAST_NEG_IDX":{"algo":"Lineáris keresés hátulról (ha nincs: 0)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik kiszámítja a bemenetként kapott valós számsorozatban előforduló utolsó negatív elem indexét! (Ha nincs benne ilyen érték, akkor 0-ás index értéket adjon vissza!) Rajzolja fel a procedúra folyamatábráját is!","pseudo":"LAST_NEG_IDX(@X, @idx)\n// Input: X valós sorozat\n// Output: idx ∈ ℕ₀\ni ← Hossz[X]\nWHILE i ≥ 1 AND x_i ≥ 0 DO\n    DEC(i)\nidx ← i\nRETURN(idx)","mermaid":"flowchart TD\n  S([\"LAST_NEG_IDX(@X, @idx)\"]) --> A[\"i ← Hossz[X]\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≥ 1 AND x_i ≥ 0\"}\n  D1 -- i --> B[\"DEC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"idx ← i\"]\n  C --> E([\"RETURN(idx)\"])"},"LAST_NONNEG_IDX":{"algo":"Lineáris keresés hátulról (ha nincs: 0)","prompt":"Írja fel egy olyan procedúrának a pszeudókódját, amelyik kiszámítja a bemenetként kapott valós számsorozatban előforduló utolsó nemnegatív elem indexét! (Ha nincs benne ilyen érték, akkor 0-ás index értéket adjon vissza!) Rajzolja fel a procedúra folyamatábráját is!","pseudo":"LAST_NONNEG_IDX(@X, @idx)\n// Input: X valós sorozat\n// Output: idx ∈ ℕ₀\ni ← Hossz[X]\nWHILE i ≥ 1 AND x_i < 0 DO\n    DEC(i)\nidx ← i\nRETURN(idx)","mermaid":"flowchart TD\n  S([\"LAST_NONNEG_IDX(@X, @idx)\"]) --> A[\"i ← Hossz[X]\"]\n  A --> G1((\" \"))\n  G1 --> D1{\"i ≥ 1 AND x_i < 0\"}\n  D1 -- i --> B[\"DEC(i)\"]\n  B --> G1\n  D1 -- h --> C[\"idx ← i\"]\n  C --> E([\"RETURN(idx)\"])"}},"SHEETS":[{"id":1000,"t1":"CART_A8523_B4","t2":"F32_NORM_CNT","t3":"HA_CIRCUIT","t4":"BIT_C_XOR_BUA","t5":["H","46 03 E7 E0"],"t6":["F01","DNF","orig"],"t7":["E","0876"],"t8":"MIN_GT150_VAL"},{"id":1001,"t1":"SET_2D_X_2F","t2":"F32_BIASED_EXP","t3":"ID_L1","t4":"SET_DIFF_NON_COMM","t5":["H","46 16 26 D0"],"t6":["F02","DNF","orig"],"t7":["D","F2 BB 81 AC"],"t8":"CNT_FRAC_01_05"},{"id":1002,"t1":"UNIT_3GB_KB","t2":"F32_NEG_C6","t3":"ID_L2","t4":"SET_ID_1","t5":["D",5639.765625],"t6":["F03","KNF","orig"],"t7":["E","03AC"],"t8":"LAST_FRAC_GT03"},{"id":1003,"t1":"DIG_19_55_B17","t2":"F32_PINF","t3":"DEF_KNF","t4":"SET_ID_2","t5":["D",-4545.25],"t6":["F04","DNF","avn"],"t7":["D","ED AC 99"],"t8":"ALL_MOD100_LT_M"},{"id":1004,"t1":"BASE_33347_14","t2":"S_RANGE_14","t3":"DEF_DNF","t4":"SET_ID_3","t5":["H","C5 96 AC E0"],"t6":["F02","KNF","orig"],"t7":["E","2AAE"],"t8":"EX_SQRT_GT50"},{"id":1005,"t1":"DIG_13_17_B9","t2":"HEX_0A0B0C_S","t3":"EXPR_PIERCE","t4":"SET_DIFF_NON_COMM","t5":["D",-4309.328125],"t6":["F05","KNF","orig"],"t7":["D","EE AA BB"],"t8":"LAST_FRAC_075"},{"id":1006,"t1":"CARD_2_DCAPF","t2":"F32_NAN_CNT","t3":"HA_CIRCUIT","t4":"BIT2_ACAPB_ADB","t5":["H","46 08 FD 10"],"t6":["F01","DNF","orig"],"t7":["E","10A4FE"],"t8":"MIN_GT150_VAL"},{"id":1007,"t1":"CARD_DCUPF_POW_DCAPF","t2":"S_RANGE_14","t3":"LOG_NON_COMM","t4":"SET_3_COMM","t5":["H","46 07 39 F0"],"t6":["F02","KNF","avn"],"t7":["D","D1 9B"],"t8":"MIN_LT1000_IDX"},{"id":1008,"t1":"POW_PQ_CARD","t2":"S_RANGE_13","t3":"ID_L3","t4":"BIT2_ACAPB_ADB","t5":["H","C5 70 BF 00"],"t6":["F04","DNF","avn"],"t7":["D","F2 BB 81 AC"],"t8":"CNT_ROUND_NEG"},{"id":1009,"t1":"DEF_REAL_ADT","t2":"HEX_CD7070_U","t3":"DEF_EL_DISJ","t4":"BIT_C_DIFF_BXORA","t5":["D",9840.953125],"t6":["F06","KNF","orig"],"t7":["D","ED AC 99"],"t8":"CNT_FRAC_01_05"},{"id":1010,"t1":"CARD_2_PCUPQ","t2":"BYTES_22_30","t3":"ID_L4","t4":"BIT_C_XOR_BUA","t5":["H","45 C5 35 E0"],"t6":["F02","KNF","avn"],"t7":["S","C1"],"t8":"CNT_FRAC_01_05"},{"id":1011,"t1":"MOD_99547012_1351","t2":"HEX_A0B0C0_U","t3":"DEF_KNF","t4":"SET_DIFF_NON_COMM","t5":["H","C5 45 0C 80"],"t6":["F07","DNF","orig"],"t7":["D","D1 9B"],"t8":"CNT_BIN10"},{"id":1012,"t1":"POW_D_DIFF_F","t2":"F32_EXP","t3":"LOG_4_OPS","t4":"SET_ID_1","t5":["D",-3465.671875],"t6":["F03","KNF","orig"],"t7":["S","P1"],"t8":"CNT_ROUND_DOWN"},{"id":1013,"t1":"BASE_8564_7","t2":"F32_EXP","t3":"ID_L5","t4":"SET_DIFF_NON_ASSOC","t5":["D",8472.203125],"t6":["F08","KNF","orig"],"t7":["D","F5 A2 80 8D"],"t8":"LAST_NEG_IDX"},{"id":1014,"t1":"CARD_2Q_CAP_2P","t2":"F32_BIASED_EXP","t3":"LOG_N_OPS","t4":"BIT_C_DIFF_BU_NA","t5":["H","46 0D 38 C0"],"t6":["F03","KNF","orig"],"t7":["E","10A4FE"],"t8":"ALL_SQ_LT_EPS"},{"id":1015,"t1":"SET_2D_CAP_2F","t2":"BYTES_22_30","t3":"ID_L6","t4":"SET_ID_4","t5":["D",-6352.390625],"t6":["F02","KNF","avn"],"t7":["S","C3"],"t8":"EX_ROUND_123"},{"id":1016,"t1":"RUS_39_15","t2":"BITS_31_44","t3":"EXPR_PIERCE","t4":"SET_ID_5","t5":["D",-4186.71875],"t6":["F09","DNF","avn"],"t7":["S","P2"],"t8":"EX_EQ_IDX"},{"id":1017,"t1":"DEF_ADT","t2":"F32_EXP","t3":"EXPR_EQV","t4":"BIT1_AUB_AXORB","t5":["D",-9814.6875],"t6":["F10","DNF","orig"],"t7":["E","0045"],"t8":"MAX_MOD800_IDX"},{"id":1018,"t1":"MOD_99547012_1351","t2":"U2B_MINMAX","t3":"ID_L6","t4":"BIT2_ACAPB_ADB","t5":["H","C5 3F 7B 80"],"t6":["F11","DNF","avn"],"t7":["E","2AAE"],"t8":"EX_SQRT_R71"},{"id":1019,"t1":"DEF_REAL_ADT","t2":"HEX_0A0B0C_U","t3":"LOG_3_OPS","t4":"BIT_C_XOR_BUA","t5":["H","46 10 12 50"],"t6":["F12","DNF","avn"],"t7":["S","P3"],"t8":"ALL_CUBE_GT_R"},{"id":1020,"t1":"SET_2D_X_2F","t2":"DEF_ENDIAN","t3":"HA_TABLE","t4":"BIT2_AUB_AXORB","t5":["H","C5 A0 A2 20"],"t6":["F13","DNF","orig"],"t7":["E","103C4D"],"t8":"ALL_LT_M"},{"id":1021,"t1":"POW_D_DIFF_F","t2":"BITS_10_14","t3":"HA_TABLE","t4":"SET_DIFF_NON_COMM","t5":["H","46 0B 82 E0"],"t6":["F12","DNF","avn"],"t7":["E","102030"],"t8":"FIRST_ROUND_10"},{"id":1022,"t1":"FRAC_01001_4","t2":"HEX_0A0B0C_S","t3":"ID_L6","t4":"BIT_C_DIFF_NB_XORA","t5":["D",-9780.734375],"t6":["F05","KNF","orig"],"t7":["D","ED AC 99"],"t8":"CNT_ROUND_DOWN"},{"id":1023,"t1":"UNIT_5MB_B","t2":"F32_NEG_42","t3":"LOG_4_COMM","t4":"BIT2_NACAPB_AUNB","t5":["H","C5 DC F4 40"],"t6":["F12","DNF","avn"],"t7":["D","F1 A0 A9 88"],"t8":"EX_EQ_IDX"},{"id":1024,"t1":"DEF_DIV","t2":"F32_BIASED_EXP","t3":"EXPR_PIERCE","t4":"BIT1_BDA_NAUNB","t5":["D",7988.34375],"t6":["F10","KNF","orig"],"t7":["E","102030"],"t8":"ALL_LT_M"},{"id":1025,"t1":"CARD_2Q_CUP_2P","t2":"F32_NEG_42","t3":"LOG_NON_COMM","t4":"BIT2_ACAPB_ADB","t5":["D",3917.546875],"t6":["F03","KNF","orig"],"t7":["E","0876"],"t8":"EX_EQ_IDX"},{"id":1026,"t1":"CARD_2Q_X_P","t2":"F32_EXP","t3":"ID_L1","t4":"BIT_C_DIFF_NBUA","t5":["D",-5253.40625],"t6":["F10","DNF","orig"],"t7":["E","0876"],"t8":"MAX_MOD800_IDX"},{"id":1027,"t1":"SET_2D_CAP_2F","t2":"HEX_0A0B0C_S","t3":"HA_TABLE","t4":"BIT_C_DIFF_NB_XORA","t5":["H","45 9B F5 40"],"t6":["F09","DNF","avn"],"t7":["E","100110"],"t8":"CNT_FRAC_GT02"},{"id":1028,"t1":"POW_D_CAP_F_EL","t2":"BITS_31_44","t3":"ID_L3","t4":"SET_ID_1","t5":["H","46 05 65 A0"],"t6":["F05","KNF","orig"],"t7":["D","F3 B3 81 A5"],"t8":"MAX_MOD800_IDX"},{"id":1029,"t1":"CARD_P3_X_Q2","t2":"BYTES_15_70","t3":"ID_L5","t4":"BIT2_ACAPB_ADB","t5":["D",4825.890625],"t6":["F09","DNF","avn"],"t7":["S","C3"],"t8":"MIN_LT1000_IDX"},{"id":1030,"t1":"DEF_N_OP","t2":"HEX_CD7070_U","t3":"LOG_4_OPS","t4":"BIT1_AUB_AXORB","t5":["D",-9179.515625],"t6":["F05","KNF","orig"],"t7":["D","F3 B3 81 A5"],"t8":"EX_FRAC_0123"},{"id":1031,"t1":"DEF_DIGITS_THM","t2":"BITS_10_20","t3":"LOG_3_OPS","t4":"BIT_C_DIFF_NBUA","t5":["H","46 04 96 80"],"t6":["F10","KNF","orig"],"t7":["S","C2"],"t8":"EX_EQ_IDX"},{"id":1032,"t1":"DEF_DIGITS_THM","t2":"DEF_ENDIAN","t3":"DEF_EL_DISJ","t4":"SET_ID_6","t5":["D",8955.859375],"t6":["F01","DNF","orig"],"t7":["E","2AAE"],"t8":"MAX_MOD800_IDX"},{"id":1033,"t1":"UNIT_10MB_BIT","t2":"F32_PINF","t3":"HA_CIRCUIT","t4":"SET_ID_3","t5":["H","45 E1 0A 00"],"t6":["F11","DNF","avn"],"t7":["E","102030"],"t8":"CNT_DEC2"},{"id":1034,"t1":"CARD_2Q_X_P","t2":"BITS_111011011","t3":"ID_L4","t4":"SET_DIFF_NON_ASSOC","t5":["D",-9214.40625],"t6":["F05","KNF","orig"],"t7":["S","C1"],"t8":"CNT_FRAC_01_05"},{"id":1035,"t1":"SET_2D_X_2F","t2":"S_RANGE_14","t3":"ID_L4","t4":"SET_DIFF_NON_ASSOC","t5":["H","45 D3 DD 00"],"t6":["F04","DNF","avn"],"t7":["D","F3 B3 81 A5"],"t8":"ALL_SQ_LT_EPS"},{"id":1036,"t1":"CART_A8523_B4","t2":"F32_EXP","t3":"ID_IMP_NON_ASSOC","t4":"BIT_C_DIFF_NB_XORA","t5":["D",-8181.96875],"t6":["F06","KNF","orig"],"t7":["D","E0 81 B2"],"t8":"CNT_BIN10"},{"id":1037,"t1":"FRAC_01001_4","t2":"S3B_MINMAX","t3":"EXPR_SHEFFER","t4":"BIT1_BDA_NAUNB","t5":["D",3068.34375],"t6":["F11","DNF","avn"],"t7":["E","0876"],"t8":"EX_SQRT_GT50"},{"id":1038,"t1":"DIG_10_23_B16","t2":"BITS_10_20","t3":"LOG_NON_COMM","t4":"SET_ID_4","t5":["D",-7765.296875],"t6":["F12","DNF","avn"],"t7":["D","EE AA BB"],"t8":"ALL_SQ_LT_EPS"},{"id":1039,"t1":"BASE_8564_7","t2":"HEX_CD7070_U","t3":"ID_L6","t4":"BIT_C_DIFF_BUA","t5":["H","C5 51 AD C0"],"t6":["F06","KNF","orig"],"t7":["E","1023AF"],"t8":"EX_ROUND_123"},{"id":1040,"t1":"DEF_FLOOR","t2":"DEF_ENDIAN","t3":"ID_L1","t4":"SET_ID_4","t5":["D",-4451.234375],"t6":["F10","KNF","orig"],"t7":["E","02FE"],"t8":"CNT_DEC2"},{"id":1041,"t1":"RUS_34_17","t2":"HEX_A0B0C0_U","t3":"DEF_EL_CONJ","t4":"BIT_NC_DIFF_BUA","t5":["D",3547.484375],"t6":["F01","DNF","orig"],"t7":["D","F3 AA 89 B7"],"t8":"EX_SQRT_R71"},{"id":1042,"t1":"CARD_2_DCUPF","t2":"F32_EXP","t3":"LOG_3_OPS","t4":"BIT_C_DIFF_BUA","t5":["D",-7224.9375],"t6":["F03","KNF","orig"],"t7":["E","0388"],"t8":"MAX_MOD800_IDX"},{"id":1043,"t1":"DEF_DIGITS_THM","t2":"DEF_ENDIAN","t3":"LOG_NON_COMM","t4":"BIT_C_XOR_BUA","t5":["H","C5 64 B6 C0"],"t6":["F11","DNF","avn"],"t7":["D","CC 8F"],"t8":"MAX_LT1000_VAL"},{"id":1044,"t1":"CART_A178_B23","t2":"S_RANGE_13","t3":"DEF_DNF","t4":"SET_DIFF_NON_ASSOC","t5":["D",8605.28125],"t6":["F10","DNF","orig"],"t7":["E","03AC"],"t8":"ALL_ABS_LT_EPS"},{"id":1045,"t1":"CARD_PQ_X_Q","t2":"BYTES_22_30","t3":"ID_L5","t4":"SET_DIFF_NON_ASSOC","t5":["H","C6 12 EB E0"],"t6":["F12","DNF","avn"],"t7":["E","0045"],"t8":"EX_EQ_IDX"},{"id":1046,"t1":"FRAC_01313_4","t2":"BITS_10_20","t3":"ID_L6","t4":"SET_ID_7","t5":["H","46 1B 41 90"],"t6":["F14","KNF","avn"],"t7":["S","P1"],"t8":"CNT_BIN10"},{"id":1047,"t1":"DEF_CEIL","t2":"F32_NAN_CNT","t3":"ID_L4","t4":"SET_ID_1","t5":["D",6495.3125],"t6":["F02","DNF","avn"],"t7":["S","P5"],"t8":"LAST_NONNEG_IDX"},{"id":1048,"t1":"CARD_P2_X_Q_2","t2":"HEX_0A0B0C_U","t3":"ID_L7","t4":"SET_ID_4","t5":["H","C5 D1 84 C0"],"t6":["F13","DNF","orig"],"t7":["S","P2"],"t8":"EX_SQRT_R71"},{"id":1049,"t1":"CARD_2_DCUPF","t2":"F32_BIASED_EXP","t3":"EXPR_PIERCE","t4":"BIT_C_XOR_BCAPA","t5":["H","C5 87 CA E0"],"t6":["F15","DNF","avn"],"t7":["E","10D00A"],"t8":"ALL_MOD100_LT_M"},{"id":1050,"t1":"CARD_PQ_X_Q","t2":"DEF_ENDIAN","t3":"DEF_KNF","t4":"BIT_C_DIFF_BXORA","t5":["H","C5 8D 96 80"],"t6":["F15","DNF","avn"],"t7":["D","EE AA BB"],"t8":"MIN_LT1000_IDX"},{"id":1051,"t1":"BASE_519375_9","t2":"F32_NAN_CNT","t3":"LOG_NON_COMM","t4":"SET_DIFF_NON_ASSOC","t5":["D",-9171.953125],"t6":["F10","KNF","orig"],"t7":["E","0045"],"t8":"MAX_LT1000_VAL"},{"id":1052,"t1":"UNIT_5MB_KB","t2":"HEX_101011_U","t3":"ID_L6","t4":"BIT2_AUB_AXORB","t5":["H","45 AB EB A0"],"t6":["F07","DNF","orig"],"t7":["E","10A4FE"],"t8":"LAST_FLOOR_10"},{"id":1053,"t1":"CARD_2_FDIFF_D_5","t2":"BITS_1001101","t3":"ID_L8","t4":"SET_ID_2","t5":["H","45 BA B9 C0"],"t6":["F02","KNF","avn"],"t7":["E","14FE"],"t8":"ALL_CUBE_GT_R"},{"id":1054,"t1":"RUS_30_63","t2":"U2B_MINMAX","t3":"HA_TABLE","t4":"BIT2_AUB_AXORB","t5":["D",-7444.8125],"t6":["F03","KNF","orig"],"t7":["S","P5"],"t8":"EX_FLOOR_123"},{"id":1055,"t1":"FRAC_077_8","t2":"HEX_0A0B0C_S","t3":"LOG_N_OPS","t4":"SET_3_COMM","t5":["H","45 E5 6E 60"],"t6":["F02","DNF","orig"],"t7":["E","10A4FE"],"t8":"MIN_MOD600_IDX"},{"id":1056,"t1":"DIG_35_29_B14","t2":"F32_NINF","t3":"EXPR_SHEFFER","t4":"BIT_C_DIFF_NB_XORA","t5":["H","46 1B 8B 60"],"t6":["F11","DNF","avn"],"t7":["S","C3"],"t8":"ALL_MOD100_LT_M"},{"id":1057,"t1":"CARD_2_DCUPF","t2":"F32_EXP","t3":"EXPR_XOR","t4":"BIT_C_DIFF_BXORA","t5":["D",-3253.640625],"t6":["F04","DNF","avn"],"t7":["E","101A10"],"t8":"CNT_NOT_U16"},{"id":1058,"t1":"CARD_2Q_CUP_2P","t2":"HEX_0A0B0C_U","t3":"LOG_NON_COMM","t4":"BIT2_NACAPB_AUNB","t5":["D",9956.6875],"t6":["F13","DNF","orig"],"t7":["E","10D00A"],"t8":"MAX_MOD750_VAL"},{"id":1059,"t1":"DEF_DIGITS_THM","t2":"DEF_ENDIAN","t3":"EXPR_SHEFFER","t4":"SET_ID_7","t5":["H","46 00 AB E0"],"t6":["F02","KNF","orig"],"t7":["E","03AC"],"t8":"ALL_ABS_LT_EPS"},{"id":1060,"t1":"CARD_2_PXQ","t2":"F32_BIASED_EXP","t3":"ID_L4","t4":"SET_ID_2","t5":["H","45 B7 FA 20"],"t6":["F10","KNF","orig"],"t7":["E","103C4D"],"t8":"MAX_MOD800_IDX"},{"id":1061,"t1":"UNIT_5MB_B","t2":"BYTES_77744433","t3":"LOG_4_OPS","t4":"SET_DIFF_NON_ASSOC","t5":["D",-8548.484375],"t6":["F10","DNF","orig"],"t7":["E","14FE"],"t8":"EX_FLOOR_123"},{"id":1062,"t1":"CART_Axy_B12","t2":"BYTES_22_30","t3":"ID_L4","t4":"SET_ID_3","t5":["H","45 7C 4D 40"],"t6":["F10","DNF","orig"],"t7":["S","P2"],"t8":"ALL_ABS_LT_EPS"},{"id":1063,"t1":"CARD_PQ_X_Q","t2":"S3B_MINMAX","t3":"LOG_4_OPS","t4":"BIT1_AUB_AXORB","t5":["D",7746.34375],"t6":["F12","DNF","avn"],"t7":["E","2AAE"],"t8":"CNT_ROUND_NEG"},{"id":1064,"t1":"SET_2D_CAP_2F","t2":"F32_NEG_42","t3":"DEF_EL_DISJ","t4":"BIT_C_DIFF_BXORA","t5":["D",8683.484375],"t6":["F10","DNF","orig"],"t7":["E","102030"],"t8":"CNT_U8"},{"id":1065,"t1":"DEF_N_OP","t2":"BYTES_87023121","t3":"ID_L5","t4":"SET_ID_8","t5":["H","C6 06 DE F0"],"t6":["F12","DNF","avn"],"t7":["D","F5 A2 80 8D"],"t8":"CNT_FRAC_01_05"},{"id":1066,"t1":"UNIT_1KB_BIT","t2":"S_RANGE_14","t3":"LOG_N_OPS","t4":"SET_ID_9","t5":["H","45 57 B4 80"],"t6":["F10","DNF","orig"],"t7":["D","EE AA BB"],"t8":"MIN_GT150_VAL"},{"id":1067,"t1":"CARD_2_DCUPF","t2":"F32_NEG_42","t3":"ID_IMP_NON_ASSOC","t4":"BIT_C_DIFF_NBUA","t5":["D",8203.5],"t6":["F16","KNF","avn"],"t7":["S","P5"],"t8":"CNT_BIN10"},{"id":1068,"t1":"CART_A8523_B4","t2":"F32_PINF","t3":"EXPR_EQV","t4":"BIT_NC_DIFF_BUA","t5":["H","45 61 97 80"],"t6":["F02","KNF","orig"],"t7":["D","D1 9B"],"t8":"LAST_FRAC_075"},{"id":1069,"t1":"CARD_PXQ_3","t2":"F32_NORM_CNT","t3":"HA_TABLE","t4":"BIT_C_DIFF_NB_XORA","t5":["H","C5 87 42 C0"],"t6":["F02","KNF","orig"],"t7":["S","P5"],"t8":"MAX_LT1000_VAL"},{"id":1070,"t1":"DEF_MOD","t2":"F32_NAN_CNT","t3":"ID_L2","t4":"BIT1_BDA_NAUNB","t5":["D",-3291.390625],"t6":["F05","KNF","orig"],"t7":["S","P1"],"t8":"MIN_MOD600_IDX"},{"id":1071,"t1":"MOD_811210_251","t2":"F32_NEG_C6","t3":"ID_L6","t4":"BIT_C_DIFF_BUA","t5":["H","46 11 2F 30"],"t6":["F01","DNF","orig"],"t7":["E","0388"],"t8":"MIN_LT50_IDX"},{"id":1072,"t1":"DEF_CART","t2":"BYTES_87023121","t3":"ID_L7","t4":"BIT2_AUB_AXORB","t5":["H","45 A2 CB 20"],"t6":["F01","DNF","orig"],"t7":["E","0876"],"t8":"EX_FLOOR_123"},{"id":1073,"t1":"BASE_33347_14","t2":"BYTES_77744433","t3":"EXPR_PIERCE","t4":"BIT1_AUB_AXORB","t5":["H","C5 F4 DD 60"],"t6":["F13","DNF","orig"],"t7":["E","03AC"],"t8":"ALL_CUBE_GT_R"},{"id":1074,"t1":"CARD_D2_X_F_2","t2":"BYTES_87023121","t3":"ID_L3","t4":"SET_ID_5","t5":["H","45 A6 A3 E0"],"t6":["F11","DNF","avn"],"t7":["E","0045"],"t8":"LAST_FRAC_GT03"},{"id":1075,"t1":"SET_2D_CUP_2F","t2":"BITS_10_20","t3":"LOG_N_OPS","t4":"BIT2_ACAPB_ADB","t5":["D",-8886.796875],"t6":["F03","KNF","orig"],"t7":["D","CC 8F"],"t8":"ALL_LT_M"},{"id":1076,"t1":"FRAC_01001_4","t2":"S_RANGE_17","t3":"LOG_NON_COMM","t4":"SET_3_COMM","t5":["H","45 D0 D1 80"],"t6":["F13","DNF","orig"],"t7":["E","1023AF"],"t8":"LAST_FLOOR_10"},{"id":1077,"t1":"CARD_P2_X_Q_2","t2":"HEX_0A0B0C_U","t3":"DEF_DNF","t4":"BIT_C_DIFF_BXORA","t5":["D",5367.875],"t6":["F09","DNF","avn"],"t7":["S","C3"],"t8":"LAST_FLOOR_10"},{"id":1078,"t1":"SET_2D_CUP_2F","t2":"HEX_A0B0C0_U","t3":"DEF_EL_DISJ","t4":"BIT1_AUB_AXORB","t5":["H","C5 A9 A6 00"],"t6":["F10","KNF","orig"],"t7":["E","100110"],"t8":"CNT_NOT_U16"},{"id":1079,"t1":"CART_A178_B23","t2":"F32_PINF","t3":"EXPR_XOR","t4":"BIT1_BDA_NAUNB","t5":["D",-8843.40625],"t6":["F02","DNF","avn"],"t7":["S","P2"],"t8":"MIN_LT50_IDX"},{"id":1080,"t1":"CARD_D2_X_F_2","t2":"S_RANGE_17","t3":"LOG_NON_COMM","t4":"BIT_C_DIFF_BU_NA","t5":["D",-3376.703125],"t6":["F03","KNF","orig"],"t7":["D","ED AC 99"],"t8":"LAST_FRAC_075"},{"id":1081,"t1":"BASE_8564_7","t2":"F32_PINF","t3":"DEF_DNF","t4":"BIT1_AUB_AXORB","t5":["D",3218.921875],"t6":["F06","KNF","orig"],"t7":["D","ED A3 B4"],"t8":"MIN_LT50_IDX"},{"id":1082,"t1":"SET_2D_CUP_2F","t2":"F32_EXP","t3":"ID_L4","t4":"BIT_C_DIFF_NB_XORA","t5":["D",-5199.515625],"t6":["F02","DNF","avn"],"t7":["S","C1"],"t8":"EX_FLOOR_123"},{"id":1083,"t1":"CARD_PQ_X_Q","t2":"BITS_31_44","t3":"HA_CIRCUIT","t4":"BIT_C_XOR_BCAPA","t5":["H","46 05 FF 30"],"t6":["F04","DNF","avn"],"t7":["S","P2"],"t8":"MIN_GT150_VAL"},{"id":1084,"t1":"BASE_519375_9","t2":"F32_NORM_CNT","t3":"LOG_3_OPS","t4":"BIT1_AUB_AXORB","t5":["H","C5 F3 CD 40"],"t6":["F12","DNF","avn"],"t7":["S","C1"],"t8":"CNT_ROUND_NEG"},{"id":1085,"t1":"CARD_2_PCUPQ","t2":"F32_BIASED_EXP","t3":"LOG_4_COMM","t4":"BIT_C_DIFF_NBUA","t5":["H","46 12 93 E0"],"t6":["F06","KNF","orig"],"t7":["D","EE AA BB"],"t8":"MAX_MOD800_IDX"},{"id":1086,"t1":"DIG_35_29_B14","t2":"F32_PINF","t3":"ID_L4","t4":"SET_ID_5","t5":["D",4777.765625],"t6":["F06","KNF","orig"],"t7":["E","103C4D"],"t8":"CNT_FRAC_GT02"},{"id":1087,"t1":"BASE_519375_9","t2":"BYTES_22_30","t3":"EXPR_EQV","t4":"SET_ID_1","t5":["D",4465.8125],"t6":["F13","DNF","orig"],"t7":["D","F3 AA 89 B7"],"t8":"LAST_NONNEG_IDX"},{"id":1088,"t1":"FRAC_01313_4","t2":"S_RANGE_17","t3":"EXPR_PIERCE","t4":"SET_DIFF_NON_ASSOC","t5":["H","45 41 E4 80"],"t6":["F02","DNF","orig"],"t7":["E","103C4D"],"t8":"CNT_DEC2"},{"id":1089,"t1":"DEF_DIV","t2":"F32_NEG_C6","t3":"EXPR_PIERCE","t4":"BIT_C_DIFF_NBUA","t5":["D",-5404.546875],"t6":["F08","KNF","orig"],"t7":["E","100110"],"t8":"FIRST_ROUND_10"},{"id":1090,"t1":"RUS_34_17","t2":"BYTES_77744433","t3":"ID_L8","t4":"SET_ID_2","t5":["D",6795.828125],"t6":["F02","KNF","avn"],"t7":["E","2AAE"],"t8":"CNT_ROUND_DOWN"},{"id":1091,"t1":"FRAC_01313_4","t2":"F32_NINF","t3":"LOG_4_OPS","t4":"BIT_C_DIFF_BU_NA","t5":["H","46 0E 1F 80"],"t6":["F02","DNF","avn"],"t7":["D","D1 9B"],"t8":"EX_FLOOR_123"},{"id":1092,"t1":"POW_PQ_CARD","t2":"BYTES_22_30","t3":"HA_CIRCUIT","t4":"BIT1_BDA_NAUNB","t5":["D",-7257.296875],"t6":["F05","KNF","orig"],"t7":["E","04AC"],"t8":"LAST_FRAC_GT03"},{"id":1093,"t1":"DEF_CART","t2":"DEF_ENDIAN","t3":"ID_IMP_NON_ASSOC","t4":"SET_ID_5","t5":["H","45 BA D4 80"],"t6":["F12","DNF","avn"],"t7":["S","P4"],"t8":"EX_EQ_IDX"},{"id":1094,"t1":"FRAC_01313_4","t2":"BITS_1001101","t3":"EXPR_PIERCE","t4":"BIT2_ACAPB_ADB","t5":["H","C6 11 D5 00"],"t6":["F04","DNF","avn"],"t7":["E","0388"],"t8":"EX_FLOOR_123"},{"id":1095,"t1":"DIG_14_41_B11","t2":"DEF_ENDIAN","t3":"LOG_NON_COMM","t4":"BIT_C_XOR_BCAPA","t5":["H","C5 FF 86 A0"],"t6":["F03","KNF","orig"],"t7":["E","0876"],"t8":"ALL_ABS_LT_EPS"},{"id":1096,"t1":"RUS_39_15","t2":"HEX_AF81C8_S","t3":"HA_CIRCUIT","t4":"SET_DIFF_NON_COMM","t5":["D",9738.21875],"t6":["F08","KNF","orig"],"t7":["D","D1 9B"],"t8":"ALL_SQ_LT_R"},{"id":1097,"t1":"Q3_29","t2":"F32_NEG_42","t3":"ID_L2","t4":"BIT_C_DIFF_BUA","t5":["D",3359.859375],"t6":["F06","KNF","orig"],"t7":["E","03AC"],"t8":"ALL_ABS_LT_EPS"},{"id":1098,"t1":"POW_D_DIFF_F","t2":"HEX_0A0B0C_U","t3":"LOG_4_COMM","t4":"BIT_C_XOR_BCAPA","t5":["D",-7375.515625],"t6":["F13","DNF","orig"],"t7":["D","F5 A2 80 8D"],"t8":"EX_FRAC_0123"},{"id":1099,"t1":"UNIT_5MB_KB","t2":"S_RANGE_14","t3":"DEF_EL_CONJ","t4":"SET_ID_6","t5":["H","C5 ED 3B 60"],"t6":["F02","DNF","avn"],"t7":["S","P1"],"t8":"LAST_FRAC_GT03"}]};
+
+mermaid.initialize({ startOnLoad: false, theme: 'default', flowchart: { curve: 'linear', htmlLabels: true } });
+
+let practiceMode = false;
+let currentId = 1000;
+
+function renderMathIn(el) {
+  // Simple $...$ and $$...$$ KaTeX renderer
+  const walk = (node) => {
+    if (node.nodeType === 3) {
+      const txt = node.nodeValue;
+      if (!txt.includes('$')) return;
+      const frag = document.createDocumentFragment();
+      const parts = txt.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g);
+      for (const p of parts) {
+        if (p.startsWith('$$') && p.endsWith('$$')) {
+          const span = document.createElement('span');
+          try { katex.render(p.slice(2, -2), span, { displayMode: true, throwOnError: false }); }
+          catch { span.textContent = p; }
+          frag.appendChild(span);
+        } else if (p.startsWith('$') && p.endsWith('$')) {
+          const span = document.createElement('span');
+          try { katex.render(p.slice(1, -1), span, { displayMode: false, throwOnError: false }); }
+          catch { span.textContent = p; }
+          frag.appendChild(span);
+        } else {
+          frag.appendChild(document.createTextNode(p));
+        }
+      }
+      node.parentNode.replaceChild(frag, node);
+    } else if (node.nodeType === 1 && !['SCRIPT','STYLE','PRE','CODE','TEXTAREA','INPUT'].includes(node.tagName)) {
+      Array.from(node.childNodes).forEach(walk);
+    }
+  };
+  walk(el);
+}
+
+function fmtMd(str) {
+  return str
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+}
+
+function renderTexSpan(tex, display = false) {
+  try { return katex.renderToString(tex, { displayMode: display, throwOnError: false }); }
+  catch { return tex; }
+}
+
+// ---------- IEEE 754 ENGINE (Task 5) ----------
+function bitStripHTML(bits32) {
+  let out = '<div class="bit-strip">';
+  for (let i = 0; i < 32; i++) {
+    const cls = i === 0 ? 'b-sign' : (i <= 8 ? 'b-exp' : 'b-sig');
+    out += '<span class="bit-cell ' + cls + '">' + bits32[i] + '</span>';
+    if (i === 0 || i === 8 || i === 11 || i === 15 || i === 19 || i === 23 || i === 27) out += '<span class="b-gap"></span>';
+  }
+  out += '</div>';
+  out += '<div style="font-size:0.78rem;color:#475569;margin-bottom:8px;"><span class="bit-cell b-sign">Előjel (1 bit)</span> <span class="bit-cell b-exp">Eltolt kitevő (8 bit)</span> <span class="bit-cell b-sig">Szignifikáns (23 bit)</span></div>';
+  return out;
+}
+
+function solveF32HexToDec(hexStr) {
+  const clean = hexStr.replace(/[^0-9a-fA-F]/g, '').toUpperCase();
+  if (clean.length !== 8) return { err: 'Pontosan 4 byte (8 hexadecimális jegy) szükséges!' };
+  const u32 = parseInt(clean, 16) >>> 0;
+  const bits = u32.toString(2).padStart(32, '0');
+  const s = parseInt(bits[0], 2);
+  const E = parseInt(bits.slice(1, 9), 2);
+  const Mbits = bits.slice(9);
+  const buf = new ArrayBuffer(4);
+  new DataView(buf).setUint32(0, u32, false);
+  const val = new DataView(buf).getFloat32(0, false);
+
+  const bytesFormatted = clean.match(/../g).join(' ');
+  const e = E - 127;
+  const trimmedM = Mbits.replace(/0+$/, '') || '0';
+  let fullBin = '1' + trimmedM;
+  let intBin = '', fracBin = '';
+  if (e >= 0) {
+    if (e >= trimmedM.length) {
+      intBin = fullBin + '0'.repeat(e - trimmedM.length);
+      fracBin = '0';
+    } else {
+      intBin = fullBin.slice(0, 1 + e);
+      fracBin = fullBin.slice(1 + e);
+    }
+  } else {
+    intBin = '0';
+    fracBin = '0'.repeat(-e - 1) + fullBin;
+  }
+  const intVal = parseInt(intBin, 2);
+  let fracTerms = [];
+  let fracVal = 0;
+  for (let i = 0; i < fracBin.length; i++) {
+    if (fracBin[i] === '1') {
+      const denom = Math.pow(2, i + 1);
+      fracVal += 1 / denom;
+      fracTerms.push('\\frac{1}{' + denom + '}');
+    }
+  }
+  const exactStr = (s ? '-' : '') + (intVal + fracVal).toString();
+  const html =
+    bitStripHTML(bits) +
+    '<ol class="step-list">' +
+      '<li><strong>Hexa &rarr; 32 bit:</strong> <code>' + bytesFormatted + '</code> &rarr; <code>' + bits.match(/.{4}/g).join(' ') + '</code></li>' +
+      '<li><strong>Előjelbit:</strong> $s = ' + s + '$ &rArr; <strong>' + (s ? 'negatív (-)' : 'pozitív (+)') + '</strong></li>' +
+      '<li><strong>Eltolt kitevő:</strong> $E = ' + bits.slice(1, 9) + '_{(2)} = ' + E + '_{(10)} \Rightarrow$ valódi kitevő: $e = ' + E + ' - 127 = ' + e + '$</li>' +
+      '<li><strong>Normalizált bináris alak:</strong> $' + (s ? '-' : '') + '1,' + trimmedM + '_{(2)} \cdot 2^{' + e + '} = ' + (s ? '-' : '') + intBin + ',' + fracBin + '_{(2)}$</li>' +
+      '<li><strong>Egészrész:</strong> $' + intBin + '_{(2)} = ' + intVal + '$</li>' +
+      '<li><strong>Törtrész:</strong> $0,' + fracBin + '_{(2)} = ' + (fracTerms.length ? fracTerms.join(' + ') + ' = ' + fracVal : '0') + '$</li>' +
+    '</ol>' +
+    '<div class="ans-highlight"><strong>Végeredmény:</strong> ' + renderTexSpan(exactStr) + '</div>';
+  return { html, expectedNum: val, exactStr };
+}
+
+function solveF32DecToHex(numVal) {
+  const num = Number(String(numVal).replace(',', '.'));
+  if (!Number.isFinite(num) || num === 0) return { err: 'Adj meg egy nem nulla valós számot!' };
+  const s = num < 0 ? 1 : 0;
+  const abs = Math.abs(num);
+  const intPart = Math.floor(abs);
+  let fracPart = abs - intPart;
+  const intBin = intPart.toString(2);
+  let fracBin = '';
+  let stepsFrac = [];
+  let f = fracPart;
+  for (let i = 0; i < 24 && f > 1e-12; i++) {
+    const prod = f * 2;
+    const bit = Math.floor(prod + 1e-12);
+    fracBin += bit;
+    stepsFrac.push('$' + Number(f.toFixed(10)) + ' \cdot 2 = ' + Number(prod.toFixed(10)) + ' \to \mathbf{' + bit + '}$');
+    f = prod - bit;
+  }
+  const buf = new ArrayBuffer(4);
+  new DataView(buf).setFloat32(0, num, false);
+  const u32 = new DataView(buf).getUint32(0, false);
+  const bits = u32.toString(2).padStart(32, '0');
+  const hex = u32.toString(16).toUpperCase().padStart(8, '0').match(/../g).join(' ');
+  const E = parseInt(bits.slice(1, 9), 2);
+  const e = E - 127;
+  const sig = bits.slice(9).replace(/0+$/, '') || '0';
+
+  const html =
+    '<ol class="step-list">' +
+      '<li><strong>Előjelbit:</strong> $' + num + '$ &rArr; $s = ' + s + '$ (' + (s ? 'negatív' : 'pozitív') + ')</li>' +
+      '<li><strong>Egészrész binárisan:</strong> $' + intPart + '_{(10)} = ' + intBin + '_{(2)}$</li>' +
+      '<li><strong>Törtrész binárisan:</strong> ' + (stepsFrac.length ? stepsFrac.join(', ') + ' &rArr; $0,' + fracBin + '_{(2)}$' : '$0$') + '</li>' +
+      '<li><strong>Normalizálás:</strong> $' + intBin + ',' + (fracBin || '0') + '_{(2)} = 1,' + sig + '_{(2)} \cdot 2^{' + e + '}$</li>' +
+      '<li><strong>Eltolt kitevő:</strong> $E = ' + e + ' + 127 = ' + E + ' = ' + bits.slice(1, 9) + '_{(2)}$</li>' +
+      '<li><strong>32 bit összefűzése:</strong>' + bitStripHTML(bits) + '</li>' +
+    '</ol>' +
+    '<div class="ans-highlight"><strong>Végeredmény (4 byte hexadecimálisan):</strong> <code>' + hex + '</code></div>';
+  return { html, expectedHex: hex.replace(/\s+/g, '') };
+}
+
+// ---------- UTF-8 ENGINE (Task 7) ----------
+function solveUtf8Encode(cpStr) {
+  const clean = cpStr.replace(/^U\+/i, '').trim().toUpperCase();
+  const cp = parseInt(clean, 16);
+  if (isNaN(cp) || cp < 0 || cp > 0x10FFFF) return { err: 'Érvénytelen Unicode kódpont (U+0000 – U+10FFFF)!' };
+  const rawBin = cp.toString(2);
+  let frame = '', bytes = [], payloadBits = 0, nBytes = 1;
+  if (cp <= 0x7F) { nBytes = 1; payloadBits = 7; frame = '0xxxxxxx'; }
+  else if (cp <= 0x7FF) { nBytes = 2; payloadBits = 11; frame = '110xxxxx 10xxxxxx'; }
+  else if (cp <= 0xFFFF) { nBytes = 3; payloadBits = 16; frame = '1110xxxx 10xxxxxx 10xxxxxx'; }
+  else { nBytes = 4; payloadBits = 21; frame = '11110xxx 10xxxxxx 10xxxxxx 10xxxxxx'; }
+
+  const padded = rawBin.padStart(payloadBits, '0');
+  let pIdx = 0;
+  let strip = '<div class="bit-strip">';
+  let filled = '';
+  for (const ch of frame) {
+    if (ch === ' ') { strip += '<span class="b-gap"></span>'; filled += ' '; }
+    else if (ch === 'x') {
+      const b = padded[pIdx++];
+      strip += '<span class="bit-cell b-pay">' + b + '</span>';
+      filled += b;
+    } else {
+      strip += '<span class="bit-cell b-hdr">' + ch + '</span>';
+      filled += ch;
+    }
+  }
+  strip += '</div>';
+  const hexBytes = filled.split(' ').map(b => parseInt(b, 2).toString(16).toUpperCase().padStart(2, '0'));
+  const html =
+    '<ol class="step-list">' +
+      '<li><strong>Kódpont binárisan:</strong> <code>U+' + clean.padStart(4, '0') + '</code> = <code>' + rawBin + '</code> (' + rawBin.length + ' bit)</li>' +
+      '<li><strong>Szükséges keret:</strong> ' + nBytes + ' byte-os keret (' + payloadBits + ' adatbit): <code>' + frame + '</code></li>' +
+      '<li><strong>Behelyettesítés (jobbról igazítva, balról 0-val feltöltve):</strong>' + strip + '</li>' +
+    '</ol>' +
+    '<div class="ans-highlight"><strong>UTF-8 byte-ok:</strong> <code>' + hexBytes.join(' ') + '</code></div>';
+  return { html, expectedHex: hexBytes.join('') };
+}
+
+function solveUtf8Decode(hexStr) {
+  const clean = hexStr.replace(/[^0-9a-fA-F]/g, '').toUpperCase();
+  if (clean.length === 0 || clean.length % 2 !== 0) return { err: 'Adj meg érvényes hexadecimális byte-okat!' };
+  const byteArr = clean.match(/../g);
+  const binArr = byteArr.map(h => parseInt(h, 16).toString(2).padStart(8, '0'));
+  const first = binArr[0];
+  let hdrLens = [];
+  if (first.startsWith('0')) hdrLens = [1];
+  else if (first.startsWith('110')) hdrLens = [3, 2];
+  else if (first.startsWith('1110')) hdrLens = [4, 2, 2];
+  else if (first.startsWith('11110')) hdrLens = [5, 2, 2, 2];
+  else return { err: 'Érvénytelen UTF-8 kezdőbyte: ' + byteArr[0] };
+
+  let strip = '<div class="bit-strip">';
+  let payload = '';
+  for (let i = 0; i < binArr.length; i++) {
+    const hl = hdrLens[i] ?? 2;
+    for (let j = 0; j < 8; j++) {
+      if (j < hl) strip += '<span class="bit-cell b-hdr">' + binArr[i][j] + '</span>';
+      else { strip += '<span class="bit-cell b-pay">' + binArr[i][j] + '</span>'; payload += binArr[i][j]; }
+    }
+    if (i < binArr.length - 1) strip += '<span class="b-gap"></span>';
+  }
+  strip += '</div>';
+  const cp = parseInt(payload, 2);
+  const cpHex = cp.toString(16).toUpperCase().padStart(4, '0');
+  let warn = '';
+  if (cp > 0x10FFFF) warn = '<div class="warn-box">Megjegyzés: A 4 byte-os keretből kiolvasott érték (<code>U+' + cpHex + '</code>) meghaladja a hivatalos <code>U+10FFFF</code> Unicode határt, de a ZH-feladat keretformátuma szerint pontosan ez a kinyert érték!</div>';
+  if (byteArr.length === 3 && cp < 0x800) warn = '<div class="warn-box">Megjegyzés: Overlong (nem legrövidebb) 3 byte-os kódolás, de a keretbitek eltávolításával a kiolvasott kódpont: <code>U+' + cpHex + '</code>.</div>';
+  const html =
+    '<ol class="step-list">' +
+      '<li><strong>Byte-ok binárisan (szürke = keretbit, kék = adatbit):</strong>' + strip + '</li>' +
+      '<li><strong>Adatbitek összefűzése:</strong> <code>' + payload.replace(/^0+/, '') + '</code> (teljes: <code>' + payload + '</code>)</li>' +
+      '<li><strong>Hexadecimális átváltás:</strong> <code>' + cpHex + '</code></li>' +
+    '</ol>' +
+    warn +
+    '<div class="ans-highlight"><strong>Unicode kódpont:</strong> <code>U+' + cpHex + '</code></div>';
+  return { html, expectedCp: 'U+' + cpHex, expectedRaw: cpHex };
+}
+
+// ---------- LOGIC ENGINE & SVG CIRCUIT (Task 6) ----------
+function astToAvn(node) {
+  if (node.v) return node;
+  if (node.op === '¬') return { op: '¬', c: astToAvn(node.c) };
+  const L = astToAvn(node.l), R = astToAvn(node.r);
+  if (node.op === '∧' || node.op === '∨') return { op: node.op, l: L, r: R };
+  if (node.op === '→') return { op: '∨', l: { op: '¬', c: L }, r: R };
+  if (node.op === '↓') return { op: '¬', c: { op: '∨', l: L, r: R } };
+  if (node.op === '|') return { op: '¬', c: { op: '∧', l: L, r: R } };
+  if (node.op === '⊕') return { op: '∨', l: { op: '∧', l: { op: '¬', c: L }, r: R }, r: { op: '∧', l: L, r: { op: '¬', c: R } } };
+  if (node.op === '↔') return { op: '∨', l: { op: '∧', l: L, r: R }, r: { op: '∧', l: { op: '¬', c: L }, r: { op: '¬', c: R } } };
+  return node;
+}
+
+function renderGateSVG(ast) {
+  // Layout AST as left-to-right tree of Dr. Piller Imre rectangular gates
+  let leafY = 24;
+  const DY = 34;
+  const DX = 76;
+  function measure(n) {
+    if (n.v) {
+      const y = leafY; leafY += DY;
+      return { ...n, depth: 0, y };
+    }
+    if (n.op === '¬') {
+      const c = measure(n.c);
+      return { op: '¬', c, depth: c.depth + 1, y: c.y };
+    }
+    const l = measure(n.l), r = measure(n.r);
+    return { op: n.op, l, r, depth: Math.max(l.depth, r.depth) + 1, y: (l.y + r.y) / 2 };
+  }
+  const tree = measure(ast);
+  const W = (tree.depth + 1) * DX + 90;
+  const H = leafY + 12;
+  let elems = '';
+  function draw(n) {
+    const x = 36 + n.depth * DX;
+    if (n.v) {
+      elems += '<text x="14" y="' + (n.y + 5) + '" font-family="Segoe UI,sans-serif" font-weight="700" font-size="14" fill="#0f172a">' + n.v + '</text>';
+      elems += '<circle cx="30" cy="' + n.y + '" r="3" fill="#0284c7"/>';
+      return { x: 30, y: n.y };
+    }
+    const gw = 38, gh = 28;
+    if (n.op === '¬') {
+      const cp = draw(n.c);
+      elems += '<line x1="' + cp.x + '" y1="' + cp.y + '" x2="' + (x - gw/2) + '" y2="' + n.y + '" stroke="#334155" stroke-width="1.8"/>';
+    } else {
+      const lp = draw(n.l), rp = draw(n.r);
+      const midX = x - gw/2 - 14;
+      elems += '<path d="M ' + lp.x + ' ' + lp.y + ' H ' + midX + ' V ' + (n.y - 7) + ' H ' + (x - gw/2) + '" fill="none" stroke="#334155" stroke-width="1.8"/>';
+      elems += '<path d="M ' + rp.x + ' ' + rp.y + ' H ' + midX + ' V ' + (n.y + 7) + ' H ' + (x - gw/2) + '" fill="none" stroke="#334155" stroke-width="1.8"/>';
+    }
+    elems += '<rect x="' + (x - gw/2) + '" y="' + (n.y - gh/2) + '" width="' + gw + '" height="' + gh + '" rx="4" fill="#fffdf7" stroke="#0f172a" stroke-width="2"/>';
+    elems += '<text x="' + x + '" y="' + (n.y + 5) + '" text-anchor="middle" font-family="Segoe UI,sans-serif" font-weight="700" font-size="15" fill="#0f172a">' + n.op + '</text>';
+    return { x: x + gw/2, y: n.y };
+  }
+  const out = draw(tree);
+  elems += '<line x1="' + out.x + '" y1="' + out.y + '" x2="' + (out.x + 28) + '" y2="' + out.y + '" stroke="#0284c7" stroke-width="2.2"/>';
+  elems += '<text x="' + (out.x + 34) + '" y="' + (out.y + 5) + '" font-family="Segoe UI,sans-serif" font-weight="700" font-size="14" fill="#0284c7">f</text>';
+  return '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">' + elems + '</svg>';
+}
+
+function renderHalfAdderSVG() {
+  return `<svg width="310" height="120" viewBox="0 0 310 120" xmlns="http://www.w3.org/2000/svg">
+    <text x="12" y="34" font-weight="700" font-size="15" fill="#0f172a">x</text>
+    <text x="12" y="92" font-weight="700" font-size="15" fill="#0f172a">y</text>
+    <path d="M 28 30 H 125" stroke="#334155" stroke-width="2" fill="none"/>
+    <path d="M 70 30 V 78 H 125" stroke="#334155" stroke-width="2" fill="none"/>
+    <circle cx="70" cy="30" r="3.5" fill="#0f172a"/>
+    <path d="M 28 88 H 95 V 42 H 125" stroke="#334155" stroke-width="2" fill="none"/>
+    <path d="M 95 88 H 125" stroke="#334155" stroke-width="2" fill="none"/>
+    <circle cx="95" cy="88" r="3.5" fill="#0f172a"/>
+    <rect x="125" y="18" width="46" height="34" rx="4" fill="#fffdf7" stroke="#0f172a" stroke-width="2"/>
+    <text x="148" y="40" text-anchor="middle" font-weight="700" font-size="17">∧</text>
+    <rect x="125" y="68" width="46" height="34" rx="4" fill="#fffdf7" stroke="#0f172a" stroke-width="2"/>
+    <text x="148" y="90" text-anchor="middle" font-weight="700" font-size="17">⊕</text>
+    <line x1="171" y1="35" x2="225" y2="35" stroke="#0284c7" stroke-width="2.2"/>
+    <line x1="171" y1="85" x2="225" y2="85" stroke="#0284c7" stroke-width="2.2"/>
+    <text x="234" y="40" font-weight="700" font-size="14" fill="#0284c7">c (carry)</text>
+    <text x="234" y="90" font-weight="700" font-size="14" fill="#0284c7">s (sum)</text>
+  </svg>`;
+}
+
+function solveTask6(fnKey, nfType, gateMode) {
+  const fn = DB.T6_FUNCS[fnKey];
+  const [v0, v1, v2] = fn.vars;
+  const evalFn = new Function(v0, v1, v2, 'return ' + fn.js + ';');
+  let rows = '';
+  let terms = [];
+  for (let i = 0; i < 8; i++) {
+    const b0 = (i >> 2) & 1, b1 = (i >> 1) & 1, b2 = i & 1;
+    const res = evalFn(b0, b1, b2) ? 1 : 0;
+    let termTex = '';
+    let hl = '';
+    if (nfType === 'DNF' && res === 1) {
+      hl = 'hl-dnf';
+      termTex = '(' + (b0 ? v0 : '\\overline{'+v0+'}') + ' \\wedge ' + (b1 ? v1 : '\\overline{'+v1+'}') + ' \\wedge ' + (b2 ? v2 : '\\overline{'+v2+'}') + ')';
+      terms.push(termTex);
+    } else if (nfType === 'KNF' && res === 0) {
+      hl = 'hl-knf';
+      termTex = '(' + (b0 ? '\\overline{'+v0+'}' : v0) + ' \\vee ' + (b1 ? '\\overline{'+v1+'}' : v1) + ' \\vee ' + (b2 ? '\\overline{'+v2+'}' : v2) + ')';
+      terms.push(termTex);
+    }
+    rows += '<tr class="' + hl + '"><td>' + b0 + '</td><td>' + b1 + '</td><td>' + b2 + '</td><td><strong>' + res + '</strong></td><td>' + (termTex ? renderTexSpan(termTex) : '') + '</td></tr>';
+  }
+  const joiner = nfType === 'DNF' ? ' \\vee ' : ' \\wedge ';
+  const nfTex = 'f(' + v0 + ',' + v1 + ',' + v2 + ') = ' + terms.join(joiner);
+  const ast = gateMode === 'orig' ? fn.astOrig : astToAvn(fn.astOrig);
+  const gateDesc = gateMode === 'orig' ? 'az eredeti felírásban szereplő műveletek' : 'az $\wedge, \vee, \neg$ műveletek';
+  const prompt = 'Írja fel az $f(' + v0 + ',' + v1 + ',' + v2 + ') = ' + fn.exprTex + '$ logikai függvény <strong>' + (nfType === 'DNF' ? 'diszjunktív' : 'konjunktív') + ' normál formáját (' + nfType + ')</strong>, és rajzolja fel a logikai kapuáramkört ' + gateDesc + ' használatával!';
+  const html =
+    '<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;">' +
+      '<div><table class="tt"><thead><tr><th>' + v0 + '</th><th>' + v1 + '</th><th>' + v2 + '</th><th>f</th><th>' + (nfType==='DNF' ? 'Elemi konjunkció (f=1)' : 'Elemi diszjunkció (f=0)') + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div style="flex:1;min-width:260px;">' +
+        '<div class="ans-highlight"><strong>' + nfType + ':</strong><br/>' + renderTexSpan(nfTex, true) + '</div>' +
+        '<div style="font-weight:700;font-size:0.88rem;margin-top:10px;">Logikai kapuáramkör (' + (gateMode==='orig' ? 'eredeti műveletekkel' : '∧, ∨, ¬ kapukkal') + '):</div>' +
+        '<div class="svg-wrap">' + renderGateSVG(ast) + '</div>' +
+      '</div>' +
+    '</div>';
+  return { prompt, html };
+}
+
+function renderStrBytes(hex, isC) {
+  const arr = hex.trim().split(/\s+/);
+  let out = '<div class="byte-row">';
+  if (isC) {
+    for (const b of arr) {
+      const cls = b === '00' ? 'bp-null' : (b === '20' ? 'bp-sp' : '');
+      out += '<span class="bp ' + cls + '">' + b + '</span>';
+    }
+  } else {
+    let i = 0;
+    while (i < arr.length) {
+      const len = parseInt(arr[i], 16);
+      out += '<span class="bp bp-len" title="Hosszbyte">' + arr[i] + '</span>';
+      i++;
+      for (let k = 0; k < len && i < arr.length; k++, i++) {
+        out += '<span class="bp ' + (arr[i]==='20'?'bp-sp':'') + '">' + arr[i] + '</span>';
+      }
+    }
+  }
+  out += '</div>';
+  return out;
+}
+
+function highlightPseudo(code) {
+  return code
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/(\/\/.*)/g, '<span class="cm">$1</span>')
+    .replace(/\b(FOR|TO|DOWNTO|DO|WHILE|IF|THEN|ELSE|RETURN|INC|DEC|AND|OR|Hossz|Round|mod)\b/g, '<span class="kw">$1</span>');
+}
+
+function makeCheckWidget(check, uid) {
+  if (!check) return '';
+  return '<div class="check-row">' +
+    '<input type="text" id="chk-' + uid + '" placeholder="' + (check.placeholder || 'Írd be a válaszod ellenőrzéshez...') + '" style="min-width:210px;" />' +
+    '<button class="btn-outline" onclick="runCheck(\'' + uid + '\')">Ellenőrzés</button>' +
+    '<span class="fb" id="fb-' + uid + '"></span>' +
+  '</div>';
+}
+
+const CHECK_REGISTRY = {};
+window.runCheck = function(uid) {
+  const cfg = CHECK_REGISTRY[uid];
+  const inp = document.getElementById('chk-' + uid);
+  const fb = document.getElementById('fb-' + uid);
+  if (!cfg || !inp || !fb) return;
+  const raw = inp.value.trim();
+  let ok = false;
+  if (cfg.type === 'num') {
+    const v = Number(raw.replace(/\s+/g, '').replace(',', '.'));
+    ok = !isNaN(v) && Math.abs(v - cfg.expected) < 1e-6;
+  } else if (cfg.type === 'hex') {
+    ok = raw.replace(/[^0-9a-fA-F]/g, '').toUpperCase() === cfg.expected;
+  } else if (cfg.type === 'cp') {
+    const n = raw.replace(/^U\+/i, '').replace(/\s+/g, '').toUpperCase().replace(/^0+/, '') || '0';
+    const e = cfg.expected.replace(/^U\+/i, '').toUpperCase().replace(/^0+/, '') || '0';
+    ok = n === e;
+  } else if (cfg.type === 'text') {
+    const n = raw.replace(/\s+/g, '').toUpperCase();
+    ok = cfg.norm.some(x => x.replace(/\s+/g, '').toUpperCase() === n);
+  }
+  fb.className = 'fb ' + (ok ? 'ok' : 'err');
+  fb.textContent = ok ? 'Helyes válasz!' : 'Nem pontos – nézd meg a lépéseket alább!';
+};
+
+function renderBankTask(num, pts, bankItem, uid) {
+  if (bankItem.check) CHECK_REGISTRY[uid] = bankItem.check;
+  const solClass = practiceMode ? 'paper-box hidden-sol' : 'paper-box';
+  return '<div class="task-card">' +
+    '<div class="task-header"><h2><span class="task-num">' + num + '. feladat</span></h2><span class="pts-badge' + (pts===2?' pts2':'') + '">' + pts + ' pont</span></div>' +
+    '<div class="task-body">' +
+      '<div class="prompt-box">' + fmtMd(bankItem.prompt) + '</div>' +
+      makeCheckWidget(bankItem.check, uid) +
+      '<div class="' + solClass + '">' +
+        '<span class="paper-label">Megoldás</span>' +
+        '<div class="paper-content">' +
+          '<div class="ans-highlight">' + renderTexSpan(bankItem.answerTex, true) + '</div>' +
+          (bankItem.svgType === 'half_adder' ? '<div class="svg-wrap">' + renderHalfAdderSVG() + '</div>' : '') +
+          '<ul class="step-list">' + bankItem.steps.map(s => '<li>' + fmtMd(s) + '</li>').join('') + '</ul>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+async function renderSheet(id) {
+  const sheet = DB.SHEETS.find(s => s.id === id);
+  if (!sheet) return;
+  currentId = id;
+  document.getElementById('zhInput').value = id;
+  document.getElementById('bannerTitle').textContent = 'I. ZH – ' + id;
+
+  const solClass = practiceMode ? 'paper-box hidden-sol' : 'paper-box';
+  let html = '';
+
+  // 1-4
+  html += renderBankTask(1, 1, DB.T1_BANK[sheet.t1], 's1');
+  html += renderBankTask(2, 1, DB.T2_BANK[sheet.t2], 's2');
+  html += renderBankTask(3, 1, DB.T3_BANK[sheet.t3], 's3');
+  html += renderBankTask(4, 1, DB.T4_BANK[sheet.t4], 's4');
+
+  // 5 (IEEE 754)
+  const [dir5, val5] = sheet.t5;
+  let p5 = '', res5 = null;
+  if (dir5 === 'H') {
+    p5 = 'Milyen értéket ábrázolnak a <code>' + val5 + '</code> byte-ok egyszeres lebegőpontos számábrázolást feltételezve?';
+    res5 = solveF32HexToDec(val5);
+    CHECK_REGISTRY['s5'] = { type: 'num', expected: res5.expectedNum, placeholder: 'Pl. 8441.96875' };
+  } else {
+    p5 = 'Milyen byte-okon ábrázolható a <code>' + val5 + '</code> érték egyszeres lebegőpontos számábrázolással?';
+    res5 = solveF32DecToHex(val5);
+    CHECK_REGISTRY['s5'] = { type: 'hex', expected: res5.expectedHex, placeholder: 'Pl. 45 B0 3E 20' };
+  }
+  html += '<div class="task-card"><div class="task-header"><h2><span class="task-num">5. feladat</span> IEEE 754 Egyszeres Lebegőpontos</h2><span class="pts-badge pts2">2 pont</span></div><div class="task-body">' +
+    '<div class="prompt-box">' + p5 + '</div>' +
+    makeCheckWidget(CHECK_REGISTRY['s5'], 's5') +
+    '<div class="' + solClass + '"><span class="paper-label">Lépésről lépésre megoldás</span><div class="paper-content">' + res5.html + '</div></div>' +
+  '</div></div>';
+
+  // 6 (Logic)
+  const [fKey, nfType, gMode] = sheet.t6;
+  const res6 = solveTask6(fKey, nfType, gMode);
+  html += '<div class="task-card"><div class="task-header"><h2><span class="task-num">6. feladat</span> Logikai Normálforma (' + nfType + ') &amp; Kapuáramkör</h2><span class="pts-badge pts2">2 pont</span></div><div class="task-body">' +
+    '<div class="prompt-box">' + res6.prompt + '</div>' +
+    '<div class="' + solClass + '"><span class="paper-label">Igazságtábla, ' + nfType + ' és Kapuáramkör</span><div class="paper-content">' + res6.html + '</div></div>' +
+  '</div></div>';
+
+  // 7 (UTF-8 or String)
+  const [t7type, t7val] = sheet.t7;
+  let p7 = '', b7 = '', chk7 = null;
+  if (t7type === 'E') {
+    p7 = 'Hogyan ábrázolható az <code>U+' + t7val + '</code> kódpont UTF-8 kódolást feltételezve?';
+    const r = solveUtf8Encode(t7val);
+    b7 = r.html;
+    chk7 = { type: 'hex', expected: r.expectedHex, placeholder: 'Pl. E0 A1 B6' };
+  } else if (t7type === 'D') {
+    p7 = 'Milyen Unicode kódpontot ábrázolnak az <code>' + t7val + '</code> byte-ok UTF-8 formátumot feltételezve?';
+    const r = solveUtf8Decode(t7val);
+    b7 = r.html;
+    chk7 = { type: 'cp', expected: r.expectedCp, placeholder: 'Pl. U+0876' };
+  } else {
+    const st = DB.T7_STR[t7val];
+    p7 = fmtMd(st.prompt);
+    const isC = t7val.startsWith('C');
+    b7 = '<div><strong>Bemeneti byte-ok felbontása (' + (isC ? 'piros = 00 lezáró' : 'kék = hosszbyte') + '):</strong>' + renderStrBytes(st.inputHex, isC) + '</div>' +
+      '<div class="warn-box">' + fmtMd(st.note) + '</div>' +
+      '<div class="ans-highlight"><strong>1. részfeladat:</strong> <code>' + st.part1 + '</code><br/><strong>2. részfeladat:</strong> <code>' + st.part2 + '</code></div>';
+  }
+  if (chk7) CHECK_REGISTRY['s7'] = chk7;
+  html += '<div class="task-card"><div class="task-header"><h2><span class="task-num">7. feladat</span> ' + (t7type==='S' ? 'C / Pascal Sztringek' : 'UTF-8 Karakterkódolás') + '</h2><span class="pts-badge pts2">2 pont</span></div><div class="task-body">' +
+    '<div class="prompt-box">' + p7 + '</div>' +
+    makeCheckWidget(chk7, 's7') +
+    '<div class="' + solClass + '"><span class="paper-label">Megoldás</span><div class="paper-content">' + b7 + '</div></div>' +
+  '</div></div>';
+
+  // 8 (Pseudocode + Flowchart)
+  const t8 = DB.T8_BANK[sheet.t8];
+  html += '<div class="task-card"><div class="task-header"><h2><span class="task-num">8. feladat</span> ' + t8.algo + '</h2><span class="pts-badge pts2">2 pont</span></div><div class="task-body">' +
+    '<div class="prompt-box">' + t8.prompt + '</div>' +
+    '<div class="' + solClass + '"><span class="paper-label">Pszeudókód &amp; Folyamatábra (Dr. Piller Imre jelöléssel)</span><div class="paper-content">' +
+      '<pre class="pseudo-pre">' + highlightPseudo(t8.pseudo) + '</pre>' +
+      '<div class="mermaid-wrap"><div class="mermaid" id="mmd-8">' + t8.mermaid + '</div></div>' +
+    '</div></div>' +
+  '</div></div>';
+
+  const container = document.getElementById('sheetTasks');
+  container.innerHTML = html;
+  renderMathIn(container);
+  try { await mermaid.run({ nodes: [document.getElementById('mmd-8')] }); } catch(e) { console.error(e); }
+}
+
+// ---------- CHEATSHEET RENDERER ----------
+async function renderCheat(sec) {
+  const el = document.getElementById('cheatContent');
+  let html = '';
+  if (sec === '1' || sec === '2' || sec === '3' || sec === '4') {
+    const bank = DB['T' + sec + '_BANK'];
+    let idx = 1;
+    for (const [k, item] of Object.entries(bank)) {
+      html += renderBankTask(sec + '.' + (idx++), 1, item, 'c_' + sec + '_' + k);
+    }
+  } else if (sec === '6') {
+    let idx = 1;
+    for (const [k, fn] of Object.entries(DB.T6_FUNCS)) {
+      const rD = solveTask6(k, 'DNF', 'orig');
+      html += '<div class="task-card"><div class="task-header"><h2><span class="task-num">6.' + (idx++) + '</span> ' + k + '</h2></div><div class="task-body"><div class="prompt-box">' + rD.prompt + '</div>' + rD.html + '</div></div>';
+    }
+  } else if (sec === '7') {
+    for (const [k, st] of Object.entries(DB.T7_STR)) {
+      const isC = k.startsWith('C');
+      html += '<div class="task-card"><div class="task-header"><h2><span class="task-num">7.' + k + '</span> ' + st.title + '</h2></div><div class="task-body">' +
+        '<div class="prompt-box">' + fmtMd(st.prompt) + '</div>' +
+        renderStrBytes(st.inputHex, isC) +
+        '<div class="warn-box">' + fmtMd(st.note) + '</div>' +
+        '<div class="ans-highlight"><strong>1.:</strong> <code>' + st.part1 + '</code><br/><strong>2.:</strong> <code>' + st.part2 + '</code></div>' +
+      '</div></div>';
+    }
+  } else if (sec === '8') {
+    let idx = 1;
+    for (const [k, t8] of Object.entries(DB.T8_BANK)) {
+      html += '<div class="task-card"><div class="task-header"><h2><span class="task-num">8.' + (idx++) + '</span> ' + t8.algo + '</h2></div><div class="task-body">' +
+        '<div class="prompt-box">' + t8.prompt + '</div>' +
+        '<pre class="pseudo-pre">' + highlightPseudo(t8.pseudo) + '</pre>' +
+      '</div></div>';
+    }
+  }
+  el.innerHTML = html;
+  renderMathIn(el);
+}
+
+// ---------- EVENTS ----------
+document.getElementById('btnLoad').onclick = () => {
+  const v = Math.max(1000, Math.min(1099, parseInt(document.getElementById('zhInput').value, 10) || 1000));
+  renderSheet(v);
+};
+document.getElementById('btnRand').onclick = () => renderSheet(1000 + Math.floor(Math.random() * 100));
+document.getElementById('btnPrev').onclick = () => renderSheet(currentId > 1000 ? currentId - 1 : 1099);
+document.getElementById('btnNext').onclick = () => renderSheet(currentId < 1099 ? currentId + 1 : 1000);
+document.getElementById('zhInput').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('btnLoad').click(); });
+
+document.getElementById('btnPractice').onclick = () => {
+  practiceMode = !practiceMode;
+  const btn = document.getElementById('btnPractice');
+  btn.textContent = practiceMode ? 'Megoldások megjelenítése' : 'Gyakorló mód: Megoldások elrejtése';
+  document.querySelectorAll('.paper-box').forEach(b => b.classList.toggle('hidden-sol', practiceMode));
+};
+
+document.querySelectorAll('.mode-tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const name = tab.dataset.tab;
+    ['sheet','calc','cheat'].forEach(id => document.getElementById('tab-' + id).classList.toggle('hidden', id !== name));
+    if (name === 'cheat' && !document.getElementById('cheatContent').innerHTML) renderCheat('1');
+  };
+});
+
+document.getElementById('cheatSelect').onchange = (e) => renderCheat(e.target.value);
+
+// Calculators
+function runF32Calc(mode) {
+  const v = document.getElementById('calcF32In').value;
+  const out = document.getElementById('calcF32Out');
+  const r = mode === 'hex' ? solveF32HexToDec(v) : solveF32DecToHex(v);
+  out.innerHTML = r.err ? '<div class="warn-box">' + r.err + '</div>' : r.html;
+  renderMathIn(out);
+}
+document.getElementById('btnF32Hex').onclick = () => runF32Calc('hex');
+document.getElementById('btnF32Dec').onclick = () => runF32Calc('dec');
+
+function runUtfCalc(mode) {
+  const v = document.getElementById('calcUtfIn').value;
+  const out = document.getElementById('calcUtfOut');
+  const r = mode === 'enc' ? solveUtf8Encode(v) : solveUtf8Decode(v);
+  out.innerHTML = r.err ? '<div class="warn-box">' + r.err + '</div>' : r.html;
+  renderMathIn(out);
+}
+document.getElementById('btnUtfEnc').onclick = () => runUtfCalc('enc');
+document.getElementById('btnUtfDec').onclick = () => runUtfCalc('dec');
+
+// Init
+renderSheet(1000);
+runF32Calc('hex');
+runUtfCalc('enc');
+</script>
+</body>
+</html>

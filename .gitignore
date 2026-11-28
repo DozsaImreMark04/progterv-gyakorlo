@@ -1,0 +1,4 @@
+# Csak a kész HTML gyakorlók és a főoldal kerülnek a repóba
+*
+!*.html
+!.gitignore

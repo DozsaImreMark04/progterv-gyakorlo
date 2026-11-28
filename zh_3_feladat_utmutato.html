@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programtervezési Ismeretek (GEMAK211-B) – II. ZH 3. Feladat Lépésről Lépésre</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --paper-bg: #fffdf7;
+      --paper-border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0284c7;
+      --primary-light: #e0f2fe;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --green: #16a34a;
+      --green-light: #dcfce7;
+      --red: #dc2626;
+      --red-light: #fee2e2;
+      --purple: #7e22ce;
+      --purple-light: #f3e8ff;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+    header {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 24px 20px;
+      border-bottom: 4px solid var(--primary);
+    }
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    header h1 {
+      margin: 0 0 6px 0;
+      font-size: 1.55rem;
+      color: #38bdf8;
+    }
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+    header a { color: #7dd3fc; }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Top control bar */
+    .control-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    .control-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .search-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .search-group label {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    input[type="number"], input[type="text"], textarea {
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+    input[type="number"]:focus, input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 15px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover { background: #0369a1; }
+    button.btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid #94a3b8;
+    }
+    button.btn-outline:hover { background: #f8fafc; border-color: var(--primary); }
+    button.btn-amber { background: var(--amber); }
+    button.btn-amber:hover { background: #b45309; }
+
+    .type-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 8px;
+    }
+    .type-tab {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 8px 11px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .type-tab:hover { border-color: var(--primary); background: var(--primary-light); }
+    .type-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .type-tab .t-num { font-weight: 700; font-size: 0.88rem; color: #0369a1; }
+    .type-tab .t-codes { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Task Prompt Banner */
+    .task-banner {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+    .task-banner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .task-math-box {
+      background: #1e293b;
+      border-left: 4px solid #38bdf8;
+      padding: 14px 18px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 1.1rem;
+      margin: 10px 0;
+    }
+
+    /* Step Section Card (a - h) */
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+    .step-header {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .step-header h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #0f172a;
+    }
+    .step-letter {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .step-body {
+      padding: 20px;
+    }
+
+    /* Guide box vs Exam paper box */
+    .guide-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+    }
+    .guide-box h4 {
+      margin: 0 0 6px 0;
+      color: #0369a1;
+      font-size: 0.96rem;
+    }
+    .guide-box ul, .guide-box ol {
+      margin: 4px 0 0 0;
+      padding-left: 20px;
+    }
+    .guide-box li { margin-bottom: 4px; }
+
+    .paper-box {
+      background: var(--paper-bg);
+      border: 2px dashed var(--paper-border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      position: relative;
+    }
+    .paper-label {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 9px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+    .hidden-solution .paper-content {
+      filter: blur(10px);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Check / Practice widget inside exam-relevant steps */
+    .check-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .check-box h4 {
+      margin: 0 0 8px 0;
+      font-size: 0.98rem;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .feedback {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .feedback.ok { display: block; background: var(--green-light); border: 1px solid #86efac; color: #14532d; }
+    .feedback.err { display: block; background: var(--red-light); border: 1px solid #fca5a5; color: #7f1d1d; }
+    .input-ok { border-color: var(--green) !important; background: #f0fdf4 !important; }
+    .input-err { border-color: var(--red) !important; background: #fef2f2 !important; }
+
+    .diagram-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+      padding: 8px;
+    }
+
+    /* Step C stepper */
+    .c-stepper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .c-dot {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .c-dot.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    pre.pseudo-pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px 20px;
+      border-radius: 8px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin: 0;
+      overflow-x: auto;
+    }
+    .kw { color: #38bdf8; font-weight: 700; }
+
+    .token-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .token-bar button {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 4px 10px;
+      font-family: 'Consolas', monospace;
+      font-size: 0.85rem;
+    }
+    .token-bar button:hover { background: #cbd5e1; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 780px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    details.cheat-card summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: #0369a1;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>Programtervezési Ismeretek (GEMAK211-B) – 3. Feladat</h1>
+      <p>
+        Lépésről-lépésre megoldó és ZH-önellenőrző Dr. Piller Imre
+        <a href="https://web.uni-miskolc.hu/~matip/progterv/pages/07_structured.html" target="_blank">jegyzetének</a> és
+        <a href="https://web.uni-miskolc.hu/~matip/_downloads/progterv/progterv_struct_241122.pdf" target="_blank">kézzel írt mintamegoldásának</a>
+        pontos jelöléseivel
+      </p>
+    </div>
+    <div>
+      <button class="btn-amber" id="simModeBtn" onclick="toggleSimMode()">🙈 Megoldások elrejtése (Gyakorló mód)</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- VÁLASZTÓ SÁV -->
+  <div class="control-card">
+    <div class="control-top">
+      <div class="search-group">
+        <label for="examCodeInput">🔍 Írd be a ZH-lapod 4 jegyű kódját (3000–3099):</label>
+        <input type="number" id="examCodeInput" min="3000" max="3099" value="3000" style="width:110px;" />
+        <button onclick="loadByExamCode()">Betöltés</button>
+        <span id="examStatusText" style="font-size:0.9rem;color:var(--green);font-weight:600;margin-left:6px;">
+          Kiválasztva: 3000 (1. Típus)
+        </span>
+      </div>
+    </div>
+    <div class="type-tabs" id="typeTabsContainer"></div>
+  </div>
+
+  <!-- GYORS PUSKA (ÖSSZECSUKHATÓ) -->
+  <div class="control-card">
+    <details class="cheat-card">
+      <summary>📘 Gyors ZH-Puska: Jelölések, 3 alapelem és képletek (Kattints a lenyitáshoz)</summary>
+      <div class="two-col" style="margin-top:14px;font-size:0.92rem;">
+        <div style="background:#f8fafc;padding:14px;border-radius:8px;border:1px solid var(--border);">
+          <b>1. Hogyan olvasd a tömör élhalmazt?</b>
+          <ul style="margin:6px 0 0 0;padding-left:18px;">
+            <li><code>C → D</code>: <b>C</b> egy utasítás (<b>téglalap</b>), amiből 1 nyíl megy D-be.</li>
+            <li><code>A → (B, C)</code>: <b>A</b> egy elágazás/feltétel (<b>rombusz</b>). Az első elem (<b>B</b>) mindig az <b>igaz (<code>i</code>)</b> ág, a második (<b>C</b>) mindig a <b>hamis (<code>h</code>)</b> ág!</li>
+            <li><b>Gyűjtőpont (kis kör, <span id="cheat_g_tex"></span>):</b> Ahol 2 nyíl fut be ugyanabba a csúcsba, oda a csúcs elé kötelező egy kis kört (gyűjtőpontot) rajzolni! (Ha 3 nyíl fut be ugyanoda, 2 kis kör kell egymás után).</li>
+            <li><b>Duplikált csúcsok jelölése:</b> Ha a strukturáláshoz meg kell kettőzni egy csúcsot, a másolatot <b>vesszővel</b> jelöljük: <code>G'</code>, <code>B'</code>, <code>F'</code>.</li>
+          </ul>
+        </div>
+        <div style="background:#f8fafc;padding:14px;border-radius:8px;border:1px solid var(--border);">
+          <b>2. Formulák és Bonyolultság (g. és h. rész)</b>
+          <ul style="margin:6px 0 0 0;padding-left:18px;">
+            <li><b>Szekvencia:</b> <span id="cheat_seq_tex"></span> (egymás utáni blokkok)</li>
+            <li><b>Elágazás:</b> <span id="cheat_ite_tex"></span> (pontosvessző a feltétel után! Üres ág: <span id="cheat_empty_tex"></span>)</li>
+            <li><b>Elöltesztelő ciklus (WHILE):</b> <span id="cheat_c_tex"></span></li>
+            <li><b>Hátultesztelő ciklus (DO-WHILE):</b> <span id="cheat_i_tex"></span></li>
+            <li><b>Ciklikus bonyolultság:</b> <span id="cheat_m_tex"></span> (ahol <i>p</i> a rombuszok száma!)</li>
+            <li><b>Lényeges bonyolultság:</b> <span id="cheat_M_tex"></span> (ahol <i>k</i> a lebontható elágazások/ciklusok száma; strukturált esetben tétel alapján mindig <b>1</b>!).</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- FELADAT KIÍRÁSA -->
+  <div class="task-banner">
+    <div class="task-banner-top">
+      <span style="background:#38bdf8;color:#0f172a;font-weight:800;padding:3px 10px;border-radius:6px;font-size:0.85rem;" id="bannerTypeBadge">1. Típus</span>
+      <span style="color:#94a3b8;font-size:0.88rem;" id="bannerExamsList"></span>
+    </div>
+    <div style="font-weight:600;font-size:1.02rem;">3. Feladat: Tekintsük a következő, tömör élhalmazzal megadott programot!</div>
+    <div class="task-math-box" id="bannerCompactMath"></div>
+    <div style="color:#fde68a;font-size:0.93rem;" id="bannerSummary"></div>
+  </div>
+
+  <!-- ==================== A.) FELADAT ==================== -->
+  <div class="step-card" id="card_a">
+    <div class="step-header">
+      <h2><span class="step-letter">a.)</span> Rajzolja fel a program programgráfját!</h2>
+      <button class="btn-outline" onclick="toggleCardSolution('card_a')">👁️ Megoldás mutatása / elrejtése</button>
+    </div>
+    <div class="step-body">
+      <div class="guide-box">
+        <h4>💡 Hogyan rajzold fel lépésről lépésre?</h4>
+        <div id="guide_a_html"></div>
+      </div>
+      <div class="paper-box">
+        <span class="paper-label">📄 ZH-papírra rajzolandó megoldás – a.) rész</span>
+        <div class="paper-content">
+          <div class="diagram-wrap" id="mermaid_a_box"></div>
+          <p style="margin:10px 0 0 0;text-align:center;color:var(--red);font-weight:600;font-size:0.93rem;" id="why_not_struct_text"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== B.) FELADAT ==================== -->
+  <div class="step-card" id="card_b">
+    <div class="step-header">
+      <h2><span class="step-letter">b.)</span> Rajzoljon fel egy ekvivalens strukturált programgráfot!</h2>
+      <button class="btn-outline" onclick="toggleCardSolution('card_b')">👁️ Megoldás mutatása / elrejtése</button>
+    </div>
+    <div class="step-body">
+      <div class="guide-box">
+        <h4>💡 Mit kell átalakítani (megduplázni), hogy strukturált legyen?</h4>
+        <div id="guide_b_html"></div>
+      </div>
+      <div class="paper-box">
+        <span class="paper-label">📄 ZH-papírra rajzolandó megoldás – b.) rész (Gyűjtőpontok: G₁, G₂, ..., duplikált csúcsok: vesszővel)</span>
+        <div class="paper-content">
+          <div class="diagram-wrap" id="mermaid_b_box"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== C.) FELADAT ==================== -->
+  <div class="step-card" id="card_c">
+    <div class="step-header">
+      <h2><span class="step-letter">c.)</span> Lássa be, hogy strukturált (strukturált lebontási folyamat segítségével)!</h2>
+      <button class="btn-outline" onclick="toggleCardSolution('card_c')">👁️ Megoldás mutatása / elrejtése</button>
+    </div>
+    <div class="step-body">
+      <div class="guide-box">
+        <h4>💡 Hogyan kell ezt a ZH-n csinálni (a kézzel írt mintamegoldás alapján)?</h4>
+        <p style="margin:0;">
+          A <b>b.)</b> pontbeli strukturált gráfból indulunk (<b>0. lépés</b>). Minden lépésben <b>szaggatott vonallal bekarikázunk</b> egy szabályos alapelemet (egymás alatti téglalapokat, egy elágazást, vagy egy ciklust), és a következő ábrán <b>kicseréljük 1 db üres téglalapra</b>. A legvégén 1 db téglalap marad, amiből <b>1 db önmagában álló irányított él (↓)</b> lesz!
+        </p>
+      </div>
+      <div class="paper-box">
+        <span class="paper-label">📄 ZH-papírra rajzolandó lebontási folyamat – c.) rész</span>
+        <div class="paper-content">
+          <div class="c-stepper">
+            <button class="btn-outline" onclick="stepC(-1)">◀ Előző</button>
+            <div id="c_dots_box" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+            <button onclick="stepC(1)">Következő ▶</button>
+          </div>
+          <div id="c_step_desc" style="background:#f1f5f9;padding:10px 14px;border-radius:8px;font-weight:600;margin-bottom:10px;font-size:0.93rem;"></div>
+          <div class="diagram-wrap" id="mermaid_c_box"></div>
+          <p style="margin:12px 0 0 0;text-align:center;color:var(--green);font-weight:700;font-size:0.95rem;">
+            ✍️ Mondat a végére: „A strukturált lebontási lépések sorozatának a végén egy önmagában álló élt kaptunk. A programgráf tehát strukturált.”
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== D.) FELADAT ==================== -->
+  <div class="step-card" id="card_d">
+    <div class="step-header">
+      <h2><span class="step-letter">d.)</span> Írja fel a strukturált programot teljes élhalmazos megadással!</h2>
+      <button class="btn-outline" onclick="toggleCardSolution('card_d')">👁️ Megoldás mutatása / elrejtése</button>
+    </div>
+    <div class="step-body">
+      <div class="guide-box">
+        <h4>💡 Hogyan írd fel a b.) ábráról?</h4>
+        <ul>
+          <li>Olvasd le a <b>b.)</b> pontban felrajzolt strukturált programgráf <b>összes nyilát</b> <code>(Honnan, Hova)</code> párként!</li>
+          <li>Ahol egy <b>rombuszból (feltételből)</b> indul a nyíl, ott a célcsúcs mögé írd oda, hogy <b><code>/i</code></b> (igaz ág) vagy <b><code>/h</code></b> (hamis ág): pl. <code>(A, B/i)</code>, <code>(A, C/h)</code>.</li>
+          <li>A <b><code>G₁, G₂, ...</code> gyűjtőpontokba</b> érkező és onnan induló nyilakat is külön párként kell felírni: pl. <code>(G₁, G₂)</code>!</li>
+        </ul>
+      </div>
+
+      <!-- ZH ÖNELLENŐRZŐ: D.) -->
+      <div class="check-box">
+        <h4>✍️ ZH-Gyakorló (d. feladat): Próbáld meg felírni a teljes élhalmazt!</h4>
+        <p style="margin:0 0 8px 0;font-size:0.86rem;color:var(--text-muted);">
+          Írd be az élpárokat vesszővel elválasztva (a <code>G₁</code> helyett írhatsz <code>G1</code>-et, a sorrend tetszőleges):
+        </p>
+        <textarea id="input_d" rows="2" style="width:100%;font-family:Consolas,monospace;font-size:0.92rem;" placeholder="pl. (START, A), (A, G1/i), (A, C/h), ..."></textarea>
+        <div style="margin-top:8px;display:flex;gap:8px;">
+          <button onclick="checkTaskD()">✔️ Teljes élhalmaz ellenőrzése</button>
+          <button class="btn-outline" onclick="fillTaskD()">Kitöltés a megoldással</button>
+        </div>
+        <div id="fb_d" class="feedback"></div>
+      </div>
+
+      <div class="paper-box">
+        <span class="paper-label">📄 ZH-papírra írandó megoldás – d.) rész</span>
+        <div class="paper-content">
+          <div id="math_d_box" style="overflow-x:auto;font-size:1.05rem;padding:6px 0;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== E.) ÉS F.) FELADAT ==================== -->
+  <div class="step-card" id="card_ef">
+    <div class="step-header">
+      <h2><span class="step-letter">e.) és f.)</span> Strukturált program pszeudó kódja és struktogramja</h2>
+      <button class="btn-outline" onclick="toggleCardSolution('card_ef')">👁️ Megoldás mutatása / elrejtése</button>
+    </div>
+    <div class="step-body">
+      <div class="guide-box">
+        <h4>💡 Szabályok a kézzel írt mintamegoldás alapján:</h4>
+        <ul>
+          <li><b>Pszeudó kód (e.):</b> Behúzással jelöljük a blokkokat (nem kell <code>ENDIF</code> vagy <code>ENDWHILE</code>). Elágazásnál <code>IF feltétel</code>, alatta behúzva <code>THEN ...</code> és <code>ELSE ...</code>. Elöltesztelő ciklusnál <code>WHILE feltétel DO</code>, hátultesztelő ciklusnál <code>DO ... WHILE feltétel</code>. A duplikált csúcsokon <b>marad a vessző (<code>G'</code>, <code>B'</code>)</b>!</li>
+          <li><b>Struktogram (f.):</b> A pszeudó kód dobozos tükörképe: szekvencia = egymás alatti téglalapok; elágazás = háromszöges fejléc bal oldalon <code>i</code>, jobb oldalon <code>h</code> ággal; <code>WHILE</code> ciklus = felül tesztelő L-keret; <code>DO-WHILE</code> ciklus = alul tesztelő L-keret.</li>
+        </ul>
+      </div>
+
+      <div class="paper-box">
+        <span class="paper-label">📄 ZH-papírra írandó és rajzolandó megoldás – e.) és f.) rész</span>
+        <div class="paper-content">
+          <div class="two-col" style="align-items:start;">
+            <div>
+              <div style="font-weight:700;margin-bottom:8px;color:#0369a1;">e.) A strukturált program pszeudó kódja:</div>
+              <pre class="pseudo-pre" id="pseudo_e_box"></pre>
+              <div id="pseudo_e_note" style="margin-top:8px;font-size:0.85rem;color:var(--text-muted);"></div>
+            </div>
+            <div>
+              <div style="font-weight:700;margin-bottom:8px;color:#0369a1;">f.) Struktogram:</div>
+              <div class="diagram-wrap" id="structogram_f_box" style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:16px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== G.) FELADAT ==================== -->
+  <div class="step-card" id="card_g">
+    <div class="step-header">
+      <h2><span class="step-letter">g.)</span> Írja fel a program formuláját!</h2>
+      <button class="btn-outline" onclick="toggleCardSolution('card_g')">👁️ Megoldás mutatása / elrejtése</button>
+    </div>
+    <div class="step-body">
+      <div class="guide-box">
+        <h4>💡 Hogyan írd fel a formulát?</h4>
+        <ul>
+          <li>Kívülről befelé (vagy a struktogram dobozait követve) haladj: egymás alatti elemeket <b><code>S(..., ...)</code></b> fog össze.</li>
+          <li>Elágazás: <b><code>E(feltétel; igaz_ág, hamis_ág)</code></b> (ha egy ágban több utasítás van, tedd <code>S(...)</code>-be; ha üres, írj <code>∅</code>-t!).</li>
+          <li>Elöltesztelő ciklus: <b><code>C(feltétel; ciklusmag)</code></b>, hátultesztelő ciklus: <b><code>I(feltétel; ciklusmag)</code></b>.</li>
+        </ul>
+      </div>
+
+      <!-- ZH ÖNELLENŐRZŐ: G.) -->
+      <div class="check-box">
+        <h4>✍️ ZH-Gyakorló (g. feladat): Írd be a program formuláját!</h4>
+        <input type="text" id="input_g" style="width:100%;font-family:Consolas,monospace;font-size:0.98rem;" placeholder="pl. S(E(A; ∅, S(C, D, G')), C(B; S(C(E; F), G)))" />
+        <div class="token-bar">
+          <button type="button" onclick="insG('S(')">S(</button>
+          <button type="button" onclick="insG('E(')">E(</button>
+          <button type="button" onclick="insG('C(')">C(</button>
+          <button type="button" onclick="insG('I(')">I(</button>
+          <button type="button" onclick="insG('; ')">;</button>
+          <button type="button" onclick="insG('∅')">∅</button>
+          <button type="button" onclick="insG('¬')">¬</button>
+          <button type="button" onclick="insG("'")">'</button>
+          <button type="button" onclick="insG(')')">)</button>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;">
+          <button onclick="checkTaskG()">✔️ Formula ellenőrzése</button>
+          <button class="btn-outline" onclick="fillTaskG()">Kitöltés a megoldással</button>
+        </div>
+        <div id="fb_g" class="feedback"></div>
+      </div>
+
+      <div class="paper-box">
+        <span class="paper-label">📄 ZH-papírra írandó megoldás – g.) rész</span>
+        <div class="paper-content">
+          <div id="math_g_box" style="font-size:1.2rem;padding:8px 0;overflow-x:auto;"></div>
+          <div id="explain_g_box" style="font-size:0.9rem;color:var(--text-muted);margin-top:4px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== H.) FELADAT ==================== -->
+  <div class="step-card" id="card_h">
+    <div class="step-header">
+      <h2><span class="step-letter">h.)</span> Számítsa ki a ciklikus és a lényeges bonyolultságokat a strukturált és a nem strukturált esetre is!</h2>
+      <button class="btn-outline" onclick="toggleCardSolution('card_h')">👁️ Megoldás mutatása / elrejtése</button>
+    </div>
+    <div class="step-body">
+      <div class="guide-box">
+        <h4>💡 Pontosan ezt a 4 sort kell leírni a ZH-n (a kézzel írt mintamegoldás alapján):</h4>
+        <ul>
+          <li><b>Ciklikus bonyolultság:</b> <span id="guide_h_m"></span> — csak számold meg, hány darab <b>rombusz (<i>p</i>)</b> van az adott gráfban, és adj hozzá 1-et!</li>
+          <li><b>Lényeges bonyolultság (nem strukturált eset):</b> <span id="guide_h_M"></span> — ahol <b><i>k</i></b> azoknak a rombuszoknak a száma az <b>a.)</b> gráfban, amelyek szabályos, önmagukban lebontható elágazást vagy ciklust alkotnak.</li>
+          <li><b>Lényeges bonyolultság (strukturált eset):</b> A tétel alapján strukturált programra mindig <span id="guide_h_M1"></span>!</li>
+        </ul>
+      </div>
+
+      <!-- ZH ÖNELLENŐRZŐ: H.) -->
+      <div class="check-box">
+        <h4>✍️ ZH-Gyakorló (h. feladat): Számold ki a 4 bonyolultsági értéket!</h4>
+        <div class="two-col" style="margin-top:10px;">
+          <div style="background:#fff;padding:12px;border-radius:8px;border:1px solid var(--border);">
+            <b style="color:var(--red);">Nem strukturált eset (a. ábra alapján):</b>
+            <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <label>Ciklikus bonyolultság <code>m(P) = p + 1</code>:</label>
+              <input type="number" id="in_um" style="width:75px;text-align:center;" />
+            </div>
+            <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <label>Lényeges bonyolultság <code>M(P) = m(P) - k</code>:</label>
+              <input type="number" id="in_uM" style="width:75px;text-align:center;" />
+            </div>
+          </div>
+          <div style="background:#fff;padding:12px;border-radius:8px;border:1px solid var(--border);">
+            <b style="color:var(--green);">Strukturált eset (b. ábra alapján):</b>
+            <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <label>Ciklikus bonyolultság <code>m(P) = p + 1</code>:</label>
+              <input type="number" id="in_sm" style="width:75px;text-align:center;" />
+            </div>
+            <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <label>Lényeges bonyolultság <code>M(P)</code>:</label>
+              <input type="number" id="in_sM" style="width:75px;text-align:center;" />
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;">
+          <button onclick="checkTaskH()">✔️ Bonyolultságok ellenőrzése</button>
+          <button class="btn-outline" onclick="fillTaskH()">Kitöltés a megoldással</button>
+        </div>
+        <div id="fb_h" class="feedback"></div>
+      </div>
+
+      <div class="paper-box">
+        <span class="paper-label">📄 ZH-papírra írandó megoldás – h.) rész</span>
+        <div class="paper-content">
+          <div class="two-col">
+            <div style="background:#fff;padding:14px;border-radius:8px;border:1px solid var(--border);">
+              <div style="font-weight:700;color:var(--red);margin-bottom:8px;">Nem strukturált eset:</div>
+              <div id="math_h_unstruct" style="font-size:1.08rem;line-height:2;"></div>
+              <div id="reason_h_unstruct" style="font-size:0.86rem;color:var(--text-muted);margin-top:6px;"></div>
+            </div>
+            <div style="background:#fff;padding:14px;border-radius:8px;border:1px solid var(--border);">
+              <div style="font-weight:700;color:var(--green);margin-bottom:8px;">Strukturált eset:</div>
+              <div id="math_h_struct" style="font-size:1.08rem;line-height:2;"></div>
+              <div id="reason_h_struct" style="font-size:0.86rem;color:var(--text-muted);margin-top:6px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const PROBLEMS = [
+  {
+    "id": 1,
+    "badge": "1. ZH-Típus",
+    "title": "1. Típus (3000, 3007, 3018, 3026, ...)",
+    "exams": [
+      3000,
+      3007,
+      3018,
+      3026,
+      3040,
+      3044,
+      3051,
+      3064,
+      3077,
+      3085,
+      3094
+    ],
+    "compactSetTex": "P = \\{START \\rightarrow A,\\; A \\rightarrow (B, C),\\; B \\rightarrow (E, STOP),\\; C \\rightarrow D,\\; D \\rightarrow G,\\; E \\rightarrow (F, G),\\; F \\rightarrow E,\\; G \\rightarrow B\\}",
+    "summary": "Az A elágazás hamis ága (C → D → G) beugrik a B ciklus végén lévő G utasításba. Megoldás: G megduplázása (G').",
+    "stepA": {
+      "predicates": [
+        "A",
+        "B",
+        "E"
+      ],
+      "functions": [
+        "C",
+        "D",
+        "F",
+        "G"
+      ],
+      "collectors": [
+        "B elé kell egy gyűjtőpont, mert ide fut be A igaz ága és G.",
+        "E elé kell egy gyűjtőpont, mert ide fut be B igaz ága és F.",
+        "G elé kell egy gyűjtőpont, mert ide fut be D és E hamis ága."
+      ],
+      "whyNotStructured": "A programgráf nem strukturált, mert tartalmaz nem strukturált részgráfot: az A elágazás hamis ága (C → D) beugrik a B ciklus végén lévő G utasítás elé (a B ciklusnak két belépési pontja van).",
+      "mermaid": "flowchart TD\n      START([ ]) --> A{A}\n      A -->|i| g1(( ))\n      A -->|h| C[C]\n      C --> D[D]\n      D --> g3(( ))\n      g1 --> B{B}\n      B -->|i| g2(( ))\n      B -->|h| STOP([ ])\n      g2 --> E{E}\n      E -->|i| F[F]\n      F --> g2\n      E -->|h| g3\n      g3 --> G[G]\n      G --> g1\n      classDef pred fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;\n      classDef func fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;\n      classDef coll fill:#ffffff,stroke:#0f172a,stroke-width:2px,color:#0f172a;\n      classDef problem fill:#fee2e2,stroke:#dc2626,stroke-width:3px,color:#7f1d1d;\n      classDef invis fill:none,stroke:none;\n      class A,B,E pred;\n      class C,D,F func;\n      class g1,g2 coll;\n      class g3,G problem;\n      class START,STOP invis;"
+    },
+    "stepB": {
+      "howToFix": [
+        "A közös G utasítást megduplázzuk: az A elágazás hamis ágának végére egy másolatot teszünk (G'), a B ciklus végén pedig marad az eredeti G.",
+        "Az A elágazás igaz ága (üres ág) és a hamis ága (C → D → G') összefut a G₁ gyűjtőpontban.",
+        "G₁ után következik a B ciklus G₂ gyűjtőpontja. A B ciklus igaz ágán lefut a belső E-F ciklus (G₃ gyűjtőponttal), majd annak hamis ágán G, ami visszatér G₂-be."
+      ],
+      "duplicatedNodes": "G'",
+      "mermaid": "flowchart TD\n      START([ ]) --> A{A}\n      A -->|i| G1((G₁))\n      A -->|h| C[C]\n      C --> D[D]\n      D --> Gp[\"G'\"]\n      Gp --> G1\n      G1 --> G2((G₂))\n      G2 --> B{B}\n      B -->|i| G3((G₃))\n      B -->|h| STOP([ ])\n      G3 --> E{E}\n      E -->|i| F[F]\n      F --> G3\n      E -->|h| G[G]\n      G --> G2\n      classDef pred fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;\n      classDef func fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;\n      classDef coll fill:#f3e8ff,stroke:#7e22ce,stroke-width:2px,color:#581c87;\n      classDef dup fill:#dcfce7,stroke:#16a34a,stroke-width:2.5px,color:#14532d;\n      classDef invis fill:none,stroke:none;\n      class A,B,E pred;\n      class C,D,F,G func;\n      class G1,G2,G3 coll;\n      class Gp dup;\n      class START,STOP invis;"
+    },
+    "stepC": [
+      {
+        "title": "0. lépés",
+        "desc": "Bekarikázzuk az A hamis ágán lévő C → D → G' szekvenciát (3 egymás alatti téglalap).",
+        "mermaid": "flowchart TD\n        START([ ]) --> A{A}\n        A -->|i| G1(( ))\n        subgraph S1 [\"1. Szekvencia\"]\n          C[C] --> D[D] --> Gp[\"G'\"]\n        end\n        A -->|h| C\n        Gp --> G1\n        G1 --> G2(( )) --> B{B}\n        B -->|h| STOP([ ])\n        B -->|i| G3(( )) --> E{E}\n        E -->|i| F[F] --> G3\n        E -->|h| G[G] --> G2\n        style S1 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "1. lépés",
+        "desc": "A szekvencia helyére 1 db téglalap került. Most bekarikázzuk a felső A elágazást, valamint a belső E-F elöltesztelő ciklust.",
+        "mermaid": "flowchart TD\n        START([ ]) --> A{A}\n        subgraph S2 [\"2. Elágazás\"]\n          A -->|i| G1(( ))\n          A -->|h| Box1[\"[C, D, G']\"] --> G1\n        end\n        G1 --> G2(( )) --> B{B}\n        B -->|h| STOP([ ])\n        subgraph S3 [\"3. Belső ciklus\"]\n          G3(( )) --> E{E}\n          E -->|i| F[F] --> G3\n        end\n        B -->|i| G3\n        E -->|h| G[G] --> G2\n        style S2 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5\n        style S3 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "2. lépés",
+        "desc": "A felső elágazás is 1 téglalap lett, és a belső E-F ciklus is 1 téglalap lett. Most bekarikázzuk a B ciklus magjában lévő 2 egymás alatti téglalapot (szekvencia).",
+        "mermaid": "flowchart TD\n        START([ ]) --> BoxA[\"[A elágazás]\"] --> G2(( )) --> B{B}\n        B -->|h| STOP([ ])\n        subgraph S4 [\"4. Szekvencia a ciklusmagban\"]\n          BoxE[\"[E-F ciklus]\"] --> G[G]\n        end\n        B -->|i| BoxE\n        G --> G2\n        style S4 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "3. lépés",
+        "desc": "A B ciklus magja egyetlen téglalapra zsugorodott. Most bekarikázzuk a teljes B elöltesztelő ciklust.",
+        "mermaid": "flowchart TD\n        START([ ]) --> BoxA[\"[A elágazás]\"] --> G2\n        subgraph S5 [\"5. Külső ciklus\"]\n          G2(( )) --> B{B}\n          B -->|i| BoxBG[\"[Ciklusmag]\"] --> G2\n        end\n        B -->|h| STOP([ ])\n        style S5 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "4. lépés",
+        "desc": "Két egymás alatti téglalap (szekvencia) maradt, amit egyetlen téglalapra, végül egyetlen önmagában álló irányított élre (↓) cserélünk. A programgráf tehát strukturált!",
+        "mermaid": "flowchart LR\n        subgraph L1 [\"4.a) Két téglalap\"]\n          s1([ ]) --> B1[\"[A rész]\"] --> B2[\"[B rész]\"] --> e1([ ])\n        end\n        subgraph L2 [\"4.b) Egy téglalap\"]\n          s2([ ]) --> B3[\"[Teljes program]\"] --> e2([ ])\n        end\n        subgraph L3 [\"4.c) Önmagában álló él\"]\n          s3([ ]) -->|\"∅\"| e3([ ])\n        end"
+      }
+    ],
+    "stepD": {
+      "edges": [
+        "(START, A)",
+        "(A, G_1/i)",
+        "(A, C/h)",
+        "(C, D)",
+        "(D, G')",
+        "(G', G_1)",
+        "(G_1, G_2)",
+        "(G_2, B)",
+        "(B, G_3/i)",
+        "(B, STOP/h)",
+        "(G_3, E)",
+        "(E, F/i)",
+        "(E, G/h)",
+        "(F, G_3)",
+        "(G, G_2)"
+      ],
+      "tex": "P = \\{(START, A),\\; (A, G_1/i),\\; (A, C/h),\\; (C, D),\\; (D, G'),\\; (G', G_1),\\; (G_1, G_2),\\; (G_2, B),\\; (B, G_3/i),\\; (B, STOP/h),\\; (G_3, E),\\; (E, F/i),\\; (E, G/h),\\; (F, G_3),\\; (G, G_2)\\}"
+    },
+    "stepE": {
+      "code": "IF ¬A\n    THEN C\n         D\n         G'\nWHILE B DO\n    WHILE E DO\n        F\n    G",
+      "note": "Mivel az A igaz ágán nincs utasítás, a jegyzet 5. fejezete szerint negált feltétellel (¬A vagy felülvonással Ā) csak THEN ágat írunk (üreshalmaz jelölés nélkül)!"
+    },
+    "stepF": {
+      "tree": {
+        "type": "SEQ",
+        "children": [
+          {
+            "type": "ITE",
+            "cond": "A",
+            "thenBranch": {
+              "type": "EMPTY"
+            },
+            "elseBranch": {
+              "type": "SEQ",
+              "children": [
+                {
+                  "type": "OP",
+                  "label": "C"
+                },
+                {
+                  "type": "OP",
+                  "label": "D"
+                },
+                {
+                  "type": "OP",
+                  "label": "G'"
+                }
+              ]
+            }
+          },
+          {
+            "type": "WHILE",
+            "cond": "B",
+            "body": {
+              "type": "SEQ",
+              "children": [
+                {
+                  "type": "WHILE",
+                  "cond": "E",
+                  "body": {
+                    "type": "OP",
+                    "label": "F"
+                  }
+                },
+                {
+                  "type": "OP",
+                  "label": "G"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "stepG": {
+      "formulaTex": "S\\big(E(\\overline{A};\\; S(C, D, G')),\\; C(B;\\; S(C(E; F), G))\\big) \\quad \\text{vagy} \\quad S\\big(E(A;\\; \\emptyset, S(C, D, G')),\\; C(B;\\; S(C(E; F), G))\\big)",
+      "formulaPlain": "S(E(¬A; S(C, D, G')), C(B; S(C(E; F), G)))",
+      "acceptedPlain": [
+        "S(E(¬A; S(C, D, G')), C(B; S(C(E; F), G)))",
+        "S(E(A; ∅, S(C, D, G')), C(B; S(C(E; F), G)))",
+        "S(E(A; , S(C, D, G')), C(B; S(C(E; F), G)))"
+      ],
+      "explanation": "Piller Imre jegyzetében nincs külön ∅ szimbólum: az egyágú elágazást vagy negált feltétellel egyparaméteresen E(Ā; S(C, D, G')) alakban, vagy kétparaméteresen E(A; ∅, S(C, D, G')) alakban írhatod fel (a ZH-n érdemes mindkettőt odaírni!)."
+    },
+    "stepH": {
+      "unstructured": {
+        "p": 3,
+        "m": 4,
+        "k": 1,
+        "M": 3,
+        "mTex": "m(P) = p + 1 = 3 + 1 = 4",
+        "MTex": "M(P) = m(P) - k = 4 - 1 = 3",
+        "reason": "3 db rombusz (A, B, E) van, így m(P) = 3 + 1 = 4. Az eredeti gráfban csak a belső C(E; F) ciklus karikázható be és bontható le (k = 1), az A és B a közös G csúcs miatt összefonódik."
+      },
+      "structured": {
+        "p": 3,
+        "m": 4,
+        "k": 3,
+        "M": 1,
+        "mTex": "m(P) = p + 1 = 3 + 1 = 4",
+        "MTex": "M(P) = m(P) - k = 4 - 3 = 1 \\quad (\\text{tétel alapján } M(P) = 1)",
+        "reason": "A G' megduplázásával nem nőtt a rombuszok száma (p = 3), így m(P) = 4, és mivel strukturált, mind a k = 3 predikátum lebontható, tehát M(P) = 1."
+      }
+    }
+  },
+  {
+    "id": 2,
+    "badge": "2. ZH-Típus",
+    "title": "2. Típus (3001, 3003, 3006, 3015, ...)",
+    "exams": [
+      3001,
+      3003,
+      3006,
+      3015,
+      3022,
+      3032,
+      3070,
+      3084,
+      3088,
+      3090,
+      3098
+    ],
+    "compactSetTex": "P = \\{START \\rightarrow A,\\; A \\rightarrow (C, B),\\; B \\rightarrow (E, F),\\; C \\rightarrow D,\\; D \\rightarrow A,\\; E \\rightarrow A,\\; F \\rightarrow STOP\\}",
+    "summary": "A belső C(A; S(C, D)) ciklus a külső B ciklus feltétele előtt áll (E → A visszaugrik az A ciklus elé). Megoldás: az A-C-D ciklus megduplázása (A', C', D').",
+    "stepA": {
+      "predicates": [
+        "A",
+        "B"
+      ],
+      "functions": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "collectors": [
+        "Az A csúcsba 3 nyíl is érkezik (START, D és E felől). Mivel egy gyűjtőpontba csak 2 nyíl futhat be, A elé 2 db gyűjtőpontot kell egymás után rajzolni!"
+      ],
+      "whyNotStructured": "A programgráf nem strukturált: a belső A-C-D elöltesztelő ciklus összevonása után a külső ciklusban ez a blokk a gyűjtőpont és a B ciklusfeltétel közé esik (és a visszatérő ágon még ott van E is, így B középen tesztel).",
+      "mermaid": "flowchart TD\n      START([ ]) --> g1(( ))\n      g1 --> g2(( ))\n      g2 --> A{A}\n      A -->|i| C[C]\n      C --> D[D]\n      D --> g2\n      A -->|h| B{B}\n      B -->|i| E[E]\n      E --> g1\n      B -->|h| F[F]\n      F --> STOP([ ])\n      classDef pred fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;\n      classDef func fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;\n      classDef coll fill:#ffffff,stroke:#0f172a,stroke-width:2px,color:#0f172a;\n      classDef problem fill:#fee2e2,stroke:#dc2626,stroke-width:3px,color:#7f1d1d;\n      classDef invis fill:none,stroke:none;\n      class A,B pred;\n      class C,D,F func;\n      class g2 coll;\n      class g1,E problem;\n      class START,STOP invis;"
+    },
+    "stepB": {
+      "howToFix": [
+        "A B feltétel előtt lefutó C(A; S(C, D)) ciklust megduplázzuk (A', C', D')!",
+        "Először lefut az eredeti C(A; S(C, D)) ciklus (G₁ gyűjtőponttal).",
+        "Amikor A hamis, átlépünk a B elöltesztelő ciklusba (G₂ gyűjtőponttal). Ha B igaz, lefut E, majd utána a megduplázott C(A'; S(C', D')) ciklus (G₃ gyűjtőponttal), aminek a hamis ága visszatér G₂-be. Ha B hamis, lefut F → STOP."
+      ],
+      "duplicatedNodes": "A', C', D'",
+      "mermaid": "flowchart TD\n      START([ ]) --> G1((G₁))\n      G1 --> A{A}\n      A -->|i| C[C]\n      C --> D[D]\n      D --> G1\n      A -->|h| G2((G₂))\n      G2 --> B{B}\n      B -->|h| F[F]\n      F --> STOP([ ])\n      B -->|i| E[E]\n      E --> G3((G₃))\n      G3 --> Ap{\"A'\"}\n      Ap -->|i| Cp[\"C'\"]\n      Cp --> Dp[\"D'\"]\n      Dp --> G3\n      Ap -->|h| G2\n      classDef pred fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;\n      classDef func fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;\n      classDef coll fill:#f3e8ff,stroke:#7e22ce,stroke-width:2px,color:#581c87;\n      classDef dup fill:#dcfce7,stroke:#16a34a,stroke-width:2.5px,color:#14532d;\n      classDef invis fill:none,stroke:none;\n      class A,B pred;\n      class C,D,E,F func;\n      class G1,G2,G3 coll;\n      class Ap,Cp,Dp dup;\n      class START,STOP invis;"
+    },
+    "stepC": [
+      {
+        "title": "0. lépés",
+        "desc": "Bekarikázzuk a két A-ciklus magjában lévő C → D és C' → D' szekvenciákat.",
+        "mermaid": "flowchart TD\n        START([ ]) --> G1(( )) --> A{A}\n        subgraph S1 [\"1. Szekvencia\"]\n          C[C] --> D[D]\n        end\n        A -->|i| C\n        D --> G1\n        A -->|h| G2(( )) --> B{B}\n        B -->|h| F[F] --> STOP([ ])\n        B -->|i| E[E] --> G3(( )) --> Ap{\"A'\"}\n        subgraph S2 [\"2. Szekvencia\"]\n          Cp[\"C'\"] --> Dp[\"D'\"]\n        end\n        Ap -->|i| Cp\n        Dp --> G3\n        Ap -->|h| G2\n        style S1 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5\n        style S2 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "1. lépés",
+        "desc": "Most bekarikázzuk a felső A elöltesztelő ciklust és az alsó A' elöltesztelő ciklust.",
+        "mermaid": "flowchart TD\n        START([ ]) --> G1\n        subgraph S3 [\"Felső A ciklus\"]\n          G1(( )) --> A{A}\n          A -->|i| CD[\"[C, D]\"] --> G1\n        end\n        A -->|h| G2(( )) --> B{B}\n        B -->|h| F[F] --> STOP([ ])\n        B -->|i| E[E] --> G3\n        subgraph S4 [\"Alsó A' ciklus\"]\n          G3(( )) --> Ap{\"A'\"}\n          Ap -->|i| CpDp[\"[C', D']\"] --> G3\n        end\n        Ap -->|h| G2\n        style S3 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5\n        style S4 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "2. lépés",
+        "desc": "Mindkét A-ciklus 1-1 téglalappá zsugorodott. Most bekarikázzuk a B ciklus magjában lévő 2 téglalapot (E és az A'-ciklus).",
+        "mermaid": "flowchart TD\n        START([ ]) --> BoxA[\"[A ciklus]\"] --> G2(( )) --> B{B}\n        B -->|h| F[F] --> STOP([ ])\n        subgraph S5 [\"Szekvencia a B magjában\"]\n          E[E] --> BoxAp[\"[A' ciklus]\"]\n        end\n        B -->|i| E\n        BoxAp --> G2\n        style S5 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "3. lépés",
+        "desc": "Bekarikázzuk a B elöltesztelő ciklust, majd a kapott 3 egymás alatti téglalapot egyetlen téglalapra, végül egy önmagában álló élre (↓) redukáljuk.",
+        "mermaid": "flowchart LR\n        subgraph L1 [\"3.a) Három téglalap\"]\n          s1([ ]) --> B1[\"[A ciklus]\"] --> B2[\"[B ciklus]\"] --> F[F] --> e1([ ])\n        end\n        subgraph L2 [\"3.b) Önmagában álló él\"]\n          s2([ ]) -->|\"∅\"| e2([ ])\n        end"
+      }
+    ],
+    "stepD": {
+      "edges": [
+        "(START, G_1)",
+        "(G_1, A)",
+        "(A, C/i)",
+        "(C, D)",
+        "(D, G_1)",
+        "(A, G_2/h)",
+        "(G_2, B)",
+        "(B, E/i)",
+        "(E, G_3)",
+        "(G_3, A')",
+        "(A', C'/i)",
+        "(C', D')",
+        "(D', G_3)",
+        "(A', G_2/h)",
+        "(B, F/h)",
+        "(F, STOP)"
+      ],
+      "tex": "P = \\{(START, G_1),\\; (G_1, A),\\; (A, C/i),\\; (C, D),\\; (D, G_1),\\; (A, G_2/h),\\; (G_2, B),\\; (B, E/i),\\; (E, G_3),\\; (G_3, A'),\\; (A', C'/i),\\; (C', D'),\\; (D', G_3),\\; (A', G_2/h),\\; (B, F/h),\\; (F, STOP)\\}"
+    },
+    "stepE": {
+      "code": "WHILE A DO\n    C\n    D\nWHILE B DO\n    E\n    WHILE A' DO\n        C'\n        D'\nF"
+    },
+    "stepF": {
+      "tree": {
+        "type": "SEQ",
+        "children": [
+          {
+            "type": "WHILE",
+            "cond": "A",
+            "body": {
+              "type": "SEQ",
+              "children": [
+                {
+                  "type": "OP",
+                  "label": "C"
+                },
+                {
+                  "type": "OP",
+                  "label": "D"
+                }
+              ]
+            }
+          },
+          {
+            "type": "WHILE",
+            "cond": "B",
+            "body": {
+              "type": "SEQ",
+              "children": [
+                {
+                  "type": "OP",
+                  "label": "E"
+                },
+                {
+                  "type": "WHILE",
+                  "cond": "A'",
+                  "body": {
+                    "type": "SEQ",
+                    "children": [
+                      {
+                        "type": "OP",
+                        "label": "C'"
+                      },
+                      {
+                        "type": "OP",
+                        "label": "D'"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "OP",
+            "label": "F"
+          }
+        ]
+      }
+    },
+    "stepG": {
+      "formulaTex": "S\\big(C(A;\\; S(C, D)),\\; C(B;\\; S(E, C(A';\\; S(C', D')))),\\; F\\big)",
+      "formulaPlain": "S(C(A; S(C, D)), C(B; S(E, C(A'; S(C', D')))), F)",
+      "explanation": "Három rész szekvenciája: 1. az első C(A; S(C, D)) ciklus, 2. a C(B; ...) ciklus (aminek magjában E után újra lefut az A' ciklus), 3. végül az F utasítás."
+    },
+    "stepH": {
+      "unstructured": {
+        "p": 2,
+        "m": 3,
+        "k": 1,
+        "M": 2,
+        "mTex": "m(P) = p + 1 = 2 + 1 = 3",
+        "MTex": "M(P) = m(P) - k = 3 - 1 = 2 \\quad (\\text{vagy } k=0 \\text{ esetén } 3 - 0 = 3)",
+        "reason": "2 db rombusz (A, B) van, így m(P) = 3. Ha a belső A-C-D ciklust külön gyűjtőre kötjük, az lebontható (k = 1, M(P) = 2); ha a két gyűjtő egymásba metsz, akkor k = 0 és M(P) = 3."
+      },
+      "structured": {
+        "p": 3,
+        "m": 4,
+        "k": 3,
+        "M": 1,
+        "mTex": "m(P) = p + 1 = 3 + 1 = 4",
+        "MTex": "M(P) = m(P) - k = 4 - 3 = 1 \\quad (\\text{tétel alapján } M(P) = 1)",
+        "reason": "Az A' rombusz megduplázása miatt a strukturált gráfban p = 3 db rombusz (A, B, A') van, így m(P) = 3 + 1 = 4, a lényeges bonyolultság pedig M(P) = 1."
+      }
+    }
+  },
+  {
+    "id": 3,
+    "badge": "3. ZH-Típus",
+    "title": "3. Típus (3002, 3008, 3017, 3043, ...)",
+    "exams": [
+      3002,
+      3008,
+      3017,
+      3043,
+      3056,
+      3061,
+      3067
+    ],
+    "compactSetTex": "P = \\{START \\rightarrow A,\\; A \\rightarrow (B, C),\\; B \\rightarrow (D, E),\\; C \\rightarrow F,\\; D \\rightarrow F,\\; E \\rightarrow (G, H),\\; F \\rightarrow E,\\; G \\rightarrow STOP,\\; H \\rightarrow STOP\\}",
+    "summary": "Két egymásba ágyazott elágazás (A és B) közös F utasításba fut össze. Megoldás: F megduplázása (F').",
+    "stepA": {
+      "predicates": [
+        "A",
+        "B",
+        "E"
+      ],
+      "functions": [
+        "C",
+        "D",
+        "F",
+        "G",
+        "H"
+      ],
+      "collectors": [
+        "F elé kell egy gyűjtőpont, mert ide fut be C és D.",
+        "E elé kell egy gyűjtőpont, mert ide fut be B hamis ága és F.",
+        "STOP elé kell egy gyűjtőpont, mert ide fut be G és H."
+      ],
+      "whyNotStructured": "A programgráf nem strukturált: az A elágazás hamis ága (C → F) és az A igaz ágán lévő B elágazás igaz ága (D → F) közösen használják az F utasítást, mielőtt a B hamis ágával egyesülnének.",
+      "mermaid": "flowchart TD\n      START([ ]) --> A{A}\n      A -->|i| B{B}\n      A -->|h| C[C]\n      B -->|i| D[D]\n      B -->|h| g2(( ))\n      D --> g1(( ))\n      C --> g1\n      g1 --> F[F]\n      F --> g2\n      g2 --> E{E}\n      E -->|i| G[G]\n      E -->|h| H[H]\n      G --> g3(( ))\n      H --> g3\n      g3 --> STOP([ ])\n      classDef pred fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;\n      classDef func fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;\n      classDef coll fill:#ffffff,stroke:#0f172a,stroke-width:2px,color:#0f172a;\n      classDef problem fill:#fee2e2,stroke:#dc2626,stroke-width:3px,color:#7f1d1d;\n      classDef invis fill:none,stroke:none;\n      class A,B,E pred;\n      class C,D,G,H func;\n      class g2,g3 coll;\n      class g1,F problem;\n      class START,STOP invis;"
+    },
+    "stepB": {
+      "howToFix": [
+        "A közös F utasítást megduplázzuk: a B igaz ágán lévő D után marad F, az A hamis ágán lévő C után pedig F' kerül!",
+        "Így a B elágazás igaz ága (D → F) és hamis ága (üres) szabályosan összefut a G₁ gyűjtőpontban.",
+        "Ezután az A igaz ága (G₁) és hamis ága (C → F') összefut az E előtti G₂ gyűjtőpontban, majd lefut az E(E; G, H) elágazás (G₃ gyűjtőponttal)."
+      ],
+      "duplicatedNodes": "F'",
+      "mermaid": "flowchart TD\n      START([ ]) --> A{A}\n      A -->|i| B{B}\n      B -->|i| D[D]\n      D --> F[F]\n      F --> G1((G₁))\n      B -->|h| G1\n      G1 --> G2((G₂))\n      A -->|h| C[C]\n      C --> Fp[\"F'\"]\n      Fp --> G2\n      G2 --> E{E}\n      E -->|i| G[G]\n      E -->|h| H[H]\n      G --> G3((G₃))\n      H --> G3\n      G3 --> STOP([ ])\n      classDef pred fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;\n      classDef func fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;\n      classDef coll fill:#f3e8ff,stroke:#7e22ce,stroke-width:2px,color:#581c87;\n      classDef dup fill:#dcfce7,stroke:#16a34a,stroke-width:2.5px,color:#14532d;\n      classDef invis fill:none,stroke:none;\n      class A,B,E pred;\n      class C,D,F,G,H func;\n      class G1,G2,G3 coll;\n      class Fp dup;\n      class START,STOP invis;"
+    },
+    "stepC": [
+      {
+        "title": "0. lépés",
+        "desc": "Bekarikázzuk a D → F és C → F' szekvenciákat, valamint az alsó E(E; G, H) elágazást.",
+        "mermaid": "flowchart TD\n        START([ ]) --> A{A}\n        A -->|i| B{B}\n        subgraph S1 [\"1. Szekvencia\"]\n          D[D] --> F[F]\n        end\n        B -->|i| D\n        F --> G1(( ))\n        B -->|h| G1\n        G1 --> G2(( ))\n        subgraph S2 [\"2. Szekvencia\"]\n          C[C] --> Fp[\"F'\"]\n        end\n        A -->|h| C\n        Fp --> G2\n        subgraph S3 [\"3. Alsó elágazás\"]\n          E{E} -->|i| G[G] --> G3(( ))\n          E -->|h| H[H] --> G3\n        end\n        G2 --> E\n        G3 --> STOP([ ])\n        style S1 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5\n        style S2 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5\n        style S3 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "1. lépés",
+        "desc": "Bekarikázzuk az A igaz ágán lévő B elágazást.",
+        "mermaid": "flowchart TD\n        START([ ]) --> A{A}\n        subgraph S4 [\"B elágazás\"]\n          B{B} -->|i| DF[\"[D, F]\"] --> G1(( ))\n          B -->|h| G1\n        end\n        A -->|i| B\n        G1 --> G2(( ))\n        A -->|h| CF[\"[C, F']\"] --> G2\n        G2 --> BoxE[\"[E elágazás]\"] --> STOP([ ])\n        style S4 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "2. lépés",
+        "desc": "Bekarikázzuk a felső A elágazást, majd a kapott 2 egymás alatti téglalapot 1 téglalapra, végül 1 önmagában álló élre (↓) redukáljuk.",
+        "mermaid": "flowchart LR\n        subgraph L1 [\"2.a) A elágazás\"]\n          s1([ ]) --> A{A}\n          A -->|i| B1[\"[B rész]\"] --> G2(( ))\n          A -->|h| B2[\"[C, F']\"] --> G2\n          G2 --> BoxE[\"[E rész]\"] --> e1([ ])\n        end\n        subgraph L2 [\"2.b) Önmagában álló él\"]\n          s2([ ]) -->|\"∅\"| e2([ ])\n        end"
+      }
+    ],
+    "stepD": {
+      "edges": [
+        "(START, A)",
+        "(A, B/i)",
+        "(A, C/h)",
+        "(B, D/i)",
+        "(B, G_1/h)",
+        "(D, F)",
+        "(F, G_1)",
+        "(G_1, G_2)",
+        "(C, F')",
+        "(F', G_2)",
+        "(G_2, E)",
+        "(E, G/i)",
+        "(E, H/h)",
+        "(G, G_3)",
+        "(H, G_3)",
+        "(G_3, STOP)"
+      ],
+      "tex": "P = \\{(START, A),\\; (A, B/i),\\; (A, C/h),\\; (B, D/i),\\; (B, G_1/h),\\; (D, F),\\; (F, G_1),\\; (G_1, G_2),\\; (C, F'),\\; (F', G_2),\\; (G_2, E),\\; (E, G/i),\\; (E, H/h),\\; (G, G_3),\\; (H, G_3),\\; (G_3, STOP)\\}"
+    },
+    "stepE": {
+      "code": "IF A\n    THEN IF B\n             THEN D\n                  F\n    ELSE C\n         F'\nIF E\n    THEN G\n    ELSE H"
+    },
+    "stepF": {
+      "tree": {
+        "type": "SEQ",
+        "children": [
+          {
+            "type": "ITE",
+            "cond": "A",
+            "thenBranch": {
+              "type": "ITE",
+              "cond": "B",
+              "thenBranch": {
+                "type": "SEQ",
+                "children": [
+                  {
+                    "type": "OP",
+                    "label": "D"
+                  },
+                  {
+                    "type": "OP",
+                    "label": "F"
+                  }
+                ]
+              },
+              "elseBranch": {
+                "type": "EMPTY"
+              }
+            },
+            "elseBranch": {
+              "type": "SEQ",
+              "children": [
+                {
+                  "type": "OP",
+                  "label": "C"
+                },
+                {
+                  "type": "OP",
+                  "label": "F'"
+                }
+              ]
+            }
+          },
+          {
+            "type": "ITE",
+            "cond": "E",
+            "thenBranch": {
+              "type": "OP",
+              "label": "G"
+            },
+            "elseBranch": {
+              "type": "OP",
+              "label": "H"
+            }
+          }
+        ]
+      }
+    },
+    "stepG": {
+      "formulaTex": "S\\big(E(A;\\; E(B;\\; S(D, F)), S(C, F')),\\; E(E;\\; G, H)\\big) \\quad \\text{vagy} \\quad S\\big(E(A;\\; E(B;\\; S(D, F), \\emptyset), S(C, F')),\\; E(E;\\; G, H)\\big)",
+      "formulaPlain": "S(E(A; E(B; S(D, F)), S(C, F')), E(E; G, H))",
+      "acceptedPlain": [
+        "S(E(A; E(B; S(D, F)), S(C, F')), E(E; G, H))",
+        "S(E(A; E(B; S(D, F), ∅), S(C, F')), E(E; G, H))"
+      ],
+      "explanation": "Mivel a B elágazásnak nincs hamis ága, egyparaméteresen E(B; S(D, F)) vagy üres ággal E(B; S(D, F), ∅) alakban is felírható!"
+    },
+    "stepH": {
+      "unstructured": {
+        "p": 3,
+        "m": 4,
+        "k": 1,
+        "M": 3,
+        "mTex": "m(P) = p + 1 = 3 + 1 = 4",
+        "MTex": "M(P) = m(P) - k = 4 - 1 = 3",
+        "reason": "3 db rombusz (A, B, E) van, így m(P) = 4. Az eredeti gráfban csak az alsó E(E; G, H) elágazás bontható le (k = 1), a felső A és B elágazások a közös F miatt összeakadnak."
+      },
+      "structured": {
+        "p": 3,
+        "m": 4,
+        "k": 3,
+        "M": 1,
+        "mTex": "m(P) = p + 1 = 3 + 1 = 4",
+        "MTex": "M(P) = m(P) - k = 4 - 3 = 1 \\quad (\\text{tétel alapján } M(P) = 1)",
+        "reason": "A strukturált gráfban is 3 db rombusz van (m(P) = 4), és mind a k = 3 elágazás lebontható, így M(P) = 1."
+      }
+    }
+  },
+  {
+    "id": 4,
+    "badge": "4. ZH-Típus",
+    "title": "4. Típus (3004, 3009, 3021, 3024, ...)",
+    "exams": [
+      3004,
+      3009,
+      3021,
+      3024,
+      3025,
+      3028,
+      3035,
+      3053,
+      3063
+    ],
+    "compactSetTex": "P = \\{START \\rightarrow A,\\; A \\rightarrow B,\\; B \\rightarrow C,\\; C \\rightarrow (D, E),\\; D \\rightarrow (F, B),\\; E \\rightarrow STOP,\\; F \\rightarrow D\\}",
+    "summary": "Pontosan olyan, mint a kézi PDF 5. oldalán lévő példa! A külső ciklus a C feltétel előtti B utasításra ugrik vissza. Megoldás: B megduplázása (B').",
+    "stepA": {
+      "predicates": [
+        "C",
+        "D"
+      ],
+      "functions": [
+        "A",
+        "B",
+        "E",
+        "F"
+      ],
+      "collectors": [
+        "B elé kell egy gyűjtőpont, mert ide fut be A és D hamis ága.",
+        "D elé kell egy gyűjtőpont, mert ide fut be C igaz ága és F."
+      ],
+      "whyNotStructured": "A programgráf nem strukturált: a belső C(D; F) elöltesztelő ciklus lebontható, de a külső ciklusban a B utasítás a gyűjtőpont és a C ciklusfeltétel között van, míg a visszatérő ágon a belső ciklus van (középen tesztelő ciklus).",
+      "mermaid": "flowchart TD\n      START([ ]) --> A[A]\n      A --> g1(( ))\n      g1 --> B[B]\n      B --> C{C}\n      C -->|h| E[E]\n      E --> STOP([ ])\n      C -->|i| g2(( ))\n      g2 --> D{D}\n      D -->|i| F[F]\n      F --> g2\n      D -->|h| g1\n      classDef pred fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;\n      classDef func fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;\n      classDef coll fill:#ffffff,stroke:#0f172a,stroke-width:2px,color:#0f172a;\n      classDef problem fill:#fee2e2,stroke:#dc2626,stroke-width:3px,color:#7f1d1d;\n      classDef invis fill:none,stroke:none;\n      class C,D pred;\n      class A,E,F func;\n      class g2 coll;\n      class g1,B problem;\n      class START,STOP invis;"
+    },
+    "stepB": {
+      "howToFix": [
+        "Pontosan a kézi PDF 5. oldala szerint: a B utasítást meghagyjuk a C ciklus G₁ gyűjtőpontja előtt (A → B → G₁ → C).",
+        "A B egy másolatát (B') pedig betesszük a C ciklus magjának a végére, a belső D-F ciklus hamis ága után (D --h--> B' → G₁)!"
+      ],
+      "duplicatedNodes": "B'",
+      "mermaid": "flowchart TD\n      START([ ]) --> A[A]\n      A --> B[B]\n      B --> G1((G₁))\n      G1 --> C{C}\n      C -->|h| E[E]\n      E --> STOP([ ])\n      C -->|i| G2((G₂))\n      G2 --> D{D}\n      D -->|i| F[F]\n      F --> G2\n      D -->|h| Bp[\"B'\"]\n      Bp --> G1\n      classDef pred fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;\n      classDef func fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;\n      classDef coll fill:#f3e8ff,stroke:#7e22ce,stroke-width:2px,color:#581c87;\n      classDef dup fill:#dcfce7,stroke:#16a34a,stroke-width:2.5px,color:#14532d;\n      classDef invis fill:none,stroke:none;\n      class C,D pred;\n      class A,B,E,F func;\n      class G1,G2 coll;\n      class Bp dup;\n      class START,STOP invis;"
+    },
+    "stepC": [
+      {
+        "title": "0. lépés",
+        "desc": "Bekarikázzuk a belső D-F elöltesztelő ciklust.",
+        "mermaid": "flowchart TD\n        START([ ]) --> A[A] --> B[B] --> G1(( )) --> C{C}\n        C -->|h| E[E] --> STOP([ ])\n        subgraph S1 [\"1. Belső ciklus\"]\n          G2(( )) --> D{D}\n          D -->|i| F[F] --> G2\n        end\n        C -->|i| G2\n        D -->|h| Bp[\"B'\"] --> G1\n        style S1 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "1. lépés",
+        "desc": "A belső ciklus 1 téglalappá zsugorodott. Most bekarikázzuk a C ciklus magjában lévő 2 egymás alatti téglalapot (szekvencia).",
+        "mermaid": "flowchart TD\n        START([ ]) --> A[A] --> B[B] --> G1(( )) --> C{C}\n        C -->|h| E[E] --> STOP([ ])\n        subgraph S2 [\"2. Szekvencia\"]\n          BoxD[\"[D-F ciklus]\"] --> Bp[\"B'\"]\n        end\n        C -->|i| BoxD\n        Bp --> G1\n        style S2 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "2. lépés",
+        "desc": "Most bekarikázzuk a külső C elöltesztelő ciklust.",
+        "mermaid": "flowchart TD\n        START([ ]) --> A[A] --> B[B] --> G1\n        subgraph S3 [\"3. Külső ciklus\"]\n          G1(( )) --> C{C}\n          C -->|i| BoxCB[\"[Ciklusmag]\"] --> G1\n        end\n        C -->|h| E[E] --> STOP([ ])\n        style S3 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "3. lépés",
+        "desc": "A 4 egymás alatti téglalapot (A, B, C-ciklus, E) egyetlen téglalapra, majd egy önmagában álló irányított élre (↓) cseréljük.",
+        "mermaid": "flowchart LR\n        subgraph L1 [\"3.a) Négy téglalap\"]\n          s1([ ]) --> A[A] --> B[B] --> BC[\"[C ciklus]\"] --> E[E] --> e1([ ])\n        end\n        subgraph L2 [\"3.b) Önmagában álló él\"]\n          s2([ ]) -->|\"∅\"| e2([ ])\n        end"
+      }
+    ],
+    "stepD": {
+      "edges": [
+        "(START, A)",
+        "(A, B)",
+        "(B, G_1)",
+        "(G_1, C)",
+        "(C, G_2/i)",
+        "(C, E/h)",
+        "(E, STOP)",
+        "(G_2, D)",
+        "(D, F/i)",
+        "(D, B'/h)",
+        "(F, G_2)",
+        "(B', G_1)"
+      ],
+      "tex": "P = \\{(START, A),\\; (A, B),\\; (B, G_1),\\; (G_1, C),\\; (C, G_2/i),\\; (C, E/h),\\; (E, STOP),\\; (G_2, D),\\; (D, F/i),\\; (D, B'/h),\\; (F, G_2),\\; (B', G_1)\\}"
+    },
+    "stepE": {
+      "code": "A\nB\nWHILE C DO\n    WHILE D DO\n        F\n    B'\nE"
+    },
+    "stepF": {
+      "tree": {
+        "type": "SEQ",
+        "children": [
+          {
+            "type": "OP",
+            "label": "A"
+          },
+          {
+            "type": "OP",
+            "label": "B"
+          },
+          {
+            "type": "WHILE",
+            "cond": "C",
+            "body": {
+              "type": "SEQ",
+              "children": [
+                {
+                  "type": "WHILE",
+                  "cond": "D",
+                  "body": {
+                    "type": "OP",
+                    "label": "F"
+                  }
+                },
+                {
+                  "type": "OP",
+                  "label": "B'"
+                }
+              ]
+            }
+          },
+          {
+            "type": "OP",
+            "label": "E"
+          }
+        ]
+      }
+    },
+    "stepG": {
+      "formulaTex": "S\\big(A,\\; B,\\; C(C;\\; S(C(D; F), B')),\\; E\\big)",
+      "formulaPlain": "S(A, B, C(C; S(C(D; F), B')), E)",
+      "explanation": "Négy elem szekvenciája: A, B, a külső C(C; S(C(D; F), B')) ciklus, végül E."
+    },
+    "stepH": {
+      "unstructured": {
+        "p": 2,
+        "m": 3,
+        "k": 1,
+        "M": 2,
+        "mTex": "m(P) = p + 1 = 2 + 1 = 3",
+        "MTex": "M(P) = m(P) - k = 3 - 1 = 2",
+        "reason": "2 db rombusz (C, D) van, így m(P) = 3. A belső C(D; F) ciklus lebontható (k = 1), de a külső ciklus a B utasítás miatt elakad, így M(P) = 3 - 1 = 2."
+      },
+      "structured": {
+        "p": 2,
+        "m": 3,
+        "k": 2,
+        "M": 1,
+        "mTex": "m(P) = p + 1 = 2 + 1 = 3",
+        "MTex": "M(P) = m(P) - k = 3 - 2 = 1 \\quad (\\text{tétel alapján } M(P) = 1)",
+        "reason": "A strukturált gráfban is 2 db rombusz van (m(P) = 3), és mindkettő lebontható (k = 2), így M(P) = 1."
+      }
+    }
+  },
+  {
+    "id": 5,
+    "badge": "5. ZH-Típus",
+    "title": "5. Típus (3005, 3011, 3013, 3019, ...)",
+    "exams": [
+      3005,
+      3011,
+      3013,
+      3019,
+      3031,
+      3036,
+      3039,
+      3046,
+      3057,
+      3058,
+      3065,
+      3071,
+      3073,
+      3074,
+      3078
+    ],
+    "compactSetTex": "P = \\{START \\rightarrow A,\\; A \\rightarrow B,\\; B \\rightarrow C,\\; C \\rightarrow (D, E),\\; D \\rightarrow F,\\; E \\rightarrow STOP,\\; F \\rightarrow (D, G),\\; G \\rightarrow B\\}",
+    "summary": "Belső hátul tesztelő ciklus I(F; D) egy külső középen tesztelő C-ciklusban (G → B). Megoldás: B megduplázása (B') a külső ciklus végén (és I(F; D) használata, vagy D' duplikálása).",
+    "stepA": {
+      "predicates": [
+        "C",
+        "F"
+      ],
+      "functions": [
+        "A",
+        "B",
+        "D",
+        "E",
+        "G"
+      ],
+      "collectors": [
+        "B elé kell egy gyűjtőpont, mert ide fut be A és G.",
+        "D elé kell egy gyűjtőpont, mert ide fut be C igaz ága és F igaz ága."
+      ],
+      "whyNotStructured": "A programgráf nem strukturált: a belső D-F ciklus egy hátul tesztelő ciklus I(F; D), a külső ciklusban viszont a B utasítás a gyűjtőpont és a C feltétel között van, míg a visszatérő ágon a belső ciklus és G áll (középen tesztelő ciklus).",
+      "mermaid": "flowchart TD\n      START([ ]) --> A[A]\n      A --> g1(( ))\n      g1 --> B[B]\n      B --> C{C}\n      C -->|h| E[E]\n      E --> STOP([ ])\n      C -->|i| g2(( ))\n      g2 --> D[D]\n      D --> F{F}\n      F -->|i| g2\n      F -->|h| G[G]\n      G --> g1\n      classDef pred fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;\n      classDef func fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;\n      classDef coll fill:#ffffff,stroke:#0f172a,stroke-width:2px,color:#0f172a;\n      classDef problem fill:#fee2e2,stroke:#dc2626,stroke-width:3px,color:#7f1d1d;\n      classDef invis fill:none,stroke:none;\n      class C,F pred;\n      class A,D,E,G func;\n      class g2 coll;\n      class g1,B problem;\n      class START,STOP invis;"
+    },
+    "stepB": {
+      "howToFix": [
+        "A kézi PDF 5. oldala szerint a külső ciklusban a B utasítást meghagyjuk a G₁ gyűjtőpont előtt (A → B → G₁ → C), és egy B' másolatot teszünk a külső ciklusmag végére, a G után (G → B' → G₁)!",
+        "A belső D → F hátul tesztelő ciklust a kézi PDF 1–2. oldala szerint megtarthatjuk I(F; D) (DO D WHILE F) iterációként (vagy ha csak a 3 szigorú alapelemet használjuk, D-t is megduplázhatjuk: S(D, C(F; D')))."
+      ],
+      "duplicatedNodes": "B'",
+      "mermaid": "flowchart TD\n      START([ ]) --> A[A]\n      A --> B[B]\n      B --> G1((G₁))\n      G1 --> C{C}\n      C -->|h| E[E]\n      E --> STOP([ ])\n      C -->|i| G2((G₂))\n      G2 --> D[D]\n      D --> F{F}\n      F -->|i| G2\n      F -->|h| G[G]\n      G --> Bp[\"B'\"]\n      Bp --> G1\n      classDef pred fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;\n      classDef func fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;\n      classDef coll fill:#f3e8ff,stroke:#7e22ce,stroke-width:2px,color:#581c87;\n      classDef dup fill:#dcfce7,stroke:#16a34a,stroke-width:2.5px,color:#14532d;\n      classDef invis fill:none,stroke:none;\n      class C,F pred;\n      class A,B,D,E,G func;\n      class G1,G2 coll;\n      class Bp dup;\n      class START,STOP invis;"
+    },
+    "stepC": [
+      {
+        "title": "0. lépés",
+        "desc": "Bekarikázzuk a belső I(F; D) hátul tesztelő ciklust (pontosan úgy, ahogy a kézi PDF 1. oldalának 6. lépésében van!).",
+        "mermaid": "flowchart TD\n        START([ ]) --> A[A] --> B[B] --> G1(( )) --> C{C}\n        C -->|h| E[E] --> STOP([ ])\n        subgraph S1 [\"1. Belső I(F; D) ciklus\"]\n          G2(( )) --> D[D] --> F{F}\n          F -->|i| G2\n        end\n        C -->|i| G2\n        F -->|h| G[G] --> Bp[\"B'\"] --> G1\n        style S1 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "1. lépés",
+        "desc": "A belső ciklus 1 téglalappá zsugorodott. Most bekarikázzuk a C ciklus magjában lévő 3 egymás alatti téglalapot (szekvencia).",
+        "mermaid": "flowchart TD\n        START([ ]) --> A[A] --> B[B] --> G1(( )) --> C{C}\n        C -->|h| E[E] --> STOP([ ])\n        subgraph S2 [\"2. Szekvencia a ciklusmagban\"]\n          BoxDF[\"[D-F ciklus]\"] --> G[G] --> Bp[\"B'\"]\n        end\n        C -->|i| BoxDF\n        Bp --> G1\n        style S2 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "2. lépés",
+        "desc": "Bekarikázzuk a külső C elöltesztelő ciklust, majd a kapott 4 egymás alatti téglalapot 1 téglalapra, végül 1 önmagában álló élre (↓) cseréljük.",
+        "mermaid": "flowchart LR\n        subgraph L1 [\"2.a) Külső C ciklus\"]\n          s1([ ]) --> A[A] --> B[B] --> G1(( )) --> C{C}\n          C -->|i| Mag[\"[Mag]\"] --> G1\n          C -->|h| E[E] --> e1([ ])\n        end\n        subgraph L2 [\"2.b) Önmagában álló él\"]\n          s2([ ]) -->|\"∅\"| e2([ ])\n        end"
+      }
+    ],
+    "stepD": {
+      "edges": [
+        "(START, A)",
+        "(A, B)",
+        "(B, G_1)",
+        "(G_1, C)",
+        "(C, G_2/i)",
+        "(C, E/h)",
+        "(E, STOP)",
+        "(G_2, D)",
+        "(D, F)",
+        "(F, G_2/i)",
+        "(F, G/h)",
+        "(G, B')",
+        "(B', G_1)"
+      ],
+      "tex": "P = \\{(START, A),\\; (A, B),\\; (B, G_1),\\; (G_1, C),\\; (C, G_2/i),\\; (C, E/h),\\; (E, STOP),\\; (G_2, D),\\; (D, F),\\; (F, G_2/i),\\; (F, G/h),\\; (G, B'),\\; (B', G_1)\\}"
+    },
+    "stepE": {
+      "code": "A\nB\nWHILE C DO\n    DO D\n        WHILE F\n    G\n    B'\nE",
+      "note": "Ha a DO D / WHILE F hátul tesztelő ciklust is WHILE-ra írjuk át (I(F; D) = S(D, C(F; D'))): D, alatta WHILE F DO D'."
+    },
+    "stepF": {
+      "tree": {
+        "type": "SEQ",
+        "children": [
+          {
+            "type": "OP",
+            "label": "A"
+          },
+          {
+            "type": "OP",
+            "label": "B"
+          },
+          {
+            "type": "WHILE",
+            "cond": "C",
+            "body": {
+              "type": "SEQ",
+              "children": [
+                {
+                  "type": "DO_WHILE",
+                  "cond": "F",
+                  "body": {
+                    "type": "OP",
+                    "label": "D"
+                  }
+                },
+                {
+                  "type": "OP",
+                  "label": "G"
+                },
+                {
+                  "type": "OP",
+                  "label": "B'"
+                }
+              ]
+            }
+          },
+          {
+            "type": "OP",
+            "label": "E"
+          }
+        ]
+      }
+    },
+    "stepG": {
+      "formulaTex": "S\\big(A,\\; B,\\; C(C;\\; S(I(F; D), G, B')),\\; E\\big)",
+      "formulaPlain": "S(A, B, C(C; S(I(F; D), G, B')), E)",
+      "explanation": "Ha I(F; D) helyett a 3 szigorú alapelemet használod: S(A, B, C(C; S(D, C(F; D'), G, B')), E). Mindkettő 100%-os megoldás!"
+    },
+    "stepH": {
+      "unstructured": {
+        "p": 2,
+        "m": 3,
+        "k": 1,
+        "M": 2,
+        "mTex": "m(P) = p + 1 = 2 + 1 = 3",
+        "MTex": "M(P) = m(P) - k = 3 - 1 = 2 \\quad (\\text{szigorú } S,E,C \\text{ esetén } k=0 \\Rightarrow M(P)=3)",
+        "reason": "2 db rombusz (C, F) van, így m(P) = 3. A belső I(F; D) ciklus lebontható (k = 1), de a külső ciklus a B és G miatt elakad: M(P) = 3 - 1 = 2."
+      },
+      "structured": {
+        "p": 2,
+        "m": 3,
+        "k": 2,
+        "M": 1,
+        "mTex": "m(P) = p + 1 = 2 + 1 = 3",
+        "MTex": "M(P) = m(P) - k = 3 - 2 = 1 \\quad (\\text{tétel alapján } M(P) = 1)",
+        "reason": "A strukturált gráfban is 2 db rombusz van (m(P) = 3), és mindkét ciklus lebontható (k = 2), így M(P) = 1."
+      }
+    }
+  },
+  {
+    "id": 6,
+    "badge": "6. ZH-Típus",
+    "title": "6. Típus (3010, 3016, 3023, 3034, ...)",
+    "exams": [
+      3010,
+      3016,
+      3023,
+      3034,
+      3037,
+      3042,
+      3049,
+      3050,
+      3079,
+      3083,
+      3087
+    ],
+    "compactSetTex": "P = \\{START \\rightarrow A,\\; A \\rightarrow B,\\; B \\rightarrow C,\\; C \\rightarrow (B, D),\\; D \\rightarrow (E, F),\\; E \\rightarrow B,\\; F \\rightarrow STOP\\}",
+    "summary": "Belső hátul tesztelő ciklus I(C; B) egy külső középen tesztelő D-ciklusban (E → B). Megoldás: az I(C; B) ciklus megduplázása (B', C').",
+    "stepA": {
+      "predicates": [
+        "C",
+        "D"
+      ],
+      "functions": [
+        "A",
+        "B",
+        "E",
+        "F"
+      ],
+      "collectors": [
+        "A B csúcsba 3 nyíl érkezik (A, C igaz ága, E), ezért B elé 2 db gyűjtőpontot kell egymás után rajzolni!"
+      ],
+      "whyNotStructured": "A programgráf nem strukturált: a belső I(C; B) hátul tesztelő ciklus összevonása után a külső D-ciklusban ez a blokk a gyűjtőpont és a D feltétel között van, a visszatérő ágon pedig E áll (középen tesztelő ciklus).",
+      "mermaid": "flowchart TD\n      START([ ]) --> A[A]\n      A --> g1(( ))\n      g1 --> g2(( ))\n      g2 --> B[B]\n      B --> C{C}\n      C -->|i| g2\n      C -->|h| D{D}\n      D -->|i| E[E]\n      E --> g1\n      D -->|h| F[F]\n      F --> STOP([ ])\n      classDef pred fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;\n      classDef func fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;\n      classDef coll fill:#ffffff,stroke:#0f172a,stroke-width:2px,color:#0f172a;\n      classDef problem fill:#fee2e2,stroke:#dc2626,stroke-width:3px,color:#7f1d1d;\n      classDef invis fill:none,stroke:none;\n      class C,D pred;\n      class A,B,E,F func;\n      class g2 coll;\n      class g1,E problem;\n      class START,STOP invis;"
+    },
+    "stepB": {
+      "howToFix": [
+        "A D feltétel előtt lefutó I(C; B) hátul tesztelő ciklust megduplázzuk (I(C'; B'))!",
+        "Az A utasítás után lefut az első I(C; B) hátul tesztelő ciklus (G₁ gyűjtőponttal).",
+        "Ezután következik a D elöltesztelő ciklus (G₂ gyűjtőponttal): igaz ágán lefut E, majd a megduplázott I(C'; B') hátul tesztelő ciklus (G₃ gyűjtőponttal), aminek a hamis ága visszatér G₂-be. A D hamis ágán F → STOP."
+      ],
+      "duplicatedNodes": "B', C'",
+      "mermaid": "flowchart TD\n      START([ ]) --> A[A]\n      A --> G1((G₁))\n      G1 --> B[B]\n      B --> C{C}\n      C -->|i| G1\n      C -->|h| G2((G₂))\n      G2 --> D{D}\n      D -->|h| F[F]\n      F --> STOP([ ])\n      D -->|i| E[E]\n      E --> G3((G₃))\n      G3 --> Bp[\"B'\"]\n      Bp --> Cp{\"C'\"}\n      Cp -->|i| G3\n      Cp -->|h| G2\n      classDef pred fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;\n      classDef func fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;\n      classDef coll fill:#f3e8ff,stroke:#7e22ce,stroke-width:2px,color:#581c87;\n      classDef dup fill:#dcfce7,stroke:#16a34a,stroke-width:2.5px,color:#14532d;\n      classDef invis fill:none,stroke:none;\n      class C,D pred;\n      class A,B,E,F func;\n      class G1,G2,G3 coll;\n      class Bp,Cp dup;\n      class START,STOP invis;"
+    },
+    "stepC": [
+      {
+        "title": "0. lépés",
+        "desc": "Bekarikázzuk a felső I(C; B) és az alsó I(C'; B') hátul tesztelő ciklusokat.",
+        "mermaid": "flowchart TD\n        START([ ]) --> A[A] --> G1\n        subgraph S1 [\"1. Felső I(C; B) ciklus\"]\n          G1(( )) --> B[B] --> C{C}\n          C -->|i| G1\n        end\n        C -->|h| G2(( )) --> D{D}\n        D -->|h| F[F] --> STOP([ ])\n        D -->|i| E[E] --> G3\n        subgraph S2 [\"2. Alsó I(C'; B') ciklus\"]\n          G3(( )) --> Bp[\"B'\"] --> Cp{\"C'\"}\n          Cp -->|i| G3\n        end\n        Cp -->|h| G2\n        style S1 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5\n        style S2 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "1. lépés",
+        "desc": "Mindkét hátul tesztelő ciklus 1-1 téglalappá zsugorodott. Most bekarikázzuk a D ciklus magjában lévő 2 téglalapot (szekvencia).",
+        "mermaid": "flowchart TD\n        START([ ]) --> A[A] --> BoxCB[\"[B-C ciklus]\"] --> G2(( )) --> D{D}\n        D -->|h| F[F] --> STOP([ ])\n        subgraph S3 [\"3. Szekvencia a D magjában\"]\n          E[E] --> BoxCpBp[\"[B'-C' ciklus]\"]\n        end\n        D -->|i| E\n        BoxCpBp --> G2\n        style S3 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "2. lépés",
+        "desc": "Bekarikázzuk a D elöltesztelő ciklust, majd a kapott 4 egymás alatti téglalapot 1 téglalapra, végül 1 önmagában álló élre (↓) redukáljuk.",
+        "mermaid": "flowchart LR\n        subgraph L1 [\"2.a) Négy téglalap\"]\n          s1([ ]) --> A[A] --> B1[\"[B-C]\"] --> B2[\"[D ciklus]\"] --> F[F] --> e1([ ])\n        end\n        subgraph L2 [\"2.b) Önmagában álló él\"]\n          s2([ ]) -->|\"∅\"| e2([ ])\n        end"
+      }
+    ],
+    "stepD": {
+      "edges": [
+        "(START, A)",
+        "(A, G_1)",
+        "(G_1, B)",
+        "(B, C)",
+        "(C, G_1/i)",
+        "(C, G_2/h)",
+        "(G_2, D)",
+        "(D, E/i)",
+        "(E, G_3)",
+        "(G_3, B')",
+        "(B', C')",
+        "(C', G_3/i)",
+        "(C', G_2/h)",
+        "(D, F/h)",
+        "(F, STOP)"
+      ],
+      "tex": "P = \\{(START, A),\\; (A, G_1),\\; (G_1, B),\\; (B, C),\\; (C, G_1/i),\\; (C, G_2/h),\\; (G_2, D),\\; (D, E/i),\\; (E, G_3),\\; (G_3, B'),\\; (B', C'),\\; (C', G_3/i),\\; (C', G_2/h),\\; (D, F/h),\\; (F, STOP)\\}"
+    },
+    "stepE": {
+      "code": "A\nDO B\n    WHILE C\nWHILE D DO\n    E\n    DO B'\n        WHILE C'\nF"
+    },
+    "stepF": {
+      "tree": {
+        "type": "SEQ",
+        "children": [
+          {
+            "type": "OP",
+            "label": "A"
+          },
+          {
+            "type": "DO_WHILE",
+            "cond": "C",
+            "body": {
+              "type": "OP",
+              "label": "B"
+            }
+          },
+          {
+            "type": "WHILE",
+            "cond": "D",
+            "body": {
+              "type": "SEQ",
+              "children": [
+                {
+                  "type": "OP",
+                  "label": "E"
+                },
+                {
+                  "type": "DO_WHILE",
+                  "cond": "C'",
+                  "body": {
+                    "type": "OP",
+                    "label": "B'"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "OP",
+            "label": "F"
+          }
+        ]
+      }
+    },
+    "stepG": {
+      "formulaTex": "S\\big(A,\\; I(C; B),\\; C(D;\\; S(E, I(C'; B'))),\\; F\\big)",
+      "formulaPlain": "S(A, I(C; B), C(D; S(E, I(C'; B'))), F)",
+      "explanation": "Ha I(C; B) helyett csak a 3 szigorú alapelemet (I(C; B) = S(B, C(C; B'))) használod: S(A, B, C(C; B'), C(D; S(E, B'', C(C'; B'''))), F)."
+    },
+    "stepH": {
+      "unstructured": {
+        "p": 2,
+        "m": 3,
+        "k": 1,
+        "M": 2,
+        "mTex": "m(P) = p + 1 = 2 + 1 = 3",
+        "MTex": "M(P) = m(P) - k = 3 - 1 = 2 \\quad (\\text{vagy } k=0 \\text{ esetén } 3 - 0 = 3)",
+        "reason": "2 db rombusz (C, D) van, így m(P) = 3. A belső I(C; B) hátul tesztelő ciklus lebontható (k = 1), de a külső D-ciklus elakad, így M(P) = 3 - 1 = 2."
+      },
+      "structured": {
+        "p": 3,
+        "m": 4,
+        "k": 3,
+        "M": 1,
+        "mTex": "m(P) = p + 1 = 3 + 1 = 4",
+        "MTex": "M(P) = m(P) - k = 4 - 3 = 1 \\quad (\\text{tétel alapján } M(P) = 1)",
+        "reason": "A C' rombusz megduplázása miatt a strukturált gráfban p = 3 db rombusz (C, D, C') van, így m(P) = 4, és M(P) = 1."
+      }
+    }
+  },
+  {
+    "id": 7,
+    "badge": "7. ZH-Típus",
+    "title": "7. Típus (3012, 3029, 3030, 3045, ...)",
+    "exams": [
+      3012,
+      3029,
+      3030,
+      3045,
+      3069,
+      3072,
+      3086,
+      3099
+    ],
+    "compactSetTex": "P = \\{START \\rightarrow A,\\; A \\rightarrow (B, C),\\; B \\rightarrow D,\\; C \\rightarrow D,\\; D \\rightarrow (E, STOP),\\; E \\rightarrow F,\\; F \\rightarrow A\\}",
+    "summary": "Az E(A; B, C) elágazás egy középen tesztelő D-ciklus elején van (F → A). Megoldás: az A-B-C elágazás megduplázása (A', B', C') az F után.",
+    "stepA": {
+      "predicates": [
+        "A",
+        "D"
+      ],
+      "functions": [
+        "B",
+        "C",
+        "E",
+        "F"
+      ],
+      "collectors": [
+        "A elé kell egy gyűjtőpont, mert ide fut be START és F.",
+        "D elé kell egy gyűjtőpont, mert ide fut be B és C."
+      ],
+      "whyNotStructured": "A programgráf nem strukturált: a felső E(A; B, C) elágazás szabályos és összevonható egy téglalappá, de ez a téglalap a ciklus gyűjtőpontja és a D ciklusfeltétel közé esik, míg a visszatérő ágon E → F áll (középen tesztelő ciklus).",
+      "mermaid": "flowchart TD\n      START([ ]) --> g1(( ))\n      g1 --> A{A}\n      A -->|i| B[B]\n      A -->|h| C[C]\n      B --> g2(( ))\n      C --> g2\n      g2 --> D{D}\n      D -->|h| STOP([ ])\n      D -->|i| E[E]\n      E --> F[F]\n      F --> g1\n      classDef pred fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;\n      classDef func fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;\n      classDef coll fill:#ffffff,stroke:#0f172a,stroke-width:2px,color:#0f172a;\n      classDef problem fill:#fee2e2,stroke:#dc2626,stroke-width:3px,color:#7f1d1d;\n      classDef invis fill:none,stroke:none;\n      class A,D pred;\n      class B,C,E,F func;\n      class g2 coll;\n      class g1,E,F problem;\n      class START,STOP invis;"
+    },
+    "stepB": {
+      "howToFix": [
+        "A D ciklusfeltétel előtt lefutó E(A; B, C) elágazást megduplázzuk (E(A'; B', C'))!",
+        "Először lefut az eredeti E(A; B, C) elágazás (G₁ gyűjtőponttal).",
+        "Utána következik a D elöltesztelő ciklus (G₂ gyűjtőponttal): igaz ágán lefut E → F, majd a megduplázott E(A'; B', C') elágazás (G₃ gyűjtőponttal), amely visszatér G₂-be."
+      ],
+      "duplicatedNodes": "A', B', C'",
+      "mermaid": "flowchart TD\n      START([ ]) --> A{A}\n      A -->|i| B[B]\n      A -->|h| C[C]\n      B --> G1((G₁))\n      C --> G1\n      G1 --> G2((G₂))\n      G2 --> D{D}\n      D -->|h| STOP([ ])\n      D -->|i| E[E]\n      E --> F[F]\n      F --> Ap{\"A'\"}\n      Ap -->|i| Bp[\"B'\"]\n      Ap -->|h| Cp[\"C'\"]\n      Bp --> G3((G₃))\n      Cp --> G3\n      G3 --> G2\n      classDef pred fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;\n      classDef func fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;\n      classDef coll fill:#f3e8ff,stroke:#7e22ce,stroke-width:2px,color:#581c87;\n      classDef dup fill:#dcfce7,stroke:#16a34a,stroke-width:2.5px,color:#14532d;\n      classDef invis fill:none,stroke:none;\n      class A,D pred;\n      class B,C,E,F func;\n      class G1,G2,G3 coll;\n      class Ap,Bp,Cp dup;\n      class START,STOP invis;"
+    },
+    "stepC": [
+      {
+        "title": "0. lépés",
+        "desc": "Bekarikázzuk a felső E(A; B, C) és az alsó E(A'; B', C') elágazásokat.",
+        "mermaid": "flowchart TD\n        START([ ]) --> A\n        subgraph S1 [\"1. Felső elágazás\"]\n          A{A} -->|i| B[B] --> G1(( ))\n          A -->|h| C[C] --> G1\n        end\n        G1 --> G2(( )) --> D{D}\n        D -->|h| STOP([ ])\n        D -->|i| E[E] --> F[F] --> Ap\n        subgraph S2 [\"2. Alsó elágazás\"]\n          Ap{\"A'\"} -->|i| Bp[\"B'\"] --> G3(( ))\n          Ap -->|h| Cp[\"C'\"] --> G3\n        end\n        G3 --> G2\n        style S1 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5\n        style S2 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "1. lépés",
+        "desc": "Mindkét elágazás 1-1 téglalap lett. Most bekarikázzuk a D ciklus magjában lévő 3 egymás alatti téglalapot (E, F és az A' elágazás).",
+        "mermaid": "flowchart TD\n        START([ ]) --> BoxA[\"[A elágazás]\"] --> G2(( )) --> D{D}\n        D -->|h| STOP([ ])\n        subgraph S3 [\"3. Szekvencia a ciklusmagban\"]\n          E[E] --> F[F] --> BoxAp[\"[A' elágazás]\"]\n        end\n        D -->|i| E\n        BoxAp --> G2\n        style S3 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "2. lépés",
+        "desc": "Bekarikázzuk a D elöltesztelő ciklust, majd a kapott 2 egymás alatti téglalapot 1 téglalapra, végül 1 önmagában álló élre (↓) cseréljük.",
+        "mermaid": "flowchart LR\n        subgraph L1 [\"2.a) Két téglalap\"]\n          s1([ ]) --> B1[\"[A elágazás]\"] --> B2[\"[D ciklus]\"] --> e1([ ])\n        end\n        subgraph L2 [\"2.b) Önmagában álló él\"]\n          s2([ ]) -->|\"∅\"| e2([ ])\n        end"
+      }
+    ],
+    "stepD": {
+      "edges": [
+        "(START, A)",
+        "(A, B/i)",
+        "(A, C/h)",
+        "(B, G_1)",
+        "(C, G_1)",
+        "(G_1, G_2)",
+        "(G_2, D)",
+        "(D, E/i)",
+        "(D, STOP/h)",
+        "(E, F)",
+        "(F, A')",
+        "(A', B'/i)",
+        "(A', C'/h)",
+        "(B', G_3)",
+        "(C', G_3)",
+        "(G_3, G_2)"
+      ],
+      "tex": "P = \\{(START, A),\\; (A, B/i),\\; (A, C/h),\\; (B, G_1),\\; (C, G_1),\\; (G_1, G_2),\\; (G_2, D),\\; (D, E/i),\\; (D, STOP/h),\\; (E, F),\\; (F, A'),\\; (A', B'/i),\\; (A', C'/h),\\; (B', G_3),\\; (C', G_3),\\; (G_3, G_2)\\}"
+    },
+    "stepE": {
+      "code": "IF A\n    THEN B\n    ELSE C\nWHILE D DO\n    E\n    F\n    IF A'\n        THEN B'\n        ELSE C'"
+    },
+    "stepF": {
+      "tree": {
+        "type": "SEQ",
+        "children": [
+          {
+            "type": "ITE",
+            "cond": "A",
+            "thenBranch": {
+              "type": "OP",
+              "label": "B"
+            },
+            "elseBranch": {
+              "type": "OP",
+              "label": "C"
+            }
+          },
+          {
+            "type": "WHILE",
+            "cond": "D",
+            "body": {
+              "type": "SEQ",
+              "children": [
+                {
+                  "type": "OP",
+                  "label": "E"
+                },
+                {
+                  "type": "OP",
+                  "label": "F"
+                },
+                {
+                  "type": "ITE",
+                  "cond": "A'",
+                  "thenBranch": {
+                    "type": "OP",
+                    "label": "B'"
+                  },
+                  "elseBranch": {
+                    "type": "OP",
+                    "label": "C'"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "stepG": {
+      "formulaTex": "S\\big(E(A;\\; B, C),\\; C(D;\\; S(E, F, E(A';\\; B', C')))\\big)",
+      "formulaPlain": "S(E(A; B, C), C(D; S(E, F, E(A'; B', C'))))",
+      "explanation": "Az E(A; B, C) elágazás és a C(D; ...) elöltesztelő ciklus szekvenciája."
+    },
+    "stepH": {
+      "unstructured": {
+        "p": 2,
+        "m": 3,
+        "k": 1,
+        "M": 2,
+        "mTex": "m(P) = p + 1 = 2 + 1 = 3",
+        "MTex": "M(P) = m(P) - k = 3 - 1 = 2",
+        "reason": "2 db rombusz (A, D) van, így m(P) = 3. Az E(A; B, C) elágazás lebontható (k = 1), de a D ciklus középen tesztel, így elakad: M(P) = 3 - 1 = 2."
+      },
+      "structured": {
+        "p": 3,
+        "m": 4,
+        "k": 3,
+        "M": 1,
+        "mTex": "m(P) = p + 1 = 3 + 1 = 4",
+        "MTex": "M(P) = m(P) - k = 4 - 3 = 1 \\quad (\\text{tétel alapján } M(P) = 1)",
+        "reason": "Az A' rombusz megduplázása miatt a strukturált gráfban p = 3 db rombusz (A, D, A') van, így m(P) = 4, és M(P) = 1."
+      }
+    }
+  },
+  {
+    "id": 8,
+    "badge": "8. ZH-Típus",
+    "title": "8. Típus (3014, 3027, 3033, 3041, ...)",
+    "exams": [
+      3014,
+      3027,
+      3033,
+      3041,
+      3054,
+      3060,
+      3068,
+      3080,
+      3081,
+      3089,
+      3091,
+      3095,
+      3096
+    ],
+    "compactSetTex": "P = \\{START \\rightarrow A,\\; A \\rightarrow (B, E),\\; B \\rightarrow C,\\; C \\rightarrow (D, G),\\; D \\rightarrow STOP,\\; E \\rightarrow F,\\; F \\rightarrow (E, G),\\; G \\rightarrow STOP\\}",
+    "summary": "Az A elágazás két ága közösen használja a G utasítást (C --h--> G és F --h--> G). Megoldás: G megduplázása (G').",
+    "stepA": {
+      "predicates": [
+        "A",
+        "C",
+        "F"
+      ],
+      "functions": [
+        "B",
+        "D",
+        "E",
+        "G"
+      ],
+      "collectors": [
+        "E elé kell egy gyűjtőpont, mert ide fut be A hamis ága és F igaz ága.",
+        "G elé kell egy gyűjtőpont, mert ide fut be C hamis ága és F hamis ága.",
+        "STOP elé kell egy gyűjtőpont, mert ide fut be D és G."
+      ],
+      "whyNotStructured": "A programgráf nem strukturált: az A elágazás igaz ágán lévő C elágazás hamis ága (C --h--> G) és az A hamis ágán lévő I(F; E) ciklus kilépő ága (F --h--> G) közösen használják a G utasítást (kereszteződő elágazási ágak).",
+      "mermaid": "flowchart TD\n      START([ ]) --> A{A}\n      A -->|i| B[B]\n      B --> C{C}\n      C -->|i| D[D]\n      C -->|h| g2(( ))\n      A -->|h| g1(( ))\n      g1 --> E[E]\n      E --> F{F}\n      F -->|i| g1\n      F -->|h| g2\n      g2 --> G[G]\n      D --> g3(( ))\n      G --> g3\n      g3 --> STOP([ ])\n      classDef pred fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;\n      classDef func fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;\n      classDef coll fill:#ffffff,stroke:#0f172a,stroke-width:2px,color:#0f172a;\n      classDef problem fill:#fee2e2,stroke:#dc2626,stroke-width:3px,color:#7f1d1d;\n      classDef invis fill:none,stroke:none;\n      class A,C,F pred;\n      class B,D,E func;\n      class g1,g3 coll;\n      class g2,G problem;\n      class START,STOP invis;"
+    },
+    "stepB": {
+      "howToFix": [
+        "A közös G utasítást megduplázzuk: a C elágazás hamis ágára G' kerül, az F ciklus hamis ága után pedig marad G!",
+        "Így az A igaz ágán a C elágazás (D és G' ágakkal) szabályosan lezárul a G₁ gyűjtőpontban.",
+        "Az A hamis ágán lefut az I(F; E) hátul tesztelő ciklus (G₂ gyűjtőponttal), majd G, és a két főág a STOP előtti G₃ gyűjtőpontban egyesül."
+      ],
+      "duplicatedNodes": "G'",
+      "mermaid": "flowchart TD\n      START([ ]) --> A{A}\n      A -->|i| B[B]\n      B --> C{C}\n      C -->|i| D[D]\n      C -->|h| Gp[\"G'\"]\n      D --> G1((G₁))\n      Gp --> G1\n      G1 --> G3((G₃))\n      A -->|h| G2((G₂))\n      G2 --> E[E]\n      E --> F{F}\n      F -->|i| G2\n      F -->|h| G[G]\n      G --> G3\n      G3 --> STOP([ ])\n      classDef pred fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;\n      classDef func fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;\n      classDef coll fill:#f3e8ff,stroke:#7e22ce,stroke-width:2px,color:#581c87;\n      classDef dup fill:#dcfce7,stroke:#16a34a,stroke-width:2.5px,color:#14532d;\n      classDef invis fill:none,stroke:none;\n      class A,C,F pred;\n      class B,D,E,G func;\n      class G1,G2,G3 coll;\n      class Gp dup;\n      class START,STOP invis;"
+    },
+    "stepC": [
+      {
+        "title": "0. lépés",
+        "desc": "Bekarikázzuk a bal oldali E(C; D, G') elágazást és a jobb oldali I(F; E) hátul tesztelő ciklust.",
+        "mermaid": "flowchart TD\n        START([ ]) --> A{A}\n        A -->|i| B[B] --> C\n        subgraph S1 [\"1. C elágazás\"]\n          C{C} -->|i| D[D] --> G1(( ))\n          C -->|h| Gp[\"G'\"] --> G1\n        end\n        G1 --> G3(( ))\n        subgraph S2 [\"2. I(F; E) ciklus\"]\n          G2(( )) --> E[E] --> F{F}\n          F -->|i| G2\n        end\n        A -->|h| G2\n        F -->|h| G[G] --> G3\n        G3 --> STOP([ ])\n        style S1 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5\n        style S2 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "1. lépés",
+        "desc": "A C elágazás is 1 téglalap lett, és az E-F ciklus is 1 téglalap lett. Most bekarikázzuk a két ágon lévő 2-2 egymás alatti téglalapot (szekvenciák).",
+        "mermaid": "flowchart TD\n        START([ ]) --> A{A}\n        subgraph S3 [\"Bal szekvencia\"]\n          B[B] --> BoxC[\"[C elágazás]\"]\n        end\n        subgraph S4 [\"Jobb szekvencia\"]\n          BoxEF[\"[E-F ciklus]\"] --> G[G]\n        end\n        A -->|i| B\n        BoxC --> G3(( ))\n        A -->|h| BoxEF\n        G --> G3\n        G3 --> STOP([ ])\n        style S3 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5\n        style S4 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "2. lépés",
+        "desc": "Bekarikázzuk a fő A elágazást, amit 1 téglalapra, végül 1 önmagában álló irányított élre (↓) cserélünk.",
+        "mermaid": "flowchart LR\n        subgraph L1 [\"2.a) Fő A elágazás\"]\n          s1([ ]) --> A{A}\n          A -->|i| B1[\"[Bal ág]\"] --> G3(( ))\n          A -->|h| B2[\"[Jobb ág]\"] --> G3\n          G3 --> e1([ ])\n        end\n        subgraph L2 [\"2.b) Önmagában álló él\"]\n          s2([ ]) -->|\"∅\"| e2([ ])\n        end"
+      }
+    ],
+    "stepD": {
+      "edges": [
+        "(START, A)",
+        "(A, B/i)",
+        "(A, G_2/h)",
+        "(B, C)",
+        "(C, D/i)",
+        "(C, G'/h)",
+        "(D, G_1)",
+        "(G', G_1)",
+        "(G_1, G_3)",
+        "(G_2, E)",
+        "(E, F)",
+        "(F, G_2/i)",
+        "(F, G/h)",
+        "(G, G_3)",
+        "(G_3, STOP)"
+      ],
+      "tex": "P = \\{(START, A),\\; (A, B/i),\\; (A, G_2/h),\\; (B, C),\\; (C, D/i),\\; (C, G'/h),\\; (D, G_1),\\; (G', G_1),\\; (G_1, G_3),\\; (G_2, E),\\; (E, F),\\; (F, G_2/i),\\; (F, G/h),\\; (G, G_3),\\; (G_3, STOP)\\}"
+    },
+    "stepE": {
+      "code": "IF A\n    THEN B\n         IF C\n             THEN D\n             ELSE G'\n    ELSE DO E\n             WHILE F\n         G"
+    },
+    "stepF": {
+      "tree": {
+        "type": "ITE",
+        "cond": "A",
+        "thenBranch": {
+          "type": "SEQ",
+          "children": [
+            {
+              "type": "OP",
+              "label": "B"
+            },
+            {
+              "type": "ITE",
+              "cond": "C",
+              "thenBranch": {
+                "type": "OP",
+                "label": "D"
+              },
+              "elseBranch": {
+                "type": "OP",
+                "label": "G'"
+              }
+            }
+          ]
+        },
+        "elseBranch": {
+          "type": "SEQ",
+          "children": [
+            {
+              "type": "DO_WHILE",
+              "cond": "F",
+              "body": {
+                "type": "OP",
+                "label": "E"
+              }
+            },
+            {
+              "type": "OP",
+              "label": "G"
+            }
+          ]
+        }
+      }
+    },
+    "stepG": {
+      "formulaTex": "E\\big(A;\\; S(B, E(C;\\; D, G')),\\; S(I(F; E), G)\\big)",
+      "formulaPlain": "E(A; S(B, E(C; D, G')), S(I(F; E), G))",
+      "explanation": "Ha I(F; E) helyett a 3 szigorú alapelemet (S(E, C(F; E'))) használod: E(A; S(B, E(C; D, G')), S(E, C(F; E'), G))."
+    },
+    "stepH": {
+      "unstructured": {
+        "p": 3,
+        "m": 4,
+        "k": 1,
+        "M": 3,
+        "mTex": "m(P) = p + 1 = 3 + 1 = 4",
+        "MTex": "M(P) = m(P) - k = 4 - 1 = 3 \\quad (\\text{szigorú } S,E,C \\text{ esetén } k=0 \\Rightarrow M(P)=4)",
+        "reason": "3 db rombusz (A, C, F) van, így m(P) = 4. Az eredeti gráfban a jobb oldali I(F; E) ciklus lebontható (k = 1), de az A és C elágazások a közös G csúcs miatt összeakadnak: M(P) = 4 - 1 = 3."
+      },
+      "structured": {
+        "p": 3,
+        "m": 4,
+        "k": 3,
+        "M": 1,
+        "mTex": "m(P) = p + 1 = 3 + 1 = 4",
+        "MTex": "M(P) = m(P) - k = 4 - 3 = 1 \\quad (\\text{tétel alapján } M(P) = 1)",
+        "reason": "A strukturált gráfban is 3 db rombusz van (m(P) = 4), és mind a k = 3 alapelem lebontható, így M(P) = 1."
+      }
+    }
+  },
+  {
+    "id": 9,
+    "badge": "9. ZH-Típus",
+    "title": "9. Típus (3020, 3038, 3047, 3048, ...)",
+    "exams": [
+      3020,
+      3038,
+      3047,
+      3048,
+      3062,
+      3092,
+      3093,
+      3097
+    ],
+    "compactSetTex": "P = \\{START \\rightarrow A,\\; A \\rightarrow (B, C),\\; B \\rightarrow D,\\; C \\rightarrow D,\\; D \\rightarrow (E, STOP),\\; E \\rightarrow (F, G),\\; F \\rightarrow A,\\; G \\rightarrow A\\}",
+    "summary": "Két elágazás (A-B-C és E-F-G) egy középen tesztelő D-ciklusban. Megoldás: az A-B-C elágazás megduplázása (A', B', C').",
+    "stepA": {
+      "predicates": [
+        "A",
+        "D",
+        "E"
+      ],
+      "functions": [
+        "B",
+        "C",
+        "F",
+        "G"
+      ],
+      "collectors": [
+        "D elé kell egy gyűjtőpont, mert ide fut be B és C.",
+        "Az F és G ágak összefutásához kell egy gyűjtőpont.",
+        "A elé kell egy gyűjtőpont, mert ide fut be START és az F-G utáni gyűjtőpont."
+      ],
+      "whyNotStructured": "A programgráf nem strukturált: bár az E(A; B, C) és az E(E; F, G) elágazások önmagukban szabályosak, a D ciklusban az E(A; B, C) a gyűjtőpont és a D feltétel között van, míg E(E; F, G) a visszatérő ágon van (középen tesztelő ciklus).",
+      "mermaid": "flowchart TD\n      START([ ]) --> g1(( ))\n      g1 --> A{A}\n      A -->|i| B[B]\n      A -->|h| C[C]\n      B --> g2(( ))\n      C --> g2\n      g2 --> D{D}\n      D -->|h| STOP([ ])\n      D -->|i| E{E}\n      E -->|i| F[F]\n      E -->|h| G[G]\n      F --> g3(( ))\n      G --> g3\n      g3 --> g1\n      classDef pred fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;\n      classDef func fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;\n      classDef coll fill:#ffffff,stroke:#0f172a,stroke-width:2px,color:#0f172a;\n      classDef problem fill:#fee2e2,stroke:#dc2626,stroke-width:3px,color:#7f1d1d;\n      classDef invis fill:none,stroke:none;\n      class A,D,E pred;\n      class B,C,F,G func;\n      class g2,g3 coll;\n      class g1 problem;\n      class START,STOP invis;"
+    },
+    "stepB": {
+      "howToFix": [
+        "A D ciklusfeltétel előtt lefutó E(A; B, C) elágazást megduplázzuk (E(A'; B', C'))!",
+        "Először lefut az eredeti E(A; B, C) elágazás (G₁ gyűjtőponttal).",
+        "Utána következik a D elöltesztelő ciklus (G₂ gyűjtőponttal): igaz ágán lefut az E(E; F, G) elágazás (G₃ gyűjtőponttal), majd utána a megduplázott E(A'; B', C') elágazás (G₄ gyűjtőponttal), amely visszatér G₂-be."
+      ],
+      "duplicatedNodes": "A', B', C'",
+      "mermaid": "flowchart TD\n      START([ ]) --> A{A}\n      A -->|i| B[B]\n      A -->|h| C[C]\n      B --> G1((G₁))\n      C --> G1\n      G1 --> G2((G₂))\n      G2 --> D{D}\n      D -->|h| STOP([ ])\n      D -->|i| E{E}\n      E -->|i| F[F]\n      E -->|h| G[G]\n      F --> G3((G₃))\n      G --> G3\n      G3 --> Ap{\"A'\"}\n      Ap -->|i| Bp[\"B'\"]\n      Ap -->|h| Cp[\"C'\"]\n      Bp --> G4((G₄))\n      Cp --> G4\n      G4 --> G2\n      classDef pred fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;\n      classDef func fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;\n      classDef coll fill:#f3e8ff,stroke:#7e22ce,stroke-width:2px,color:#581c87;\n      classDef dup fill:#dcfce7,stroke:#16a34a,stroke-width:2.5px,color:#14532d;\n      classDef invis fill:none,stroke:none;\n      class A,D,E pred;\n      class B,C,F,G func;\n      class G1,G2,G3,G4 coll;\n      class Ap,Bp,Cp dup;\n      class START,STOP invis;"
+    },
+    "stepC": [
+      {
+        "title": "0. lépés",
+        "desc": "Bekarikázzuk mindhárom szabályos elágazást: E(A; B, C), E(E; F, G) és E(A'; B', C').",
+        "mermaid": "flowchart TD\n        START([ ]) --> A\n        subgraph S1 [\"1. A elágazás\"]\n          A{A} -->|i| B[B] --> G1(( ))\n          A -->|h| C[C] --> G1\n        end\n        G1 --> G2(( )) --> D{D}\n        D -->|h| STOP([ ])\n        D -->|i| E\n        subgraph S2 [\"2. E elágazás\"]\n          E{E} -->|i| F[F] --> G3(( ))\n          E -->|h| G[G] --> G3\n        end\n        G3 --> Ap\n        subgraph S3 [\"3. A' elágazás\"]\n          Ap{\"A'\"} -->|i| Bp[\"B'\"] --> G4(( ))\n          Ap -->|h| Cp[\"C'\"] --> G4\n        end\n        G4 --> G2\n        style S1 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5\n        style S2 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5\n        style S3 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "1. lépés",
+        "desc": "Mindhárom elágazás 1-1 téglalap lett. Most bekarikázzuk a D ciklus magjában lévő 2 egymás alatti téglalapot (szekvencia).",
+        "mermaid": "flowchart TD\n        START([ ]) --> BoxA[\"[A elágazás]\"] --> G2(( )) --> D{D}\n        D -->|h| STOP([ ])\n        subgraph S4 [\"4. Szekvencia a ciklusmagban\"]\n          BoxE[\"[E elágazás]\"] --> BoxAp[\"[A' elágazás]\"]\n        end\n        D -->|i| BoxE\n        BoxAp --> G2\n        style S4 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "2. lépés",
+        "desc": "Bekarikázzuk a D elöltesztelő ciklust, majd a kapott 2 egymás alatti téglalapot 1 téglalapra, végül 1 önmagában álló élre (↓) cseréljük.",
+        "mermaid": "flowchart LR\n        subgraph L1 [\"2.a) Két téglalap\"]\n          s1([ ]) --> B1[\"[A elágazás]\"] --> B2[\"[D ciklus]\"] --> e1([ ])\n        end\n        subgraph L2 [\"2.b) Önmagában álló él\"]\n          s2([ ]) -->|\"∅\"| e2([ ])\n        end"
+      }
+    ],
+    "stepD": {
+      "edges": [
+        "(START, A)",
+        "(A, B/i)",
+        "(A, C/h)",
+        "(B, G_1)",
+        "(C, G_1)",
+        "(G_1, G_2)",
+        "(G_2, D)",
+        "(D, E/i)",
+        "(D, STOP/h)",
+        "(E, F/i)",
+        "(E, G/h)",
+        "(F, G_3)",
+        "(G, G_3)",
+        "(G_3, A')",
+        "(A', B'/i)",
+        "(A', C'/h)",
+        "(B', G_4)",
+        "(C', G_4)",
+        "(G_4, G_2)"
+      ],
+      "tex": "P = \\{(START, A),\\; (A, B/i),\\; (A, C/h),\\; (B, G_1),\\; (C, G_1),\\; (G_1, G_2),\\; (G_2, D),\\; (D, E/i),\\; (D, STOP/h),\\; (E, F/i),\\; (E, G/h),\\; (F, G_3),\\; (G, G_3),\\; (G_3, A'),\\; (A', B'/i),\\; (A', C'/h),\\; (B', G_4),\\; (C', G_4),\\; (G_4, G_2)\\}"
+    },
+    "stepE": {
+      "code": "IF A\n    THEN B\n    ELSE C\nWHILE D DO\n    IF E\n        THEN F\n        ELSE G\n    IF A'\n        THEN B'\n        ELSE C'"
+    },
+    "stepF": {
+      "tree": {
+        "type": "SEQ",
+        "children": [
+          {
+            "type": "ITE",
+            "cond": "A",
+            "thenBranch": {
+              "type": "OP",
+              "label": "B"
+            },
+            "elseBranch": {
+              "type": "OP",
+              "label": "C"
+            }
+          },
+          {
+            "type": "WHILE",
+            "cond": "D",
+            "body": {
+              "type": "SEQ",
+              "children": [
+                {
+                  "type": "ITE",
+                  "cond": "E",
+                  "thenBranch": {
+                    "type": "OP",
+                    "label": "F"
+                  },
+                  "elseBranch": {
+                    "type": "OP",
+                    "label": "G"
+                  }
+                },
+                {
+                  "type": "ITE",
+                  "cond": "A'",
+                  "thenBranch": {
+                    "type": "OP",
+                    "label": "B'"
+                  },
+                  "elseBranch": {
+                    "type": "OP",
+                    "label": "C'"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "stepG": {
+      "formulaTex": "S\\big(E(A;\\; B, C),\\; C(D;\\; S(E(E;\\; F, G), E(A';\\; B', C')))\\big)",
+      "formulaPlain": "S(E(A; B, C), C(D; S(E(E; F, G), E(A'; B', C'))))",
+      "explanation": "Az E(A; B, C) elágazás és a C(D; ...) elöltesztelő ciklus szekvenciája."
+    },
+    "stepH": {
+      "unstructured": {
+        "p": 3,
+        "m": 4,
+        "k": 2,
+        "M": 2,
+        "mTex": "m(P) = p + 1 = 3 + 1 = 4",
+        "MTex": "M(P) = m(P) - k = 4 - 2 = 2",
+        "reason": "3 db rombusz (A, D, E) van, így m(P) = 4. Az E(A; B, C) és E(E; F, G) elágazások lebonthatók (k = 2), de a D ciklus középen tesztel: M(P) = 4 - 2 = 2."
+      },
+      "structured": {
+        "p": 4,
+        "m": 5,
+        "k": 4,
+        "M": 1,
+        "mTex": "m(P) = p + 1 = 4 + 1 = 5",
+        "MTex": "M(P) = m(P) - k = 5 - 4 = 1 \\quad (\\text{tétel alapján } M(P) = 1)",
+        "reason": "Az A' rombusz megduplázása miatt a strukturált gráfban p = 4 db rombusz (A, D, E, A') van, így m(P) = 5, és M(P) = 1."
+      }
+    }
+  },
+  {
+    "id": 10,
+    "badge": "10. ZH-Típus",
+    "title": "10. Típus (3052, 3055, 3059, 3066, ...)",
+    "exams": [
+      3052,
+      3055,
+      3059,
+      3066,
+      3075,
+      3076,
+      3082
+    ],
+    "compactSetTex": "P = \\{START \\rightarrow A,\\; A \\rightarrow B,\\; B \\rightarrow (C, D),\\; C \\rightarrow A,\\; D \\rightarrow E,\\; E \\rightarrow (STOP, F),\\; F \\rightarrow D\\}",
+    "summary": "Két egymást követő középen tesztelő ciklus (C → A és F → D). Megoldás: A és D megduplázása (A' és D').",
+    "stepA": {
+      "predicates": [
+        "B",
+        "E"
+      ],
+      "functions": [
+        "A",
+        "C",
+        "D",
+        "F"
+      ],
+      "collectors": [
+        "A elé kell egy gyűjtőpont, mert ide fut be START és C.",
+        "D elé kell egy gyűjtőpont, mert ide fut be B hamis ága és F."
+      ],
+      "whyNotStructured": "A programgráf nem strukturált: mindkét egymást követő ciklus középen tesztel (az elsőben A van a gyűjtő és B között, C pedig a visszatérő ágon; a másodikban D van a gyűjtő és E között, F pedig a visszatérő ágon).",
+      "mermaid": "flowchart TD\n      START([ ]) --> g1(( ))\n      g1 --> A[A]\n      A --> B{B}\n      B -->|i| C[C]\n      C --> g1\n      B -->|h| g2(( ))\n      g2 --> D[D]\n      D --> E{E}\n      E -->|i| STOP([ ])\n      E -->|h| F[F]\n      F --> g2\n      classDef pred fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;\n      classDef func fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;\n      classDef coll fill:#ffffff,stroke:#0f172a,stroke-width:2px,color:#0f172a;\n      classDef problem fill:#fee2e2,stroke:#dc2626,stroke-width:3px,color:#7f1d1d;\n      classDef invis fill:none,stroke:none;\n      class B,E pred;\n      class C,F func;\n      class g1,A,g2,D problem;\n      class START,STOP invis;"
+    },
+    "stepB": {
+      "howToFix": [
+        "Az első ciklusnál az A utasítást meghagyjuk a G₁ gyűjtőpont előtt, és egy A' másolatot teszünk a ciklusmagba a C után (C → A' → G₁).",
+        "A második ciklusnál a D utasítást meghagyjuk a G₂ gyűjtőpont előtt, és egy D' másolatot teszünk a ciklusmagba az F után (F → D' → G₂). Figyeld meg, hogy az E ciklus a hamis (h) ágon marad ciklusban (¬E) és az igaz (i) ágon lép ki (STOP)!"
+      ],
+      "duplicatedNodes": "A', D'",
+      "mermaid": "flowchart TD\n      START([ ]) --> A[A]\n      A --> G1((G₁))\n      G1 --> B{B}\n      B -->|i| C[C]\n      C --> Ap[\"A'\"]\n      Ap --> G1\n      B -->|h| D[D]\n      D --> G2((G₂))\n      G2 --> E{E}\n      E -->|i| STOP([ ])\n      E -->|h| F[F]\n      F --> Dp[\"D'\"]\n      Dp --> G2\n      classDef pred fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;\n      classDef func fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e;\n      classDef coll fill:#f3e8ff,stroke:#7e22ce,stroke-width:2px,color:#581c87;\n      classDef dup fill:#dcfce7,stroke:#16a34a,stroke-width:2.5px,color:#14532d;\n      classDef invis fill:none,stroke:none;\n      class B,E pred;\n      class A,C,D,F func;\n      class G1,G2 coll;\n      class Ap,Dp dup;\n      class START,STOP invis;"
+    },
+    "stepC": [
+      {
+        "title": "0. lépés",
+        "desc": "Bekarikázzuk a két ciklusmagban lévő C → A' és F → D' szekvenciákat.",
+        "mermaid": "flowchart TD\n        START([ ]) --> A[A] --> G1(( )) --> B{B}\n        subgraph S1 [\"1. Szekvencia\"]\n          C[C] --> Ap[\"A'\"]\n        end\n        B -->|i| C\n        Ap --> G1\n        B -->|h| D[D] --> G2(( )) --> E{E}\n        E -->|i| STOP([ ])\n        subgraph S2 [\"2. Szekvencia\"]\n          F[F] --> Dp[\"D'\"]\n        end\n        E -->|h| F\n        Dp --> G2\n        style S1 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5\n        style S2 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "1. lépés",
+        "desc": "Most bekarikázzuk a felső B elöltesztelő ciklust és az alsó E elöltesztelő ciklust.",
+        "mermaid": "flowchart TD\n        START([ ]) --> A[A] --> G1\n        subgraph S3 [\"3. B ciklus\"]\n          G1(( )) --> B{B}\n          B -->|i| CA[\"[C, A']\"] --> G1\n        end\n        B -->|h| D[D] --> G2\n        subgraph S4 [\"4. E ciklus\"]\n          G2(( )) --> E{E}\n          E -->|h| FD[\"[F, D']\"] --> G2\n        end\n        E -->|i| STOP([ ])\n        style S3 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5\n        style S4 fill:#fef9c3,stroke:#d97706,stroke-dasharray: 5 5"
+      },
+      {
+        "title": "2. lépés",
+        "desc": "A 4 egymás alatti téglalapot (A, B-ciklus, D, E-ciklus) 1 téglalapra, végül 1 önmagában álló élre (↓) cseréljük.",
+        "mermaid": "flowchart LR\n        subgraph L1 [\"2.a) Négy téglalap\"]\n          s1([ ]) --> A[A] --> B1[\"[B ciklus]\"] --> D[D] --> B2[\"[E ciklus]\"] --> e1([ ])\n        end\n        subgraph L2 [\"2.b) Önmagában álló él\"]\n          s2([ ]) -->|\"∅\"| e2([ ])\n        end"
+      }
+    ],
+    "stepD": {
+      "edges": [
+        "(START, A)",
+        "(A, G_1)",
+        "(G_1, B)",
+        "(B, C/i)",
+        "(C, A')",
+        "(A', G_1)",
+        "(B, D/h)",
+        "(D, G_2)",
+        "(G_2, E)",
+        "(E, STOP/i)",
+        "(E, F/h)",
+        "(F, D')",
+        "(D', G_2)"
+      ],
+      "tex": "P = \\{(START, A),\\; (A, G_1),\\; (G_1, B),\\; (B, C/i),\\; (C, A'),\\; (A', G_1),\\; (B, D/h),\\; (D, G_2),\\; (G_2, E),\\; (E, STOP/i),\\; (E, F/h),\\; (F, D'),\\; (D', G_2)\\}"
+    },
+    "stepE": {
+      "code": "A\nWHILE B DO\n    C\n    A'\nD\nWHILE ¬E DO\n    F\n    D'"
+    },
+    "stepF": {
+      "tree": {
+        "type": "SEQ",
+        "children": [
+          {
+            "type": "OP",
+            "label": "A"
+          },
+          {
+            "type": "WHILE",
+            "cond": "B",
+            "body": {
+              "type": "SEQ",
+              "children": [
+                {
+                  "type": "OP",
+                  "label": "C"
+                },
+                {
+                  "type": "OP",
+                  "label": "A'"
+                }
+              ]
+            }
+          },
+          {
+            "type": "OP",
+            "label": "D"
+          },
+          {
+            "type": "WHILE",
+            "cond": "¬E",
+            "body": {
+              "type": "SEQ",
+              "children": [
+                {
+                  "type": "OP",
+                  "label": "F"
+                },
+                {
+                  "type": "OP",
+                  "label": "D'"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "stepG": {
+      "formulaTex": "S\\big(A,\\; C(B;\\; S(C, A')),\\; D,\\; C(\\overline{E};\\; S(F, D'))\\big)",
+      "formulaPlain": "S(A, C(B; S(C, A')), D, C(¬E; S(F, D')))",
+      "explanation": "Négy elem szekvenciája: A, az első C(B; S(C, A')) ciklus, D, és a második C(¬E; S(F, D')) ciklus (mivel E hamis ágán marad ciklusban)."
+    },
+    "stepH": {
+      "unstructured": {
+        "p": 2,
+        "m": 3,
+        "k": 0,
+        "M": 3,
+        "mTex": "m(P) = p + 1 = 2 + 1 = 3",
+        "MTex": "M(P) = m(P) - k = 3 - 0 = 3",
+        "reason": "2 db rombusz (B, E) van, így m(P) = 3. Az eredeti gráfban egyik ciklus sem bontható le (mindkettő középen tesztel, k = 0), így M(P) = 3 - 0 = 3."
+      },
+      "structured": {
+        "p": 2,
+        "m": 3,
+        "k": 2,
+        "M": 1,
+        "mTex": "m(P) = p + 1 = 2 + 1 = 3",
+        "MTex": "M(P) = m(P) - k = 3 - 2 = 1 \\quad (\\text{tétel alapján } M(P) = 1)",
+        "reason": "A strukturált gráfban is 2 db rombusz van (m(P) = 3), és mindkét ciklus lebontható (k = 2), így M(P) = 1."
+      }
+    }
+  }
+];
+  let currentProblem = PROBLEMS[0];
+  let currentExamCode = 3000;
+  let currentCStep = 0;
+  let simMode = false;
+
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'default',
+    flowchart: { curve: 'basis', padding: 12 }
+  });
+
+  function tex(latexStr, displayMode = false) {
+    if (!window.katex) return latexStr;
+    try {
+      return katex.renderToString(latexStr, { displayMode, throwOnError: false });
+    } catch (e) {
+      return latexStr;
+    }
+  }
+
+  function initStaticTex() {
+    document.getElementById('cheat_g_tex').innerHTML = tex('G_1, G_2, \\ldots');
+    document.getElementById('cheat_seq_tex').innerHTML = tex('S(f_1, \\ldots, f_n)');
+    document.getElementById('cheat_ite_tex').innerHTML = tex('E(p;\\; f, g)');
+    document.getElementById('cheat_empty_tex').innerHTML = tex('\\emptyset');
+    document.getElementById('cheat_c_tex').innerHTML = tex('C(p;\\; f)');
+    document.getElementById('cheat_i_tex').innerHTML = tex('I(p;\\; f) = S(f, C(p;\\; f))');
+    document.getElementById('cheat_m_tex').innerHTML = tex('m(P) = p + 1');
+    document.getElementById('cheat_M_tex').innerHTML = tex('M(P) = m(P) - k');
+    document.getElementById('guide_h_m').innerHTML = tex('m(P) = p + 1');
+    document.getElementById('guide_h_M').innerHTML = tex('M(P) = m(P) - k');
+    document.getElementById('guide_h_M1').innerHTML = tex('M(P) = m(P) - p = 1');
+  }
+
+  async function renderMermaid(containerId, code, prefix) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    try {
+      const id = prefix + '_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+      const { svg } = await mermaid.render(id, code);
+      el.innerHTML = svg;
+    } catch (e) {
+      el.innerHTML = '<pre style="color:red;font-size:12px;">' + e.message + '</pre>';
+    }
+  }
+
+  // Nassi-Shneiderman SVG Structogram Renderer (with WHILE and DO_WHILE support)
+  function measureTree(node) {
+    if (!node) return { w: 120, h: 36 };
+    switch (node.type) {
+      case 'OP':
+      case 'EMPTY':
+        return { w: 120, h: 36 };
+      case 'SEQ': {
+        let maxW = 130, totalH = 0;
+        for (const ch of node.children) {
+          const m = measureTree(ch);
+          if (m.w > maxW) maxW = m.w;
+          totalH += m.h;
+        }
+        return { w: maxW, h: totalH };
+      }
+      case 'WHILE':
+      case 'DO_WHILE': {
+        const bm = measureTree(node.body);
+        return { w: Math.max(160, bm.w + 32), h: bm.h + 34 };
+      }
+      case 'ITE': {
+        const tm = measureTree(node.thenBranch);
+        const em = measureTree(node.elseBranch);
+        return { w: Math.max(210, tm.w + em.w), h: Math.max(tm.h, em.h) + 44 };
+      }
+      default:
+        return { w: 120, h: 36 };
+    }
+  }
+
+  function drawTreeSvg(node, x, y, w, h) {
+    if (!node) return '';
+    let s = '';
+    if (node.type === 'OP' || node.type === 'EMPTY') {
+      const label = node.type === 'EMPTY' ? '' : node.label;
+      const bg = node.type === 'EMPTY' ? '#f8fafc' : '#ffffff';
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${bg}" stroke="#0f172a" stroke-width="1.8"/>`;
+      if (label) {
+        s += `<text x="${x + w/2}" y="${y + h/2 + 5}" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#0f172a">${label}</text>`;
+      }
+      return s;
+    }
+    if (node.type === 'SEQ') {
+      const ms = node.children.map(measureTree);
+      const natH = ms.reduce((a, b) => a + b.h, 0);
+      const extra = Math.max(0, h - natH);
+      let cy = y;
+      node.children.forEach((ch, i) => {
+        const chH = ms[i].h + (i === node.children.length - 1 ? extra : 0);
+        s += drawTreeSvg(ch, x, cy, w, chH);
+        cy += chH;
+      });
+      return s;
+    }
+    if (node.type === 'WHILE') {
+      const barH = 34, sideW = 32;
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fef3c7" stroke="#0f172a" stroke-width="1.8"/>`;
+      s += `<text x="${x + w/2}" y="${y + 22}" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#0f172a">${node.cond}</text>`;
+      s += drawTreeSvg(node.body, x + sideW, y + barH, w - sideW, h - barH);
+      return s;
+    }
+    if (node.type === 'DO_WHILE') {
+      const barH = 34, sideW = 32;
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fef3c7" stroke="#0f172a" stroke-width="1.8"/>`;
+      s += `<text x="${x + w/2}" y="${y + h - 11}" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#0f172a">${node.cond}</text>`;
+      s += drawTreeSvg(node.body, x + sideW, y, w - sideW, h - barH);
+      return s;
+    }
+    if (node.type === 'ITE') {
+      const headH = 44;
+      const tm = measureTree(node.thenBranch);
+      const em = measureTree(node.elseBranch);
+      const leftW = Math.round(w * (tm.w / (tm.w + em.w)));
+      const rightW = w - leftW;
+      const midX = x + leftW;
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${headH}" fill="#fef9c3" stroke="#0f172a" stroke-width="1.8"/>`;
+      s += `<line x1="${x}" y1="${y}" x2="${midX}" y2="${y + headH}" stroke="#0f172a" stroke-width="1.8"/>`;
+      s += `<line x1="${x + w}" y1="${y}" x2="${midX}" y2="${y + headH}" stroke="#0f172a" stroke-width="1.8"/>`;
+      s += `<text x="${midX}" y="${y + 19}" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#0f172a">${node.cond}</text>`;
+      s += `<text x="${x + 10}" y="${y + headH - 7}" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#15803d">i</text>`;
+      s += `<text x="${x + w - 10}" y="${y + headH - 7}" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#b91c1c">h</text>`;
+      s += drawTreeSvg(node.thenBranch, x, y + headH, leftW, h - headH);
+      s += drawTreeSvg(node.elseBranch, midX, y + headH, rightW, h - headH);
+      return s;
+    }
+    return s;
+  }
+
+  function renderTabs() {
+    const el = document.getElementById('typeTabsContainer');
+    el.innerHTML = PROBLEMS.map(p => `
+      <div class="type-tab ${p.id === currentProblem.id ? 'active' : ''}" onclick="selectProblem(${p.id})">
+        <div class="t-num">${p.id}. Típus (${p.exams.length} ZH)</div>
+        <div class="t-codes">${p.exams.slice(0, 5).join(', ')}...</div>
+      </div>
+    `).join('');
+  }
+
+  function loadByExamCode() {
+    const code = parseInt(document.getElementById('examCodeInput').value, 10);
+    const found = PROBLEMS.find(p => p.exams.includes(code));
+    const st = document.getElementById('examStatusText');
+    if (!found) {
+      st.style.color = 'var(--red)';
+      st.textContent = 'Nincs ilyen kód! (3000 és 3099 közötti számot írj be)';
+      return;
+    }
+    selectProblem(found.id, code);
+  }
+
+  function selectProblem(id, codeOverride) {
+    const found = PROBLEMS.find(p => p.id === id);
+    if (!found) return;
+    currentProblem = found;
+    currentExamCode = codeOverride || found.exams[0];
+    document.getElementById('examCodeInput').value = currentExamCode;
+    const st = document.getElementById('examStatusText');
+    st.style.color = 'var(--green)';
+    st.textContent = `Kiválasztva: ${currentExamCode} (${found.id}. Típus)`;
+    renderTabs();
+    renderAll();
+  }
+
+  async function renderAll() {
+    const p = currentProblem;
+    document.getElementById('bannerTypeBadge').textContent = p.badge;
+    document.getElementById('bannerExamsList').textContent = 'Azonos feladat ezeken a ZH-kon: ' + p.exams.join(', ');
+    document.getElementById('bannerCompactMath').innerHTML = tex(p.compactSetTex, true);
+    document.getElementById('bannerSummary').textContent = '📌 Rövid összefoglaló: ' + p.summary;
+
+    // a.)
+    document.getElementById('guide_a_html').innerHTML = `
+      <ul>
+        <li><b>Rombuszok (feltételek, ${p.stepA.predicates.length} db):</b> <b>${p.stepA.predicates.join(', ')}</b> (mert zárójeles pár indul belőlük: az 1. az <code>i</code>, a 2. a <code>h</code> ág).</li>
+        <li><b>Téglalapok (utasítások, ${p.stepA.functions.length} db):</b> <b>${p.stepA.functions.join(', ')}</b>.</li>
+        <li><b>Gyűjtőpontok (kis körök):</b>
+          <ul>${p.stepA.collectors.map(c => `<li>${c}</li>`).join('')}</ul>
+        </li>
+      </ul>
+    `;
+    document.getElementById('why_not_struct_text').textContent = '⚠️ ' + p.stepA.whyNotStructured;
+    await renderMermaid('mermaid_a_box', p.stepA.mermaid, 'm_a');
+
+    // b.)
+    document.getElementById('guide_b_html').innerHTML = `
+      <ul>${p.stepB.howToFix.map(x => `<li>${x}</li>`).join('')}</ul>
+    `;
+    await renderMermaid('mermaid_b_box', p.stepB.mermaid, 'm_b');
+
+    // c.)
+    currentCStep = 0;
+    await renderCStep();
+
+    // d.)
+    document.getElementById('math_d_box').innerHTML = tex(p.stepD.tex, true);
+
+    // e.) & f.)
+    document.getElementById('pseudo_e_box').innerHTML = p.stepE.code.replace(/\b(IF|THEN|ELSE|WHILE|DO)\b/g, '<span class="kw">$1</span>');
+    document.getElementById('pseudo_e_note').textContent = p.stepE.note ? ('💡 ' + p.stepE.note) : '';
+
+    const tm = measureTree(p.stepF.tree);
+    const sw = Math.max(260, tm.w), sh = tm.h;
+    document.getElementById('structogram_f_box').innerHTML = `
+      <svg viewBox="0 0 ${sw + 16} ${sh + 16}" width="100%" style="max-width:${sw + 32}px;height:auto;">
+        ${drawTreeSvg(p.stepF.tree, 8, 8, sw, sh)}
+      </svg>
+    `;
+
+    // g.)
+    document.getElementById('math_g_box').innerHTML = tex(p.stepG.formulaTex, true);
+    document.getElementById('explain_g_box').textContent = '💡 ' + p.stepG.explanation;
+
+    // h.)
+    const hu = p.stepH.unstructured;
+    const hs = p.stepH.structured;
+    document.getElementById('math_h_unstruct').innerHTML =
+      '<div>' + tex(hu.mTex) + '</div><div>' + tex(hu.MTex) + '</div>';
+    document.getElementById('reason_h_unstruct').textContent = hu.reason;
+    document.getElementById('math_h_struct').innerHTML =
+      '<div>' + tex(hs.mTex) + '</div><div>' + tex(hs.MTex) + '</div>';
+    document.getElementById('reason_h_struct').textContent = hs.reason;
+
+    resetChecks();
+  }
+
+  async function renderCStep() {
+    const steps = currentProblem.stepC;
+    const s = steps[currentCStep];
+    document.getElementById('c_dots_box').innerHTML = steps.map((st, i) => `
+      <span class="c-dot ${i === currentCStep ? 'active' : ''}" onclick="setCStep(${i})">${st.title}</span>
+    `).join('');
+    document.getElementById('c_step_desc').textContent = s.title + ': ' + s.desc;
+    await renderMermaid('mermaid_c_box', s.mermaid, 'm_c');
+  }
+
+  function setCStep(i) {
+    currentCStep = i;
+    renderCStep();
+  }
+
+  function stepC(delta) {
+    const len = currentProblem.stepC.length;
+    currentCStep = (currentCStep + delta + len) % len;
+    renderCStep();
+  }
+
+  function toggleSimMode() {
+    simMode = !simMode;
+    const btn = document.getElementById('simModeBtn');
+    btn.textContent = simMode ? '👁️ Megoldások mutatása (Tanuló mód)' : '🙈 Megoldások elrejtése (Gyakorló mód)';
+    ['card_a', 'card_b', 'card_c', 'card_d', 'card_ef', 'card_g', 'card_h'].forEach(id => {
+      const el = document.getElementById(id);
+      if (simMode) el.classList.add('hidden-solution');
+      else el.classList.remove('hidden-solution');
+    });
+  }
+
+  function toggleCardSolution(cardId) {
+    document.getElementById(cardId).classList.toggle('hidden-solution');
+  }
+
+  function resetChecks() {
+    ['input_d', 'input_g', 'in_um', 'in_uM', 'in_sm', 'in_sM'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.value = ''; el.classList.remove('input-ok', 'input-err'); }
+    });
+    ['fb_d', 'fb_g', 'fb_h'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.className = 'feedback'; el.innerHTML = ''; }
+    });
+  }
+
+  // Check D.) Full edge set
+  function normEdge(e) {
+    return e.replace(/\s+/g, '')
+      .replace(/G_?([1-9])/gi, 'G$1')
+      .replace(/[₁]/g, '1').replace(/[₂]/g, '2').replace(/[₃]/g, '3').replace(/[₄]/g, '4')
+      .toUpperCase();
+  }
+
+  function checkTaskD() {
+    const raw = document.getElementById('input_d').value;
+    const userMatches = [...raw.matchAll(/\([^)]+\)/g)].map(m => normEdge(m[0]));
+    const expected = currentProblem.stepD.edges.map(normEdge);
+    const missing = expected.filter(x => !userMatches.includes(x));
+    const extra = userMatches.filter(x => !expected.includes(x));
+    const fb = document.getElementById('fb_d');
+    const inp = document.getElementById('input_d');
+
+    if (missing.length === 0 && extra.length === 0 && userMatches.length === expected.length) {
+      inp.className = 'input-ok';
+      fb.className = 'feedback ok';
+      fb.innerHTML = `🎉 <b>Tökéletes!</b> Mind a ${expected.length} darab élpár pontosan szerepel (a /i és /h jelölésekkel együtt)!`;
+    } else {
+      inp.className = 'input-err';
+      fb.className = 'feedback err';
+      let msg = `❌ <b>Összesen ${expected.length} élpárnak kell lennie (nálad ${userMatches.length} db van).</b>`;
+      if (missing.length > 0) msg += `<br/>Hiányzik még: <code>${missing.join(', ')}</code>`;
+      if (extra.length > 0) msg += `<br/>Hibás vagy felesleges: <code>${extra.join(', ')}</code>`;
+      fb.innerHTML = msg;
+    }
+  }
+
+  function fillTaskD() {
+    document.getElementById('input_d').value = currentProblem.stepD.edges.join(', ');
+    checkTaskD();
+  }
+
+  // Check G.) Formula
+  function insG(tok) {
+    const el = document.getElementById('input_g');
+    el.value += tok;
+    el.focus();
+  }
+
+  function normForm(s) {
+    return s.replace(/^P'?\s*=\s*/i, '')
+      .replace(/\s+/g, '')
+      .replace(/['’′₁₂12]/g, '')
+      .replace(/0|üres|ures/gi, '∅')
+      .replace(/NOT|!/gi, '¬')
+      .toUpperCase();
+  }
+
+  function checkTaskG() {
+    const inp = document.getElementById('input_g');
+    const fb = document.getElementById('fb_g');
+    const userF = normForm(inp.value);
+    const candidates = (currentProblem.stepG.acceptedPlain || [currentProblem.stepG.formulaPlain]).map(normForm);
+    if (candidates.includes(userF)) {
+      inp.className = 'input-ok';
+      fb.className = 'feedback ok';
+      fb.innerHTML = '🎉 <b>Hibátlan formula!</b> Pontosan ez kell a g.) részfeladathoz!';
+    } else {
+      inp.className = 'input-err';
+      fb.className = 'feedback err';
+      fb.innerHTML = `❌ <b>Még nem egészen pontos.</b> Ellenőrizd a pontosvesszőket a feltétel után és a zárójeleket! A helyes alak: <code>${currentProblem.stepG.formulaPlain}</code>`;
+    }
+  }
+
+  function fillTaskG() {
+    document.getElementById('input_g').value = currentProblem.stepG.formulaPlain;
+    checkTaskG();
+  }
+
+  // Check H.) Complexity
+  function checkTaskH() {
+    const hu = currentProblem.stepH.unstructured;
+    const hs = currentProblem.stepH.structured;
+    const umEl = document.getElementById('in_um');
+    const uMEl = document.getElementById('in_uM');
+    const smEl = document.getElementById('in_sm');
+    const sMEl = document.getElementById('in_sM');
+
+    const umOk = parseInt(umEl.value, 10) === hu.m;
+    const uMVal = parseInt(uMEl.value, 10);
+    const uMOk = (uMVal === hu.M || uMVal === hu.M + 1);
+    const smOk = parseInt(smEl.value, 10) === hs.m;
+    const sMOk = parseInt(sMEl.value, 10) === 1;
+
+    umEl.className = umOk ? 'input-ok' : 'input-err';
+    uMEl.className = uMOk ? 'input-ok' : 'input-err';
+    smEl.className = smOk ? 'input-ok' : 'input-err';
+    sMEl.className = sMOk ? 'input-ok' : 'input-err';
+
+    const fb = document.getElementById('fb_h');
+    if (umOk && uMOk && smOk && sMOk) {
+      fb.className = 'feedback ok';
+      fb.innerHTML = '🎉 <b>Mind a 4 bonyolultsági érték helyes!</b>';
+    } else {
+      fb.className = 'feedback err';
+      fb.innerHTML = `❌ <b>Javítási segédlet:</b> Nem strukturált: <code>m(P) = ${hu.m}</code>, <code>M(P) = ${hu.M}</code>. Strukturált: <code>m(P) = ${hs.m}</code>, <code>M(P) = 1</code>.`;
+    }
+  }
+
+  function fillTaskH() {
+    const hu = currentProblem.stepH.unstructured;
+    const hs = currentProblem.stepH.structured;
+    document.getElementById('in_um').value = hu.m;
+    document.getElementById('in_uM').value = hu.M;
+    document.getElementById('in_sm').value = hs.m;
+    document.getElementById('in_sM').value = 1;
+    checkTaskH();
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    initStaticTex();
+    selectProblem(1, 3000);
+  });
+</script>
+</body>
+</html>
